@@ -1,0 +1,297 @@
+/* ==========================================================================
+   TOMATOES & TRANSISTORS // V61.0 SITE CONFIGURATION
+   ========================================================================== */
+export const SITE_CONFIG = {
+  contact: {
+    email: 'ashtreyhead@gmail.com'
+  },
+
+  audio: {
+    playlistId: 'PLSebMVy5d6tw',
+    playlistUrl: 'https://music.youtube.com/playlist?list=PLSebMVy5d6tw&si=uvTjkJjl_xY5oSMp&drli=1'
+  },
+
+  network: {
+    pingEndpoint: 'https://patch-agent.ashtreyhead.workers.dev/api/ping',
+    rssEndpoint: 'https://patch-agent.ashtreyhead.workers.dev/api/rss',
+    speedEndpoint: 'https://speed.cloudflare.com/__down',
+    lookupTimeoutMs: 7000,
+    speedTimeoutMs: 12000
+  },
+
+  timings: {
+    projectThumbCycleMs: 24000,
+    gardenCycleMs: 18000,
+    cacheTtlMs: 30 * 60 * 1000
+  },
+
+  storageKeys: {
+    theme: 'tt_site_theme_v1',
+    dailyFeed: 'tt_edge_rss_pool_v4',
+    github: 'tt_github_telemetry_v5',
+    museumArt: 'tt_museum_art_pool_v3'
+  },
+
+  netlabNodes: {
+    ws1: {
+      head: 'WORKSTATION 01 \u00B7 VLAN 20 \u00B7 192.168.20.10/24',
+      detail: 'Primary workstation on CAT6 Access Port 1 — Wireshark, VS Code, local lab management & SSH.',
+      traces: ['lan']
+    },
+    ws2: {
+      head: 'WORKSTATION 02 \u00B7 VLAN 20 \u00B7 192.168.20.11/24',
+      detail: 'Secondary desktop endpoint on CAT6 Access Port 2 — isolated from Lab VLAN 30 for reliable daily uptime.',
+      traces: ['lan']
+    },
+    switch: {
+      head: 'MANAGED SWITCH \u00B7 VLAN 10/20/30 \u00B7 192.168.10.2/24',
+      detail: '802.1Q trunking, port mirroring & access-port isolation bridging wired workstations to fiber WAN.',
+      traces: ['lan', 'uplink']
+    },
+    router: {
+      head: 'EDGE ROUTER \u00B7 1 GBPS FIBER WAN',
+      detail: 'Inter-VLAN routing gateway, DHCP/DNS resolver, and 802.1Q trunk uplink out to 1 Gbps fiber.',
+      traces: ['uplink']
+    }
+  },
+
+  github: {
+    repoLabel: 'PaulBKeys / Tomatoes-and-Transistors',
+    repoUrl: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors',
+    apiBase: 'https://api.github.com/repos/PaulBKeys/Tomatoes-and-Transistors',
+    commitLimit: 10,
+    defaultLangSplit: { html: 18, css: 40, js: 42 },
+    fallbackCommits: [
+      {
+        dateStr: 'Today',
+        hash: '659d68b',
+        msg: 'V60.1: dark theme polish, lossless dual-view screenshots, workshop capability thumbnails & Net Lab modal',
+        author: 'PaulBKeys',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
+      },
+      {
+        dateStr: '1d ago',
+        hash: '3d884ee',
+        msg: 'V60.0: Modern matte indie redesign, 97% smaller images, Web Resume, Net Lab modal & ping sparkline',
+        author: 'PaulBKeys',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
+      },
+      {
+        dateStr: '2d ago',
+        hash: 'd5897f9',
+        msg: 'V59.0: 3-band portfolio layout, razor buttons, IBM Plex fonts & organized repo structure',
+        author: 'PaulBKeys',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
+      }
+    ]
+  },
+
+  patch: {
+    endpoint: 'https://patch-agent.ashtreyhead.workers.dev/',
+    timeoutMs: 18000,
+    openers: [
+      {
+        prompt: "> PATCH // DON'T PANIC",
+        html: '<p>In the beginning, the garden was planted. This has made a lot of people very happy and been widely regarded as a good move.</p><p>I handle quick heirloom tomato and networking lookups locally—plus live Edge AI for everything else. Ask away.</p>'
+      },
+      {
+        prompt: '> PATCH // BENCH WARM',
+        html: "<p>I have a brain the size of a Cloudflare Edge node, and they have me troubleshooting heirloom tomatoes and subnet masks. Frankly, I don't mind.</p><p>Ask about soil pH, blossom end rot, CIDR ranges, or whatever's on your mind today.</p>"
+      },
+      {
+        prompt: '> PATCH // IMPROBABILITY DRIVE',
+        html: '<p>The chances of a tomato plant thriving without someone checking the soil pH are approximately 3,720 to 1, though nobody has bothered to tell the tomatoes.</p><p>Local workshop notes and live Edge AI are both online. What are we troubleshooting?</p>'
+      },
+      {
+        prompt: '> PATCH // COFFEE: NOMINAL',
+        html: "<p>Most of the universe is mostly empty space, much like this terminal before you type something into it. Let's fix that.</p><p>I keep instant gardening and networking notes in local ROM, and route everything else to the Edge. Fire away.</p>"
+      },
+      {
+        prompt: '> PATCH // WORKSHOP WATCH',
+        html: '<p>Time is an illusion. A misconfigured subnet mask, however, is a remarkably stubborn bit of math that your router will hold a grudge over.</p><p>Ask me anything—from heirloom tomatoes and houseplants to networking, code, and hardware.</p>'
+      },
+      {
+        prompt: '> PATCH // STANDING BY',
+        html: "<p>Somewhere in the uncharted backwaters of a dark-mode CSS grid sits a small, overly polite workshop computer. That would be me.</p><p>Local gardening &amp; networking notes are warm and the Cloudflare Edge uplink is live. What's on the bench today?</p>"
+      }
+    ],
+    replies: [
+      "<strong>BENCH NOTE:</strong> Edge uplink is offline right now. Local ROM is still online—try asking about <em>tomato soil pH</em>, <em>blossom end rot</em>, <em>watering</em>, or <em>CIDR subnets</em>.",
+      "<strong>WORKSHOP QUIP:</strong> Edge link timed out—falling back to local notes (tomatoes, soil pH, watering, and networking basics). Try again in a moment.",
+      "<strong>BENCH SCAN:</strong> Couldn&rsquo;t reach the Cloudflare Worker. Local helper is still online—try <em>&ldquo;soil pH&rdquo;</em>, <em>&ldquo;blossom end rot&rdquo;</em>, or <em>&ldquo;subnet mask&rdquo;</em>."
+    ]
+  },
+
+  projects: [
+    {
+      tag: 'DUAL VIEW // LIVE DASHBOARD & CODE',
+      title: 'Tomatoes & Transistors: Dual-View Live Development',
+      desc: 'Side-by-side layout tuning and visual QA across the live telemetry dashboard and native ES module architecture—dialing in responsive breakpoints, dark/light themes, and zero-shift tab transitions.',
+      pills: ['HTML5 / CSS Grid', 'Native ES Modules', 'Visual QA', 'Responsive Design', '81% Smaller Media'],
+      notes: 'Workflow: Iterated live with zero build steps, Content Security Policy hardening, 81% video compression + poster frames, and 97% image optimization across desktop, tablet, and mobile.',
+      img: 'images/projects/Site_VS_Dual.png?v=4'
+    },
+    {
+      tag: 'SOURCE CODE // MODULAR ES6',
+      title: 'Tomatoes & Transistors: Architecture & Debugging',
+      desc: 'Architected in modular vanilla JavaScript (config, utils, ui, media, archives, telemetry, patch), coordinating live REST APIs, interactive Net Lab topology, HUD modals, and media syncing with zero dependencies.',
+      pills: ['Vanilla JS (ES Modules)', 'GitHub REST API', 'Cloudflare Edge', 'DOM State & A11y'],
+      notes: 'Architecture: Strict URL sanitization, modal keyboard focus traps, AbortController fetch timeouts, and localStorage fallbacks so every card stays responsive even when third-party feeds stall.',
+      img: 'images/projects/VS_Dual.png?v=3'
+    },
+    {
+      tag: 'GITHUB // REPOSITORY',
+      title: 'Tomatoes & Transistors: Deployment, DNS & Search Indexing',
+      desc: 'Public repository tracking 60+ versions across HTML, CSS, and modular JS, powering both the hosted site and the live commit telemetry card on the dashboard.',
+      pills: ['Git & GitHub Pages', 'Custom CNAME / DNS', 'Google Search Console', 'Custom 404 & CSP', 'Version Control'],
+      notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, multi-device favicons, custom 404 route, and live REST API stats.',
+      img: 'images/projects/Github_thumb.png'
+    },
+    {
+      tag: 'CLOUDFLARE // EDGE WORKER',
+      title: 'PATCH Edge AI: Serverless Cloudflare Worker Proxy',
+      desc: 'Lightweight Cloudflare Worker routing gardening, networking, and general tech queries from the Grow Bench to live AI models while keeping API keys locked server-side.',
+      pills: ['Cloudflare Workers', 'Edge Compute', 'REST API Proxy', 'CORS & Secrets', 'Sub-ms CPU'],
+      notes: 'Architecture: Common gardening, resume, and networking lookups resolve instantly in-browser; open-ended questions route cleanly to the Cloudflare Worker with session history context.',
+      img: 'images/projects/cloudflare_Thumb.png'
+    }
+  ],
+
+  artCategories: {
+    landscape: {
+      tag: 'TERRAGEN + PS',
+      cardDesc: 'Early 2000s Terragen landscape render with hand-painted Photoshop detail.',
+      modalDesc: 'Early 2000s landscape rendered in Terragen and hand-detailed in Photoshop.'
+    },
+    sig: {
+      tag: 'PS / BRYCE',
+      cardDesc: 'Early 2000s forum signature crafted with Photoshop and Bryce.',
+      modalDesc: 'Early 2000s forum signature created using a mix of Photoshop and Bryce.'
+    },
+    fractal: {
+      tag: 'APOPHYSIS',
+      cardDesc: 'Early 2000s flame fractal generated in Apophysis.',
+      modalDesc: 'Early 2000s algorithmic flame fractal rendered in Apophysis.'
+    }
+  },
+
+  artItems: [
+    { file: 'angry.jpg', type: 'sig', title: 'Angry' },
+    { file: 'bell.jpg', type: 'sig', title: 'Ma Bell' },
+    { file: 'cansig5.jpg', type: 'sig', title: 'Can: And So It Begins' },
+    { file: 'close1.jpg', type: 'sig', title: 'Closeboy39' },
+    { file: 'cross3.gif', type: 'sig', title: 'Cross Death' },
+    { file: 'elkong.jpg', type: 'sig', title: 'El Kong' },
+    { file: 'eltigre.jpg', type: 'sig', title: 'El Tigre' },
+    { file: 'evel2.jpg', type: 'sig', title: 'Evelgirl' },
+    { file: 'Grimstone_by_ashtreyhead.jpg', type: 'landscape', title: 'Grimstone' },
+    { file: 'Lanigan__s_Bluff_by_ashtreyhead.jpg', type: 'landscape', title: "Lanigan's Bluff" },
+    { file: 'limestone-peak1.jpg', type: 'landscape', title: 'Limestone Peak 1' },
+    { file: 'Lone_Pools_by_ashtreyhead.jpg', type: 'landscape', title: 'Lone Pools' },
+    { file: 'lusty.gif', type: 'sig', title: 'Lusty Luke' },
+    { file: 'Messiah_by_ashtreyhead.jpg', type: 'landscape', title: 'Messiah' },
+    { file: 'Mustang_Gulch_by_ashtreyhead.jpg', type: 'landscape', title: 'Mustang Gulch' },
+    { file: 'peewee_1.jpg', type: 'sig', title: 'Pee Wee' },
+    { file: 'pray.jpg', type: 'sig', title: 'Pray For Death' },
+    { file: 'Revereb_by_ashtreyhead.jpg', type: 'fractal', title: 'Reverb' },
+    { file: 'rogues.jpg', type: 'sig', title: 'Rogues' },
+    { file: 'seal2.jpg', type: 'sig', title: 'Sealteam' },
+    { file: 'thievesavitest1.jpg', type: 'sig', title: 'Thieves' },
+    { file: 'thunder.jpg', type: 'sig', title: 'Thunder' },
+    { file: 'tiger1eyes.gif', type: 'sig', title: 'TigerTooth' },
+    { file: 'trillian_by_ashtreyhead.jpg', type: 'landscape', title: 'Trillian' },
+    { file: 'turningtospring.jpg', type: 'landscape', title: 'Turning to Spring' },
+    { file: 'Valerai_by_ashtreyhead.jpg', type: 'landscape', title: 'Valerai' },
+    { file: 'wally.jpg', type: 'sig', title: 'Wal-Mart' },
+    { file: 'Xaivier_by_ashtreyhead.jpg', type: 'landscape', title: 'Xaivier' }
+  ],
+
+  gardenFeeds: [
+    {
+      num: '01',
+      title: 'Ambient Feed \u00B7 Node 01',
+      heading: 'Canopy Feed 01 \u2014 Subterranean Cavern Sector',
+      desc: 'Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.',
+      video: 'media/growroom_2.mp4',
+      poster: 'images/feeds/poster_01.jpg'
+    },
+    {
+      num: '02',
+      title: 'Ambient Feed \u00B7 Node 02',
+      heading: 'Server Core 02 \u2014 Mainframe & Network Uplink',
+      desc: 'Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.',
+      video: 'media/serverroom_1.mp4',
+      poster: 'images/feeds/poster_02.jpg'
+    },
+    {
+      num: '03',
+      title: 'Ambient Feed \u00B7 Node 03',
+      heading: 'Canopy Feed 03 \u2014 Lower Aisle Hydro Array',
+      desc: 'Secondary cavern growth chamber monitoring high-density foliage and nutrient irrigation lines.',
+      video: 'media/growroom_3.mp4',
+      poster: 'images/feeds/poster_03.jpg'
+    },
+    {
+      num: '04',
+      title: 'Ambient Feed \u00B7 Node 04',
+      heading: 'Reactor Sub-Level 04 \u2014 Power & Cooling Sector',
+      desc: 'Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.',
+      video: 'media/steamroom.mp4',
+      poster: 'images/feeds/poster_04.jpg'
+    }
+  ],
+
+  growFallbackPool: [
+    {
+      category: 'grow',
+      source: 'EPIC GARDENING',
+      title: 'Soil Perlite Ratios, Fabric Pots & Root Zone Drainage Guide',
+      desc: 'How breathable containers and proper aeration amendments keep heirloom tomato roots healthy and prevent waterlogging.',
+      link: 'https://www.epicgardening.com/',
+      img: 'images/feeds/livinggarden.jpg'
+    },
+    {
+      category: 'grow',
+      source: 'HOMESTEAD & CHILL',
+      title: 'Pruning Indeterminate Tomatoes: Trellising, Suckers & Airflow',
+      desc: 'Opening up lower foliage for better airflow and directing plant energy toward strong trusses and ripening fruit.',
+      link: 'https://homesteadandchill.com/',
+      img: 'images/feeds/livinggarden2.jpg'
+    },
+    {
+      category: 'grow',
+      source: 'PLANET NATURAL',
+      title: 'Organic Pest Control: Beneficial Insects for Vegetable Gardens',
+      desc: 'Natural garden strategies to keep aphids, hornworms, and whiteflies off your tomatoes and houseplants.',
+      link: 'https://www.planetnatural.com/',
+      img: 'images/feeds/mock4.jpg'
+    }
+  ],
+
+  techFallbackPool: [
+    {
+      category: 'tech',
+      source: 'HACKADAY',
+      title: 'Building Custom Environmental Telemetry Nodes & Retro Hardware Mods',
+      desc: 'From 8-bit Sinclair ZX81 keyboard conversions to modern microcontroller sensor arrays and automated relays.',
+      link: 'https://hackaday.com/',
+      img: 'images/feeds/server.jpg'
+    },
+    {
+      category: 'tech',
+      source: 'SERVETHEHOME',
+      title: 'Quiet Home Lab Server Builds, Wake-on-LAN Automation & Power Efficiency',
+      desc: 'Configuring headless nodes, remote packet wake triggers, and low-wattage 24/7 home lab clusters.',
+      link: 'https://www.servethehome.com/',
+      img: 'images/feeds/server2.jpg'
+    },
+    {
+      category: 'tech',
+      source: 'ARS TECHNICA',
+      title: 'Cloud Infrastructure, Distributed Compute & Next-Gen Networking Protocols',
+      desc: 'Inside the hardware architectures powering modern distributed computing and local edge servers.',
+      link: 'https://arstechnica.com/',
+      img: 'images/projects/VS_thumb1.png'
+    }
+  ]
+};

@@ -18,17 +18,25 @@ Zero frameworks and zero build steps—built cleanly in vanilla HTML, CSS, and J
 
 ## Project Structure
 ```text
-├── index.html                           # Main page, semantic bands, PATCH drawer & modals
+├── index.html                           # Main page, semantic bands, CSP, PATCH drawer & modals
 ├── resume.html                          # Printable, privacy-safe public web resume
+├── 404.html                             # Custom dark-obsidian 404 route
 ├── css/
 │   └── style.css                        # Design tokens, dark/light themes & responsive grid
-├── js/
-│   └── main.js                          # Telemetry APIs, PATCH client, audio deck & UI state
-├── media/                               # 4 ambient workshop loop MP4 videos
+├── js/                                  # Native ES6 Modules (zero frameworks / zero build)
+│   ├── app.js                           # Entrypoint wiring UI, media, archives, telemetry & PATCH
+│   ├── config.js                        # Endpoints, project slides, Net Lab nodes & art catalog
+│   ├── utils.js                         # HTML escaping, safeUrl validator, timeouts & clipboard
+│   ├── ui.js                            # Command bar, modal focus traps, drawer, theme & a11y
+│   ├── media.js                         # Case Study modal, Ambient videos & YouTube audio deck
+│   ├── archives.js                      # 4-tab ART/CMA/GROW/TECH hub & RSS/CMA loaders
+│   ├── telemetry.js                     # Interactive Home Net Lab, GitHub stats & WAN ping trace
+│   └── patch.js                         # PATCH local ROM, Cloudflare Worker AI & session log
+├── media/                               # 4 web-optimized ambient workshop loop MP4 videos
 ├── images/
-│   ├── site/                            # Hero banner, bio portraits & PATCH avatar
-│   ├── projects/                        # Workbench case-study & DevTools screenshots
-│   ├── feeds/                           # Fallback artwork for Grow & Tech RSS cards
+│   ├── site/                            # Hero banner, portraits & PATCH avatar
+│   ├── projects/                        # Lossless dual-view & workbench case-study screenshots
+│   ├── feeds/                           # Video poster frames & fallback artwork for Grow/Tech RSS
 │   └── art/                             # 28 archived Terragen / Bryce / Apophysis pieces
 ├── CNAME                                # Custom domain for GitHub Pages
 ├── site.webmanifest + favicons          # Root browser/PWA icons
