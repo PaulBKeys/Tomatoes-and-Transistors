@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
     theme: 'tt_site_theme_v1',
     dailyFeed: 'tt_edge_rss_pool_v4',
     github: 'tt_github_telemetry_v5',
-    museumArt: 'tt_museum_art_pool_v3'
+    museumArt: 'tt_museum_art_pool_v4'
   },
 
   netlabNodes: {
@@ -229,6 +229,7 @@ export const SITE_CONFIG = {
       heading: 'Canopy Feed 01 \u2014 Subterranean Cavern Sector',
       desc: 'Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.',
       video: 'media/growroom_2.mp4',
+      hdVideo: 'media/hd/growroom_2_hd.mp4',
       poster: 'images/feeds/poster_01.jpg'
     },
     {
@@ -237,6 +238,7 @@ export const SITE_CONFIG = {
       heading: 'Server Core 02 \u2014 Mainframe & Network Uplink',
       desc: 'Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.',
       video: 'media/serverroom_1.mp4',
+      hdVideo: 'media/hd/serverroom_1_hd.mp4',
       poster: 'images/feeds/poster_02.jpg'
     },
     {
@@ -245,6 +247,7 @@ export const SITE_CONFIG = {
       heading: 'Canopy Feed 03 \u2014 Lower Aisle Hydro Array',
       desc: 'Secondary cavern growth chamber monitoring high-density foliage and nutrient irrigation lines.',
       video: 'media/growroom_3.mp4',
+      hdVideo: 'media/hd/growroom_3_hd.mp4',
       poster: 'images/feeds/poster_03.jpg'
     },
     {
@@ -253,6 +256,7 @@ export const SITE_CONFIG = {
       heading: 'Reactor Sub-Level 04 \u2014 Power & Cooling Sector',
       desc: 'Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.',
       video: 'media/steamroom.mp4',
+      hdVideo: 'media/hd/steamroom_hd.mp4',
       poster: 'images/feeds/poster_04.jpg'
     }
   ],

@@ -176,7 +176,7 @@ export function initMedia(ui) {
     }, 320);
   };
 
-  const loadAndPlayVideo = (videoEl, src, syncTime = 0, poster = '') => {
+  const loadAndPlayVideo = (videoEl, src, syncTime = 0, poster = '', fallbackSrc = '') => {
     if (!videoEl) return;
     videoEl.muted = true;
     videoEl.defaultMuted = true;
@@ -186,6 +186,17 @@ export function initMedia(ui) {
     }
     const isNewSrc = videoEl.getAttribute('src') !== src;
     if (isNewSrc) {
+      if (fallbackSrc && fallbackSrc !== src) {
+        videoEl.addEventListener('error', () => {
+          if (videoEl.getAttribute('src') === src) {
+            videoEl.setAttribute('src', fallbackSrc);
+            videoEl.load();
+            if (!prefersReducedMotion()) {
+              videoEl.play().catch(() => {});
+            }
+          }
+        }, { once: true });
+      }
       videoEl.setAttribute('src', src);
       videoEl.load();
     }
@@ -230,7 +241,7 @@ export function initMedia(ui) {
     if (modalGardenDesc) modalGardenDesc.textContent = feed.desc;
 
     if (activeModals.has(gardenModal)) {
-      loadAndPlayVideo(modalFeedVideo, feed.video, 0, feed.poster);
+      loadAndPlayVideo(modalFeedVideo, feed.hdVideo || feed.video, 0, feed.poster, feed.video);
     }
   };
 
@@ -308,7 +319,7 @@ export function initMedia(ui) {
       if (modalGardenDesc) modalGardenDesc.textContent = feed.desc;
 
       openModal(gardenModal);
-      loadAndPlayVideo(modalFeedVideo, feed.video, syncTime, feed.poster);
+      loadAndPlayVideo(modalFeedVideo, feed.hdVideo || feed.video, syncTime, feed.poster, feed.video);
       if (!prefersReducedMotion()) triggerCRTGlitch(modalGardenStage);
     });
   });

@@ -108,8 +108,51 @@ export function initUI() {
     backToTopBtn.classList.toggle('is-visible', shouldShow);
   };
 
+  const setModalExpanded = (modal, expanded) => {
+    if (!modal) return;
+    modal.classList.toggle('is-expanded', expanded);
+    const expandBtn = modal.querySelector('.modal-expand-btn');
+    if (expandBtn) {
+      expandBtn.setAttribute('aria-pressed', String(expanded));
+      expandBtn.setAttribute('title', expanded ? 'Restore modal size (F)' : 'Expand full-screen (F)');
+      expandBtn.setAttribute('aria-label', expanded ? 'Restore modal size' : 'Expand full-screen view');
+    }
+  };
+
+  const toggleModalExpanded = (modal) => {
+    if (!modal) return;
+    setModalExpanded(modal, !modal.classList.contains('is-expanded'));
+  };
+
+  document.querySelectorAll('.modal-overlay').forEach((modal) => {
+    const closeBtn = modal.querySelector('.modal-header .close-btn');
+    if (!closeBtn || modal.querySelector('.modal-expand-btn')) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'modal-expand-btn';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Expand full-screen view');
+    btn.setAttribute('title', 'Expand full-screen (F)');
+    btn.innerHTML =
+      '<svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>' +
+      '<svg class="icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleModalExpanded(modal);
+    });
+    closeBtn.parentNode.insertBefore(btn, closeBtn);
+
+    const mediaStage = modal.querySelector('.media-frame');
+    if (mediaStage) {
+      mediaStage.addEventListener('dblclick', () => toggleModalExpanded(modal));
+    }
+  });
+
   const closeModal = (modal) => {
     if (!modal) return;
+    setModalExpanded(modal, false);
     modal.style.display = 'none';
     activeModals.delete(modal);
     if (activeModals.size === 0) {
@@ -423,6 +466,13 @@ export function initUI() {
         const hook = modalHooks.get(modal);
         if (hook && hook.onNext) hook.onNext();
       });
+    } else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (document.activeElement?.tagName || '').toUpperCase();
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+        e.preventDefault();
+        const openList = Array.from(activeModals);
+        toggleModalExpanded(openList[openList.length - 1]);
+      }
     }
   });
 

@@ -141,13 +141,26 @@ export function initTelemetry(ui) {
     }).join('');
   };
 
+  const formatCompactCommitMsg = (raw = '', maxChars = 68) => {
+    const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (clean.length <= maxChars) return clean;
+    const slice = clean.slice(0, maxChars);
+    const lastComma = slice.lastIndexOf(',');
+    if (lastComma >= Math.floor(maxChars * 0.55)) {
+      return slice.slice(0, lastComma).trim();
+    }
+    const lastSpace = slice.lastIndexOf(' ');
+    return (lastSpace > 24 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-\u2014&]+$/, '').trim();
+  };
+
   const renderGitHubTelemetry = (container, commitsList, langSplit = defaultLangSplit) => {
     const commitsHtml = commitsList.slice(0, 3).map(c => {
       const safeDate = escapeHtml(c.dateStr);
       const safeHash = escapeHtml(c.hash);
-      const safeMsg = escapeHtml(c.msg);
+      const safeMsg = escapeHtml(formatCompactCommitMsg(c.msg));
+      const fullTitle = escapeHtml(c.msg);
       return `
-        <div class="github-commit-item" title="Click to view last ${GH_COMMIT_LIMIT} updates">
+        <div class="github-commit-item" title="${fullTitle}">
           <span class="gh-commit-date">${safeDate}</span> <span class="gh-commit-hash">#${safeHash}</span>
           <span class="github-commit-msg">${safeMsg}</span>
         </div>

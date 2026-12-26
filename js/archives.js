@@ -5,7 +5,7 @@ import { SITE_CONFIG } from './config.js';
 import { escapeHtml, safeUrl, htmlToPlainText, fetchWithTimeout } from './utils.js';
 
 export function initArchives(ui) {
-  const { openModal, closeModal, bindModalCloseEvents, registerModalHooks, attachTouchSwipe, isSwipeGuarded } = ui;
+  const { activeModals, openModal, closeModal, bindModalCloseEvents, registerModalHooks, attachTouchSwipe, isSwipeGuarded } = ui;
 
   /* ------------------------------------------------------------------------
      5. Personal Art Gallery (ART Tab) & Cleveland Museum of Art (CMA Tab)
@@ -135,7 +135,7 @@ export function initArchives(ui) {
             date: item.creation_date || 'n.d.',
             medium: item.technique || 'Public Domain Collection',
             cardUrl: item.images.web.url,
-            modalUrl: item.images.web.url,
+            modalUrl: (item.images.print && item.images.print.url) || item.images.web.url,
             sourceUrl: item.url || `https://www.clevelandart.org/art/${item.accession_number || ''}`
           }));
 
@@ -303,9 +303,10 @@ export function initArchives(ui) {
 
     if (isMuseum) {
       const modalDescText = `${item.artist} \u2022 ${item.date} \u2022 ${item.medium} \u2022 Cleveland Museum of Art (CC0)`;
-      const museumImgUrl = item.cardUrl || item.modalUrl;
+      const museumImgUrl = item.modalUrl || item.cardUrl;
+      const museumFallbackImg = item.cardUrl || localFallbackImg;
       if (modalArtTitle) modalArtTitle.textContent = 'Museum Archive \u00B7 Cleveland Museum of Art';
-      applyArtImageWithFallback(modalArtImg, modalArtBackdrop, museumImgUrl, localFallbackImg, item.title, true);
+      applyArtImageWithFallback(modalArtImg, modalArtBackdrop, museumImgUrl, museumFallbackImg, item.title, true);
       if (modalArtHeading) modalArtHeading.textContent = item.title;
       if (modalArtDesc) modalArtDesc.textContent = modalDescText;
       if (modalArtCounter) modalArtCounter.textContent = countLabel;
@@ -602,6 +603,37 @@ export function initArchives(ui) {
     let growOffset = 0;
     let techOffset = 0;
 
+    const trimCleanCopy = (raw = '', maxChars = 82, isTitle = false) => {
+      let clean = String(raw || '')
+        .replace(/The post[\s\S]*?appeared first on[\s\S]*$/i, '')
+        .replace(/\s*(\[\.{3}\]|\.{3}|…|read more\.?)\s*$/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!clean) return '';
+      if (clean.length <= maxChars) return clean;
+      const slice = clean.slice(0, maxChars);
+      if (!isTitle) {
+        const sentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('? '), slice.lastIndexOf('! '));
+        if (sentenceEnd >= Math.floor(maxChars * 0.45)) {
+          return slice.slice(0, sentenceEnd + 1).trim();
+        }
+      }
+      const sep = isTitle ? Math.max(slice.lastIndexOf(': '), slice.lastIndexOf(' - '), slice.lastIndexOf(' — ')) : -1;
+      if (isTitle && sep >= Math.floor(maxChars * 0.48)) {
+        return slice.slice(0, sep).trim();
+      }
+      const lastSpace = slice.lastIndexOf(' ');
+      let cut = (lastSpace > 18 ? slice.slice(0, lastSpace) : slice)
+        .replace(/[,;:\-\u2014&]+$/, '')
+        .trim();
+      if (!isTitle) {
+        cut = cut.replace(/(?:\s+(?:of|the|a|an|to|and|or|for|with|in|on|at|by|from|as|into|that|this|is|are|was|were))+$/i, '')
+          .replace(/[,;:\-\u2014&]+$/, '')
+          .trim();
+      }
+      return isTitle ? cut : (/[.!?]$/.test(cut) ? cut : `${cut}.`);
+    };
+
     const renderCategoryCard = (trackEl, badgeEl, pool, offset, category) => {
       if (!trackEl || !pool.length) return;
       const isTech = category === 'tech';
@@ -614,8 +646,13 @@ export function initArchives(ui) {
       const item = pool[idx];
 
       const safeLink = escapeHtml(safeUrl(item.link, 'https://github.com/PaulBKeys'));
-      const safeTitle = escapeHtml(item.title || 'Latest Update');
-      const safeDesc = escapeHtml(item.desc || `Read the full article on ${item.source || tagFallback}.`);
+      const fullTitle = item.title || 'Latest Update';
+      const displayTitle = trimCleanCopy(fullTitle, 42, true) || fullTitle;
+      const rawDesc = item.desc || `Read the full article on ${item.source || tagFallback}.`;
+      const displayDesc = trimCleanCopy(rawDesc, 78, false) || `Read the latest feature on ${item.source || tagFallback}.`;
+      const safeFullTitle = escapeHtml(fullTitle);
+      const safeTitle = escapeHtml(displayTitle);
+      const safeDesc = escapeHtml(displayDesc);
       const safeSource = escapeHtml(item.source || tagFallback);
       const safeImg = escapeHtml(safeUrl(item.img, fallbackImg));
 
@@ -624,9 +661,9 @@ export function initArchives(ui) {
       }
 
       trackEl.innerHTML = `
-        <a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb ${thumbClass} filmstrip-thumb--single" role="listitem" title="[${safeSource}] ${safeTitle}">
+        <a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="filmstrip-thumb ${thumbClass} filmstrip-thumb--single" role="listitem" title="[${safeSource}] ${safeFullTitle}">
           <span class="filmstrip-img-box">
-            <img src="${safeImg}" referrerpolicy="no-referrer" alt="${safeTitle}" loading="lazy" decoding="async">
+            <img src="${safeImg}" referrerpolicy="no-referrer" alt="${safeFullTitle}" loading="lazy" decoding="async">
             <span class="filmstrip-tag ${tagClass}">${safeSource}</span>
           </span>
           <span class="filmstrip-text-block">
