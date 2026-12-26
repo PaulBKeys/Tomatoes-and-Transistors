@@ -280,13 +280,26 @@ export function initPatch(ui) {
         }
         finalHtml = formatEdgeProseToHtml(data.answer);
         if (Array.isArray(data.sources) && data.sources.length > 0) {
+          const formatSourceLabel = (rawTitle, href) => {
+            const clean = String(rawTitle || '').replace(/\s+/g, ' ').trim();
+            if (!clean) {
+              try { return new URL(href).hostname.replace(/^www\./i, ''); } catch (e) { return 'Source'; }
+            }
+            if (clean.length <= 34) return clean;
+            const slice = clean.slice(0, 34);
+            const sep = Math.max(slice.lastIndexOf(' - '), slice.lastIndexOf(' | '), slice.lastIndexOf(': '));
+            if (sep >= 14) return slice.slice(0, sep).trim();
+            const lastSpace = slice.lastIndexOf(' ');
+            return (lastSpace >= 14 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-\u2014|]+$/, '').trim();
+          };
           const linksHtml = data.sources
             .slice(0, 4)
             .map(src => {
               const href = safeUrl(src && src.uri, '');
               if (!href) return '';
-              const label = escapeHtml((src.title || 'Source').slice(0, 42));
-              return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="gb-source-link">${label} &#8599;</a>`;
+              const fullTitle = String(src.title || 'Source').trim();
+              const label = escapeHtml(formatSourceLabel(fullTitle, href));
+              return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="gb-source-link" title="${escapeHtml(fullTitle)}">${label} &#8599;</a>`;
             })
             .filter(Boolean)
             .join('');

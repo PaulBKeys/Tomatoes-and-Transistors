@@ -49,7 +49,8 @@ export function initUI() {
     if (!heroOuterWrapper) return;
 
     const currentY = Math.max(0, window.scrollY);
-    if (window.innerWidth > 1200 || isNavMenuOpen() || activeModals.size > 0 || patchDrawerOpen || currentY <= 48) {
+    const navCollapseBreakpoint = patchDrawerOpen ? 1440 : 1200;
+    if (window.innerWidth > navCollapseBreakpoint || isNavMenuOpen() || activeModals.size > 0 || patchDrawerOpen || currentY <= 48) {
       setNavHidden(false);
       lastNavScrollY = currentY;
       return;
@@ -84,7 +85,8 @@ export function initUI() {
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1200 && isNavMenuOpen()) {
+      const navMax = patchDrawerOpen ? 1440 : 1200;
+      if (window.innerWidth > navMax && isNavMenuOpen()) {
         closeNavMenu();
       }
       updateNavAutoHide();

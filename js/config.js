@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V61.2 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V61.4 SITE CONFIGURATION
    ========================================================================== */
 export const SITE_CONFIG = {
   contact: {
@@ -35,22 +35,22 @@ export const SITE_CONFIG = {
   netlabNodes: {
     ws1: {
       head: 'WORKSTATION 01 \u00B7 VLAN 20 \u00B7 192.168.20.10/24',
-      detail: 'Primary workstation on CAT6 Access Port 1 — Wireshark, VS Code, local lab management & SSH.',
+      detail: 'Primary CAT6 workstation (Port 1) — Wireshark, VS Code, SSH & lab admin.',
       traces: ['lan']
     },
     ws2: {
       head: 'WORKSTATION 02 \u00B7 VLAN 20 \u00B7 192.168.20.11/24',
-      detail: 'Secondary desktop endpoint on CAT6 Access Port 2 — isolated from Lab VLAN 30 for reliable daily uptime.',
+      detail: 'Secondary CAT6 endpoint (Port 2) — isolated from Lab VLAN 30 for daily uptime.',
       traces: ['lan']
     },
     switch: {
       head: 'MANAGED SWITCH \u00B7 VLAN 10/20/30 \u00B7 192.168.10.2/24',
-      detail: '802.1Q trunking, port mirroring & access-port isolation bridging wired workstations to fiber WAN.',
+      detail: '802.1Q trunking, port mirroring & access-port isolation out to fiber WAN.',
       traces: ['lan', 'uplink']
     },
     router: {
       head: 'EDGE ROUTER \u00B7 1 GBPS FIBER WAN',
-      detail: 'Inter-VLAN routing gateway, DHCP/DNS resolver, and 802.1Q trunk uplink out to 1 Gbps fiber.',
+      detail: 'Inter-VLAN routing gateway, DHCP/DNS resolver & 802.1Q fiber uplink.',
       traces: ['uplink']
     }
   },
@@ -64,22 +64,22 @@ export const SITE_CONFIG = {
     fallbackCommits: [
       {
         dateStr: 'Today',
-        hash: '1009471',
-        msg: 'V61.1: ES6 modules, video compression, Cloudflare edge gateway, security hardening & QA polish',
+        hash: 'faee7e6',
+        msg: 'V61.3: zero-truncation polish, Theater Mode fullscreen across all modals, neutral ASK PATCH & on-demand 1080p HD feeds',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       },
       {
         dateStr: 'Today',
-        hash: '659d68b',
-        msg: 'V60.1: dark theme polish, lossless dual-view screenshots, workshop capability thumbnails & Net Lab modal',
+        hash: 'ba4240d',
+        msg: 'V61.2: CTA hierarchy, 6-slide Case Study overhaul, OPSEC cleanup, SEO & JS polishes',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       },
       {
-        dateStr: '1d ago',
-        hash: '3d884ee',
-        msg: 'V60.0: Modern matte indie redesign, 97% smaller images, Web Resume, Net Lab modal & ping sparkline',
+        dateStr: 'Today',
+        hash: '1009471',
+        msg: 'V61.1: ES6 modules, video compression, Cloudflare edge gateway, security hardening & QA polish',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       }
