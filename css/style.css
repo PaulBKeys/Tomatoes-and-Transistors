@@ -409,7 +409,17 @@ img, video, svg { max-width: 100%; }
   white-space: nowrap;
 }
 .dock-nav-link:hover { color: var(--text-primary); background: var(--pill-bg-hover); }
-.dock-nav-link.active { color: #ffffff; background: var(--accent-red); border-color: var(--accent-red); font-weight: 600; }
+.dock-nav-link.active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 -2px 0 var(--accent-red);
+  font-weight: 600;
+}
+.dock-nav-link[href="resume.html"] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
 
 /* Minimal Architectural Hairline Trace (Top Command Bar) */
 .command-center-slot {
@@ -481,8 +491,20 @@ img, video, svg { max-width: 100%; }
 .patch-label-short { display: none; }
 
 .utility-contact-btn .utility-icon { width: 12px; height: 12px; flex-shrink: 0; stroke: currentColor; }
-.utility-contact-btn { gap: 6px; padding: 0 12px; background: var(--pill-bg); color: var(--btn-ink); }
-.utility-contact-btn:hover { background: var(--pill-bg-hover); border-color: var(--btn-border-hover); color: #ffffff; }
+.utility-contact-btn {
+  gap: 6px;
+  padding: 0 13px;
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+  box-shadow: 0 1px 10px rgba(232, 93, 74, 0.24);
+}
+.utility-contact-btn:hover {
+  background: #f06d5b;
+  border-color: #f06d5b;
+  color: #ffffff;
+  box-shadow: 0 2px 14px rgba(232, 93, 74, 0.36);
+}
 .contact-label-short { display: none; }
 .theme-icon-btn { width: var(--btn-h-md); padding: 0; background: var(--pill-bg); color: #fbbf24; }
 .theme-icon-btn:active, .utility-contact-btn:active, .utility-patch-btn:active, .nav-menu-toggle:active { transform: translateY(1px); }
@@ -496,9 +518,9 @@ img, video, svg { max-width: 100%; }
 /* ==========================================================================
    3. EDITORIAL BANDS STACK & SMOKED-GLASS CARD SURFACE SYSTEM
    ========================================================================== */
-.dashboard-wrapper { max-width: var(--layout-max); margin: 0 auto; padding: 20px 24px 92px; }
-.editorial-stack { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.editorial-band { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.dashboard-wrapper { max-width: var(--layout-max); margin: 0 auto; padding: 14px 24px 96px; }
+.editorial-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.editorial-band { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
 /* Section Chapter Rails */
 .band-rail {
@@ -2463,10 +2485,12 @@ img, video, svg { max-width: 100%; }
   box-shadow: none;
 }
 :root[data-theme="light"] .dock-nav-tray { background: rgba(17, 20, 20, 0.04); border-color: rgba(17, 20, 20, 0.10); }
-:root[data-theme="light"] .nav-menu-toggle, :root[data-theme="light"] .theme-icon-btn, :root[data-theme="light"] .utility-contact-btn { background: var(--pill-bg); color: var(--text-primary); }
+:root[data-theme="light"] .nav-menu-toggle, :root[data-theme="light"] .theme-icon-btn { background: var(--pill-bg); color: var(--text-primary); }
+:root[data-theme="light"] .utility-contact-btn { background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; box-shadow: none; }
+:root[data-theme="light"] .utility-contact-btn:hover { background: #b12822; border-color: #b12822; color: #ffffff; }
 :root[data-theme="light"] .top-command-bar.is-menu-open .nav-menu-toggle { background: var(--accent-red); color: #ffffff; }
-:root[data-theme="light"] .dock-nav-link:hover, :root[data-theme="light"] .nav-menu-toggle:hover, :root[data-theme="light"] .utility-contact-btn:hover { color: var(--text-primary); background: var(--pill-bg-hover); }
-:root[data-theme="light"] .dock-nav-link.active { color: #ffffff; background: var(--accent-red); }
+:root[data-theme="light"] .dock-nav-link:hover, :root[data-theme="light"] .nav-menu-toggle:hover { color: var(--text-primary); background: var(--pill-bg-hover); }
+:root[data-theme="light"] .dock-nav-link.active { color: var(--text-primary); background: rgba(17, 20, 20, 0.06); border-color: rgba(17, 20, 20, 0.14); box-shadow: inset 0 -2px 0 var(--accent-red); }
 :root[data-theme="light"] .utility-patch-btn { color: #166534; background: var(--pill-green-bg); border-color: var(--btn-border-green); box-shadow: none; }
 :root[data-theme="light"] .utility-patch-btn:hover, :root[data-theme="light"] .utility-patch-btn[aria-expanded="true"] { color: #ffffff; background: var(--accent-green); border-color: var(--accent-green); box-shadow: none; }
 :root[data-theme="light"] .utility-patch-btn:hover .status-dot, :root[data-theme="light"] .utility-patch-btn[aria-expanded="true"] .status-dot { background: #ffffff; }

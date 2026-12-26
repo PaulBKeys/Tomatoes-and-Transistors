@@ -16,8 +16,8 @@ export const escapeHtml = (str = '') => String(str)
 export const safeUrl = (rawUrl, fallback = '#') => {
   if (!rawUrl || typeof rawUrl !== 'string') return fallback;
   const trimmed = rawUrl.trim();
-  if (!trimmed) return fallback;
-  if (/^(images|media)\/[a-zA-Z0-9._\-\/]+(\?v=[0-9.]+)?$/.test(trimmed)) {
+  if (!trimmed || trimmed.startsWith('//')) return fallback;
+  if (/^(images|media)\/[a-zA-Z0-9._\-\/]+(\?v=[0-9.]+)?$/.test(trimmed) && !trimmed.includes('..')) {
     return trimmed;
   }
   try {

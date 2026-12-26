@@ -408,6 +408,8 @@ export function initTelemetry(ui) {
     }
   };
 
+  let lastEdgeColo = '';
+
   const probeEdgePing = async () => {
     if (!netPingVal) return null;
     if (!navigator.onLine) {
@@ -441,6 +443,7 @@ export function initTelemetry(ui) {
         const data = await res.json();
         if (data && typeof data.colo === 'string' && /^[A-Z]{3}$/.test(data.colo)) {
           colo = data.colo;
+          lastEdgeColo = colo;
         }
       } catch (e) {}
       return recordPing(warmMs, ms, colo ? `CF ${colo}` : 'CF EDGE');
@@ -657,7 +660,7 @@ export function initTelemetry(ui) {
       }
       const pingMs = Math.max(1, Math.round(Math.min(...pings)));
       pings.forEach(p => renderPingSparkline(Math.max(1, Math.round(p))));
-      if (netPingVal) netPingVal.textContent = `${pingMs} ms • CF EDGE`;
+      if (netPingVal) netPingVal.textContent = `${pingMs} ms • ${lastEdgeColo ? `CF ${lastEdgeColo}` : 'CF EDGE'}`;
 
       netLinkVal.textContent = `Testing DL • ${pingMs}ms`;
       setUplinkMeter(62, `MEASURING DL • ${pingMs}ms`, 'is-testing');

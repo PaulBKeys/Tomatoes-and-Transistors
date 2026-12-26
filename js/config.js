@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V61.0 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V61.2 SITE CONFIGURATION
    ========================================================================== */
 export const SITE_CONFIG = {
   contact: {
@@ -64,6 +64,13 @@ export const SITE_CONFIG = {
     fallbackCommits: [
       {
         dateStr: 'Today',
+        hash: '1009471',
+        msg: 'V61.1: ES6 modules, video compression, Cloudflare edge gateway, security hardening & QA polish',
+        author: 'PaulBKeys',
+        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
+      },
+      {
+        dateStr: 'Today',
         hash: '659d68b',
         msg: 'V60.1: dark theme polish, lossless dual-view screenshots, workshop capability thumbnails & Net Lab modal',
         author: 'PaulBKeys',
@@ -73,13 +80,6 @@ export const SITE_CONFIG = {
         dateStr: '1d ago',
         hash: '3d884ee',
         msg: 'V60.0: Modern matte indie redesign, 97% smaller images, Web Resume, Net Lab modal & ping sparkline',
-        author: 'PaulBKeys',
-        url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
-      },
-      {
-        dateStr: '2d ago',
-        hash: 'd5897f9',
-        msg: 'V59.0: 3-band portfolio layout, razor buttons, IBM Plex fonts & organized repo structure',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       }
@@ -124,12 +124,12 @@ export const SITE_CONFIG = {
 
   projects: [
     {
-      tag: 'DUAL VIEW // LIVE DASHBOARD & CODE',
+      tag: 'DUAL VIEW // LIVE DASHBOARD & ES6 CODE',
       title: 'Tomatoes & Transistors: Dual-View Live Development',
-      desc: 'Side-by-side layout tuning and visual QA across the live telemetry dashboard and native ES module architecture—dialing in responsive breakpoints, dark/light themes, and zero-shift tab transitions.',
-      pills: ['HTML5 / CSS Grid', 'Native ES Modules', 'Visual QA', 'Responsive Design', '81% Smaller Media'],
-      notes: 'Workflow: Iterated live with zero build steps, Content Security Policy hardening, 81% video compression + poster frames, and 97% image optimization across desktop, tablet, and mobile.',
-      img: 'images/projects/Site_VS_Dual.png?v=4'
+      desc: 'Side-by-side architecture pairing the V61.2 telemetry dashboard with modular native ES6 utilities—dialing in responsive breakpoints, recruiter CTA hierarchy, DOMParser sanitization, and HTTPS-enforced URL safety.',
+      pills: ['HTML5 / CSS Grid', '8 Native ES Modules', 'DOMParser & CSP', '81% Smaller Media', 'Zero Dependencies'],
+      notes: 'Workflow: Iterated live with zero build steps, Content Security Policy across all pages, 81% video compression + poster frames, and 0px horizontal overflow across desktop, tablet, and mobile.',
+      img: 'images/projects/Site_VS_Dual.png?v=5'
     },
     {
       tag: 'SOURCE CODE // MODULAR ES6',
@@ -137,23 +137,39 @@ export const SITE_CONFIG = {
       desc: 'Architected in modular vanilla JavaScript (config, utils, ui, media, archives, telemetry, patch), coordinating live REST APIs, interactive Net Lab topology, HUD modals, and media syncing with zero dependencies.',
       pills: ['Vanilla JS (ES Modules)', 'GitHub REST API', 'Cloudflare Edge', 'DOM State & A11y'],
       notes: 'Architecture: Strict URL sanitization, modal keyboard focus traps, AbortController fetch timeouts, and localStorage fallbacks so every card stays responsive even when third-party feeds stall.',
-      img: 'images/projects/VS_Dual.png?v=3'
+      img: 'images/projects/VS_Dual.png?v=4'
     },
     {
-      tag: 'GITHUB // REPOSITORY',
-      title: 'Tomatoes & Transistors: Deployment, DNS & Search Indexing',
-      desc: 'Public repository tracking 60+ versions across HTML, CSS, and modular JS, powering both the hosted site and the live commit telemetry card on the dashboard.',
-      pills: ['Git & GitHub Pages', 'Custom CNAME / DNS', 'Google Search Console', 'Custom 404 & CSP', 'Version Control'],
-      notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, multi-device favicons, custom 404 route, and live REST API stats.',
-      img: 'images/projects/Github_thumb.png'
+      tag: 'GITHUB // REPOSITORY & LIVE TELEMETRY',
+      title: 'Tomatoes & Transistors: Deployment, DNS & GitHub API',
+      desc: 'Public repository tracking 117 commits across HTML, CSS, and 8 native ES6 modules—powering GitHub Pages custom CNAME hosting alongside the live GitHub REST API commit & language telemetry card.',
+      pills: ['Git & GitHub Pages', 'Custom CNAME / HTTPS', 'GitHub REST API', 'Google Search Console', 'CF Web Analytics'],
+      notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, cookie-free Cloudflare Web Analytics, custom 404 route, and 30-min cached API stats.',
+      img: 'images/projects/Github_thumb.png?v=2'
     },
     {
-      tag: 'CLOUDFLARE // EDGE WORKER',
-      title: 'PATCH Edge AI: Serverless Cloudflare Worker Proxy',
-      desc: 'Lightweight Cloudflare Worker routing gardening, networking, and general tech queries from the Grow Bench to live AI models while keeping API keys locked server-side.',
-      pills: ['Cloudflare Workers', 'Edge Compute', 'REST API Proxy', 'CORS & Secrets', 'Sub-ms CPU'],
-      notes: 'Architecture: Common gardening, resume, and networking lookups resolve instantly in-browser; open-ended questions route cleanly to the Cloudflare Worker with session history context.',
-      img: 'images/projects/cloudflare_Thumb.png'
+      tag: 'CLOUDFLARE // HARDENED EDGE GATEWAY',
+      title: 'patch-agent: Cloudflare Worker Gateway & Encrypted Secrets',
+      desc: 'Hardened serverless edge gateway powering 3 production routes (/api/ping, /api/rss, POST /) with encrypted Cloudflare Secrets (GEMINI_API_KEY, TAVILY_API_KEY), strict Origin (403), JSON (415), and 12 KB body (413) gates.',
+      pills: ['Cloudflare Workers', 'Encrypted Secrets', '403 / 415 / 413 Gates', '30m Edge RSS Cache', '723 us CPU'],
+      notes: 'Security: Eliminated all public CORS proxies and kept 10 RSS feed URLs + both API keys strictly server-side with nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer, and HTTPS citation normalization.',
+      img: 'images/projects/cloudflare_Thumb.png?v=2'
+    },
+    {
+      tag: 'EDGE RAG // TAVILY + GEMINI PIPELINE',
+      title: 'PATCH Edge AI: Live Tavily Web RAG & Slide-Push Terminal',
+      desc: 'End-to-end retrieval-augmented generation pipeline connecting the unblurred slide-push PATCH terminal to Tavily live web search and Gemini 3.5 Flash-Lite—returning grounded prose with clickable HTTPS WEB: citations.',
+      pills: ['Tavily Web RAG', 'Gemini 3.5 Flash-Lite', 'HTTPS Citations', '8-Turn Memory', 'Zero Key Exposure'],
+      notes: 'Pipeline: Local ROM resolves instant gardening, resume, and Net Lab lookups in-browser; open-ended questions route over HTTPS JSON to Cloudflare Edge -> Tavily Search -> Gemini synthesis.',
+      img: 'images/projects/Edge_RAG_Pipeline.png?v=1'
+    },
+    {
+      tag: 'CODE // DUAL ES6 MODULES',
+      title: 'Modular Client Code: PATCH AI & 3-Tier Edge Telemetry',
+      desc: 'Side-by-side walkthrough of two core ES6 modules: js/patch.js (HTML-escaped prose rendering + safeUrl WEB: citation chips) paired with js/telemetry.js (3-tier Cloudflare POP ping failover & sparkline engine).',
+      pills: ['Native ES6 Modules', 'XSS-Safe Rendering', 'AbortController Timeouts', '3-Tier Ping Failover', 'Zero Build Step'],
+      notes: 'Resilience: Every external fetch uses bounded timeouts and clean fallbacks—Cloudflare Worker /api/ping -> speed.cloudflare.com -> Network Information API RTT—so the dashboard never stalls.',
+      img: 'images/projects/Dual_ES6_Code.png?v=1'
     }
   ],
 

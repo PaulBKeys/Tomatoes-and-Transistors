@@ -153,7 +153,7 @@ export function initArchives(ui) {
           return true;
         }
       } catch (err) {
-        console.warn('Museum API unavailable.', err);
+        // Offline or rate-limited — UI falls back gracefully to retry card
       }
 
       return museumItems.length > 0;

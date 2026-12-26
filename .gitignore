@@ -8,3 +8,6 @@ desktop.ini
 *.bak
 *.tmp
 *.log
+
+# Local Agent Workspace Notes (keep private; never publish to GitHub Pages)
+AGENTS.md
