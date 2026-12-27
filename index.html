@@ -35,6 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/site/HeroBan.jpg" fetchpriority="high">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -78,7 +79,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=61.4">
+  <link rel="stylesheet" href="css/style.css?v=61.5">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -216,7 +217,7 @@
 
             <div id="growth" class="culture-ambient-bay open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
               <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
-                <video id="card-feed-video" class="live-feed-video" src="media/growroom_2.mp4" poster="images/feeds/poster_01.jpg" autoplay muted loop playsinline preload="metadata"></video>
+                <video id="card-feed-video" class="live-feed-video" src="media/growroom_2.mp4" poster="images/feeds/poster_01.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
               </div>
             </div>
 
@@ -253,14 +254,15 @@
                 <span>Featured Project</span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V61.4</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V61.5</span>
               </div>
             </div>
 
             <div class="featured-project-console">
               <div class="featured-project-thumbs">
-                <button type="button" class="featured-project-media open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Dual-View Live Dashboard and Modular ES6 Code">
-                  <img src="images/projects/Site_VS_Dual.png?v=5" alt="Tomatoes &amp; Transistors live dashboard side-by-side with modular ES6 source code" class="featured-project-img" width="1600" height="840" decoding="async">
+                <button type="button" id="card-project-stage" class="featured-project-media swipe-surface open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Dual-View Live Dashboard and Modular ES6 Code">
+                  <img id="featured-project-img" src="images/projects/Site_VS_Dual.png?v=5" alt="Tomatoes &amp; Transistors live dashboard side-by-side with modular ES6 source code" class="featured-project-img" width="1600" height="840" decoding="async" draggable="false">
+                  <span id="featured-project-slide-tag" class="filmstrip-tag filmstrip-tag--tech" aria-hidden="true">01 / 06 &middot; LIVE + ES6</span>
                 </button>
               </div>
 
@@ -276,7 +278,14 @@
             </div>
 
             <div class="featured-project-footer">
-              <span class="hud-meta-text">6-slide breakdown &middot; Zero dependencies</span>
+              <div class="project-slide-switcher" role="group" aria-label="Preview featured project slides">
+                <button type="button" class="project-slide-btn is-active" data-project-slide="0" aria-pressed="true" title="Slide 01: Dual-View Live Dashboard &amp; ES6">01</button>
+                <button type="button" class="project-slide-btn" data-project-slide="1" aria-pressed="false" title="Slide 02: Modular ES6 Architecture">02</button>
+                <button type="button" class="project-slide-btn" data-project-slide="2" aria-pressed="false" title="Slide 03: GitHub Repository &amp; Live Telemetry">03</button>
+                <button type="button" class="project-slide-btn" data-project-slide="3" aria-pressed="false" title="Slide 04: Cloudflare Worker Edge Gateway">04</button>
+                <button type="button" class="project-slide-btn" data-project-slide="4" aria-pressed="false" title="Slide 05: Tavily Web RAG + Gemini Pipeline">05</button>
+                <button type="button" class="project-slide-btn" data-project-slide="5" aria-pressed="false" title="Slide 06: PATCH AI &amp; 3-Tier Edge Telemetry Code">06</button>
+              </div>
               <button type="button" class="hud-badge hud-action-badge open-project-modal" aria-haspopup="dialog">CASE STUDY &#8599;</button>
             </div>
           </article>
@@ -427,8 +436,8 @@
 
             <div class="telemetry-dual-grid">
               <!-- Left Bay: GitHub Commits + Language Telemetry -->
-              <div id="github-card" class="telemetry-bay telemetry-bay-git open-github-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
-                <div class="bento-terminal" id="github-feed-content">
+              <div id="github-card" class="telemetry-bay telemetry-bay-git">
+                <div class="bento-terminal open-github-modal clickable-card" id="github-feed-content" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
                   Syncing repository telemetry...
                 </div>
                 <div class="github-card-footer">
@@ -688,7 +697,7 @@
 
   <!-- Side-Docked PATCH AI Assistant Drawer -->
   <div id="patch-drawer-backdrop" class="patch-drawer-backdrop" hidden></div>
-  <aside id="patch-drawer" class="patch-drawer theme-green" role="dialog" aria-modal="true" aria-labelledby="patch-drawer-title" aria-hidden="true">
+  <aside id="patch-drawer" class="patch-drawer theme-green" role="dialog" aria-modal="true" aria-labelledby="patch-drawer-title" aria-hidden="true" inert>
     <div id="grow-bench-card" class="patch-drawer-inner grow-agent-card">
       <div class="bento-header header-split grow-bench-header patch-drawer-header">
         <div class="header-title-group">
@@ -956,7 +965,7 @@
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame crt-viewport live-feed-stage swipe-surface" id="modal-garden-stage">
-          <video id="modal-feed-video" class="live-feed-video" poster="images/feeds/poster_01.jpg" muted loop playsinline preload="none"></video>
+          <video id="modal-feed-video" class="live-feed-video" poster="images/feeds/poster_01.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
         </div>
         <div class="modal-text modal-caption-block">
           <div class="modal-caption-text">
@@ -1162,7 +1171,7 @@
     &uarr;
   </button>
 
-  <script type="module" src="js/app.js?v=61.4"></script>
+  <script type="module" src="js/app.js?v=61.5"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f066ef47b2fb4d029c89249c8d5f7151"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

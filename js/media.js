@@ -8,12 +8,21 @@ export function initMedia(ui) {
   const { activeModals, openModal, closeModal, bindModalCloseEvents, registerModalHooks, attachTouchSwipe, isSwipeGuarded } = ui;
 
   /* ------------------------------------------------------------------------
-     4. Featured Project Case Study Modal (4-Slide Gallery + Workbench Rotation)
+     4. Featured Project Case Study Modal (6-Slide Gallery + Card Swipe/Ticks)
      ------------------------------------------------------------------------ */
   const projectsData = SITE_CONFIG.projects;
-  const PROJECT_THUMB_CYCLE_MS = SITE_CONFIG.timings.projectThumbCycleMs || 24000;
-  const projectsCard = document.getElementById('projects');
-  const projectThumbButtons = Array.from(document.querySelectorAll('.featured-project-thumbs .featured-project-media'));
+  const PROJECT_SHORT_TAGS = [
+    'LIVE + ES6',
+    'MODULAR ES6',
+    'GITHUB API',
+    'CLOUDFLARE',
+    'EDGE RAG',
+    'ES6 CODE'
+  ];
+  const cardProjectStage = document.getElementById('card-project-stage');
+  const featuredProjectImg = document.getElementById('featured-project-img');
+  const featuredProjectSlideTag = document.getElementById('featured-project-slide-tag');
+  const projectSlideBtns = Array.from(document.querySelectorAll('.project-slide-btn[data-project-slide]'));
   const projectModal = document.getElementById('featured-project-modal');
   const modalProjImg = document.getElementById('modal-project-img');
   const modalProjHeading = document.getElementById('modal-project-heading');
@@ -24,9 +33,9 @@ export function initMedia(ui) {
   const modalProjCounter = document.getElementById('modal-project-counter');
 
   let currentSlide = 0;
+  let cardProjectIndex = 0;
   let projectsPreloaded = false;
-  let projectThumbStep = 0;
-  let projectThumbInterval = null;
+  let projectSwipeAnimTimer = null;
 
   const preloadProjectShots = () => {
     if (projectsPreloaded) return;
@@ -38,47 +47,67 @@ export function initMedia(ui) {
     });
   };
 
-  const renderWorkbenchThumbs = (pairIndices) => {
-    if (projectThumbButtons.length < 2 || projectsData.length < 2) return;
-    projectThumbButtons.forEach((btn, slot) => {
-      const idx = pairIndices[slot] % projectsData.length;
-      const slide = projectsData[idx];
-      const img = btn.querySelector('img');
-      btn.setAttribute('data-project-index', String(idx));
-      btn.setAttribute('aria-label', `Open Case Study slide ${idx + 1}: ${slide.title}`);
-      if (img && img.getAttribute('src') !== slide.img) {
-        img.classList.add('is-swapping');
-        setTimeout(() => {
-          img.src = slide.img;
-          img.alt = slide.title;
-          requestAnimationFrame(() => img.classList.remove('is-swapping'));
-        }, 160);
+  const updateFeaturedProjectCard = (index, direction = null) => {
+    if (!projectsData.length) return;
+    cardProjectIndex = (index + projectsData.length) % projectsData.length;
+    const slide = projectsData[cardProjectIndex];
+    const numStr = String(cardProjectIndex + 1).padStart(2, '0');
+    const totalStr = String(projectsData.length).padStart(2, '0');
+    const shortTag = PROJECT_SHORT_TAGS[cardProjectIndex] || 'SLIDE';
+
+    if (featuredProjectImg) {
+      if (featuredProjectImg.getAttribute('src') !== slide.img) {
+        featuredProjectImg.src = slide.img;
+      }
+      featuredProjectImg.alt = slide.title;
+      if (direction && !prefersReducedMotion()) {
+        if (projectSwipeAnimTimer) clearTimeout(projectSwipeAnimTimer);
+        const animClass = direction === 'prev' ? 'art-swipe-prev' : 'art-swipe-next';
+        featuredProjectImg.classList.remove('art-swipe-next', 'art-swipe-prev');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            featuredProjectImg.classList.add(animClass);
+          });
+        });
+        projectSwipeAnimTimer = setTimeout(() => {
+          featuredProjectImg.classList.remove('art-swipe-next', 'art-swipe-prev');
+        }, 240);
+      }
+    }
+
+    if (featuredProjectSlideTag) {
+      featuredProjectSlideTag.textContent = `${numStr} / ${totalStr} \u00B7 ${shortTag}`;
+    }
+
+    if (cardProjectStage) {
+      cardProjectStage.setAttribute('data-project-index', String(cardProjectIndex));
+      cardProjectStage.setAttribute('aria-label', `Open Case Study slide ${cardProjectIndex + 1}: ${slide.title}`);
+    }
+
+    projectSlideBtns.forEach(btn => {
+      const match = Number(btn.getAttribute('data-project-slide')) === cardProjectIndex;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
+  };
+
+  projectSlideBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      preloadProjectShots();
+      const idx = parseInt(btn.getAttribute('data-project-slide'), 10);
+      if (!Number.isNaN(idx) && idx !== cardProjectIndex) {
+        const dir = idx > cardProjectIndex ? 'next' : 'prev';
+        updateFeaturedProjectCard(idx, dir);
       }
     });
-  };
+  });
 
-  const startProjectThumbRotation = () => {
-    if (projectThumbButtons.length < 2 || projectsData.length <= 2) return;
-    if (projectThumbInterval) clearInterval(projectThumbInterval);
-    projectThumbInterval = setInterval(() => {
-      if (document.hidden || activeModals.has(projectModal)) return;
-      preloadProjectShots();
-      projectThumbStep = (projectThumbStep + 1) % projectsData.length;
-      const leftIdx = projectThumbStep;
-      const rightIdx = (projectThumbStep + 2) % projectsData.length;
-      renderWorkbenchThumbs([leftIdx, rightIdx]);
-    }, PROJECT_THUMB_CYCLE_MS);
-  };
-
-  if (projectsCard && projectThumbButtons.length >= 2 && projectsData.length > 2) {
-    startProjectThumbRotation();
-    projectsCard.addEventListener('mouseenter', () => {
-      if (projectThumbInterval) clearInterval(projectThumbInterval);
-    });
-    projectsCard.addEventListener('mouseleave', () => {
-      if (!activeModals.has(projectModal)) startProjectThumbRotation();
-    });
-  }
+  attachTouchSwipe(
+    cardProjectStage,
+    () => { preloadProjectShots(); updateFeaturedProjectCard(cardProjectIndex + 1, 'next'); },
+    () => { preloadProjectShots(); updateFeaturedProjectCard(cardProjectIndex - 1, 'prev'); }
+  );
 
   const updateProjectSlide = (index) => {
     currentSlide = (index + projectsData.length) % projectsData.length;
@@ -131,7 +160,7 @@ export function initMedia(ui) {
       e.preventDefault();
       preloadProjectShots();
       const idxAttr = btn.getAttribute('data-project-index');
-      const targetIdx = idxAttr !== null ? parseInt(idxAttr, 10) : currentSlide;
+      const targetIdx = idxAttr !== null ? parseInt(idxAttr, 10) : cardProjectIndex;
       updateProjectSlide(Number.isNaN(targetIdx) ? 0 : targetIdx);
       openModal(projectModal);
     });

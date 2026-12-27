@@ -250,6 +250,33 @@ export function initUI() {
       }
     }, { passive: true });
 
+    let pointerDown = false;
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+
+    element.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      if (ignoreSelector && e.target.closest(ignoreSelector)) return;
+      pointerDown = true;
+      pointerStartX = e.clientX;
+      pointerStartY = e.clientY;
+    });
+
+    element.addEventListener('pointerup', (e) => {
+      if (!pointerDown || e.pointerType === 'touch') return;
+      pointerDown = false;
+      const diffX = e.clientX - pointerStartX;
+      const diffY = e.clientY - pointerStartY;
+      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY) * 1.1) {
+        lastSwipeAt = Date.now();
+        lastGlobalSwipeAt = lastSwipeAt;
+        if (diffX < 0 && onSwipeLeft) onSwipeLeft();
+        if (diffX > 0 && onSwipeRight) onSwipeRight();
+      }
+    });
+
+    element.addEventListener('pointercancel', () => { pointerDown = false; });
+
     element.addEventListener('click', (e) => {
       if (Date.now() - lastSwipeAt < 400) {
         e.preventDefault();
@@ -298,6 +325,7 @@ export function initUI() {
       requestAnimationFrame(() => patchDrawerBackdrop.classList.add('is-open'));
     }
     patchDrawer.classList.add('is-open');
+    patchDrawer.inert = false;
     patchDrawer.setAttribute('aria-hidden', 'false');
     if (patchDrawerToggle) patchDrawerToggle.setAttribute('aria-expanded', 'true');
     syncBackToTop();
@@ -320,6 +348,7 @@ export function initUI() {
     patchDrawerOpen = false;
     patchDrawer.classList.remove('is-open');
     patchDrawer.setAttribute('aria-hidden', 'true');
+    patchDrawer.inert = true;
     if (patchDrawerToggle) patchDrawerToggle.setAttribute('aria-expanded', 'false');
     if (patchDrawerBackdrop) {
       patchDrawerBackdrop.classList.remove('is-open');

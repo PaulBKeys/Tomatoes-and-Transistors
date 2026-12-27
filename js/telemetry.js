@@ -55,7 +55,7 @@ export function initTelemetry(ui) {
   const defaultLangSplit = SITE_CONFIG.github.defaultLangSplit;
 
   const githubCardRepoLink = document.getElementById('github-card-repo-link');
-  bindCardKeyboard(document.getElementById('github-card'));
+  bindCardKeyboard(document.getElementById('github-feed-content'));
   const githubModal = document.getElementById('github-repo-modal');
   const githubModalRepoName = document.getElementById('github-modal-repo-name');
   const githubModalRepoBadge = document.getElementById('github-modal-repo-badge');
