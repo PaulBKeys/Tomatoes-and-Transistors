@@ -123,7 +123,7 @@ export function initPatch(ui) {
       }
 
       if (/\bcontact\b|\bemail\b|\blinkedin\b|\bgithub\b|\breach\b/.test(q)) {
-        return '<p><strong>DIRECT CONTACT:</strong> Email <strong>ashtreyhead@gmail.com</strong>, view the printable web resume at <strong>resume.html</strong>, or connect on LinkedIn and GitHub via the <strong>GET IN TOUCH</strong> button in the top bar.</p>';
+        return '<p><strong>DIRECT CONTACT:</strong> Email <strong>paul@tomatoesandtransistors.com</strong>, view the printable web resume at <strong>resume.html</strong>, or connect on LinkedIn and GitHub via the <strong>GET IN TOUCH</strong> button in the top bar.</p>';
       }
 
       if (/\bph\b/.test(q)) {

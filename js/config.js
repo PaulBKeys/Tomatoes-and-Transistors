@@ -3,7 +3,7 @@
    ========================================================================== */
 export const SITE_CONFIG = {
   contact: {
-    email: 'ashtreyhead@gmail.com'
+    email: 'paul@tomatoesandtransistors.com'
   },
 
   audio: {
