@@ -1,14 +1,14 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V60.1 MODERN MATTE INDIE STUDIO & PORTFOLIO
+   TOMATOES & TRANSISTORS // V61.6 MODERN MATTE INDIE STUDIO & PORTFOLIO
    --------------------------------------------------------------------------
    0.  Design Tokens (Deep Obsidian-Emerald Dark + Crisp Tactile Light)
    1.  Base, Scrollbars, Focus States, Scroll Reveal & Keyframes
    2.  Sticky Frosted-Glass Top Command Bar (with ASK PATCH Trigger & Signal)
    3.  Editorial Bands Stack & Smoked-Glass Card Surface System
-   4.  Band 1: 60/40 Bento Top Row (Hero Banner + Green Signal + Bio Strip)
+   4.  Band 1: 60/40 Bento Top Row (Hero Banner + Capabilities)
    5.  Featured Project Recessed Console Bay & Footer
    6.  Shared Headers, Folder-Style Top Tabs, Backlit Pills & Typography
-   7.  Band 2: 60/40 Folder-Tabbed Systems (Telemetry/Net Lab + 5-Tab Hub)
+   7.  Band 2 & 3: Net Tools Shell, Ambient Feed, Telemetry & 4-Tab Hub
    8.  Side-Docked Scrolling PATCH AI Assistant Drawer
    9.  Card Accent Themes & Interactive Hover/Focus Glows
    10. Fixed Bottom Dock (Status Bar + Faint Signal + Audio Mini-Player)
@@ -266,23 +266,13 @@ body.modal-open { overflow: hidden; }
   body.drawer-open .portfolio-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  body.drawer-open .capabilities-card {
+  body.drawer-open .portfolio-grid .ambient-feed-card {
     grid-column: 1 / -1;
   }
-  body.drawer-open .capabilities-bay {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-  body.drawer-open .cap-group {
-    padding-bottom: 0;
-    border-bottom: none;
-    padding-right: 12px;
-    border-right: 1px solid var(--border-subtle);
-  }
-  body.drawer-open .cap-group:last-child {
-    padding-right: 0;
-    border-right: none;
+  body.drawer-open .portfolio-grid .ambient-feed-card .culture-ambient-bay,
+  body.drawer-open .portfolio-grid .ambient-feed-card .card-media-wrap {
+    min-height: 220px;
+    aspect-ratio: 16 / 9;
   }
   body.drawer-open .dock-status-group,
   body.drawer-open .dock-signal-slot {
@@ -306,11 +296,6 @@ body.modal-open { overflow: hidden; }
   body.drawer-open .hero-bento-grid,
   body.drawer-open .systems-grid {
     grid-template-columns: 1fr;
-  }
-  body.drawer-open .ambient-feed-card .culture-ambient-bay,
-  body.drawer-open .ambient-feed-card .card-media-wrap {
-    min-height: 220px;
-    aspect-ratio: 16 / 9;
   }
 }
 img, video, svg { max-width: 100%; }
@@ -379,7 +364,7 @@ img, video, svg { max-width: 100%; }
 .hud-action-badge:focus-visible, .github-footer-link:focus-visible, .github-modal-commit-row:focus-visible,
 .modal-nav-btn:focus-visible, .close-btn:focus-visible, .modal-expand-btn:focus-visible, .modal-action-link:focus-visible,
 .contact-copy-btn:focus-visible, .contact-mail-btn:focus-visible, .contact-link-btn:focus-visible,
-.mobile-back-to-top:focus-visible {
+.mobile-back-to-top:focus-visible, .nt-type-pill:focus-visible, .nt-reset-btn:focus-visible {
   outline: 2px solid var(--accent-green);
   outline-offset: 2px;
 }
@@ -682,7 +667,7 @@ img, video, svg { max-width: 100%; }
 }
 
 /* ==========================================================================
-   4. BAND 1: 60/40 BENTO TOP ROW (HERO BANNER + GREEN SIGNAL + BIO STRIP)
+   4. BAND 1: 60/40 BENTO TOP ROW (HERO BANNER + CAPABILITIES)
    ========================================================================== */
 .hero-bento-grid {
   display: grid;
@@ -1034,8 +1019,7 @@ img, video, svg { max-width: 100%; }
   top: 1px;
 }
 
-
-/* Dedicated Above-the-Fold Ambient Feed Card */
+/* Dedicated Ambient Feed Card */
 .ambient-feed-card {
   display: flex;
   flex-direction: column;
@@ -1049,7 +1033,7 @@ img, video, svg { max-width: 100%; }
   min-height: 184px;
 }
 
-/* Band 2: 3-Column Portfolio, Net Lab & Capabilities Grid */
+/* Band 2: 3-Column Portfolio, Net Tools & Ambient Feed Grid */
 .portfolio-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.12fr) minmax(0, 0.96fr);
@@ -1210,7 +1194,7 @@ img, video, svg { max-width: 100%; }
 .pulse-dot { animation: statusPulse 5.5s ease-in-out infinite; }
 .feed-cam-num { font-family: var(--font-mono); font-size: 0.62rem; color: inherit; font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 3px; }
 
-/* Flat Modern Underline Tab Bar (Replaces 2008 Rounded Folder Tabs) */
+/* Flat Modern Underline Tab Bar */
 .bento-card.folder-card {
   padding: 0;
   gap: 0;
@@ -1291,6 +1275,7 @@ img, video, svg { max-width: 100%; }
 }
 .theme-green .folder-tab.is-active { border-bottom-color: var(--accent-green); }
 .theme-red .folder-tab.is-active { border-bottom-color: var(--accent-red); }
+.theme-blue .folder-tab.is-active { border-bottom-color: var(--accent-blue); }
 .bento-card.card--passive .folder-tab.is-active {
   background: transparent;
 }
@@ -1307,6 +1292,7 @@ img, video, svg { max-width: 100%; }
 .tab-dot--red { background: var(--accent-red); }
 .tab-dot--amber { background: var(--accent-amber); }
 .tab-dot--green { background: var(--accent-green); }
+.tab-dot--blue { background: var(--accent-blue); }
 
 .folder-tab-controls {
   display: inline-flex;
@@ -1401,7 +1387,7 @@ img, video, svg { max-width: 100%; }
 }
 
 /* ==========================================================================
-   7. BAND 2: 60/40 FOLDER-TABBED SYSTEMS (TELEMETRY/NET LAB + 5-TAB HUB)
+   7. BAND 2 & 3: NET TOOLS SHELL, TELEMETRY & 4-TAB CULTURE HUB
    ========================================================================== */
 .systems-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 18px; align-items: stretch; min-width: 0; }
 .telemetry-dual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; flex: 1 1 auto; min-width: 0; }
@@ -1599,118 +1585,203 @@ img, video, svg { max-width: 100%; }
 }
 @container (max-width: 245px) { .net-stats-grid { grid-template-columns: 1fr; } }
 
-/* Net Lab Bay (Tab 2 inside Telemetry Hub) */
-.net-lab-bay {
+/* Net Tools Height-Locked Shell (Band 2 Center Slot) */
+.net-tools-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
+  height: 100%;
+}
+.net-tools-tab-bar {
+  padding: 0 14px;
+  gap: 6px;
+}
+.net-tools-tabs .folder-tab {
+  padding: 0 9px;
+  font-size: 0.63rem;
+}
+.net-tools-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px 14px 14px;
+}
+
+.nt-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 3px 2px 0;
+  background: var(--term-bg);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-bay);
+  flex-shrink: 0;
+  transition: border-color 0.16s ease;
+}
+.nt-input-row:focus-within {
+  border-color: var(--accent-blue);
+}
+.nt-input {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 2px 0 0;
+  height: 30px;
+  padding: 0 8px 0 10px;
   background: transparent;
   border: none;
-  border-radius: 0;
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  outline: none;
 }
-.net-lab-schematic { display: flex; flex-direction: column; justify-content: space-evenly; flex: 1 1 auto; gap: 8px; min-width: 0; }
-.net-lab-row { display: grid; grid-template-columns: 1fr; gap: 8px; min-width: 0; }
-.net-lab-row--endpoints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nt-input::placeholder {
+  color: var(--term-muted);
+}
+.nt-run-btn {
+  height: 24px;
+  padding: 0 10px;
+}
+.nt-reset-btn {
+  cursor: pointer;
+}
+.nt-reset-btn:hover {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
 
-.net-node-chip {
+.nt-dns-types {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.nt-type-pill {
   -webkit-appearance: none;
   appearance: none;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  width: 100%;
-  gap: 2px;
-  padding: 9px 11px;
-  border-radius: var(--radius-bay);
-  background: var(--term-bg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: none;
-  min-width: 0;
-  cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-}
-.net-node-chip:hover {
-  border-color: rgba(56, 189, 248, 0.45);
-  background: rgba(56, 189, 248, 0.055);
-}
-.net-node-chip.is-selected {
-  border-color: rgba(56, 189, 248, 0.72);
-  background: rgba(56, 189, 248, 0.11);
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.18);
-}
-.net-node-chip--core {
-  border-color: rgba(56, 189, 248, 0.34);
-  background: rgba(56, 189, 248, 0.055);
-}
-.net-node-chip--wan {
-  border-color: rgba(34, 197, 94, 0.34);
-  background: rgba(34, 197, 94, 0.05);
-}
-.net-node-chip--wan:hover {
-  border-color: rgba(34, 197, 94, 0.52);
-  background: rgba(34, 197, 94, 0.09);
-}
-.net-node-chip--wan.is-selected {
-  border-color: rgba(34, 197, 94, 0.78);
-  background: rgba(34, 197, 94, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.22);
-}
-.net-node-led {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  opacity: 0.55;
-  transition: opacity 0.16s ease, box-shadow 0.16s ease;
-}
-.net-node-chip.is-selected .net-node-led,
-.net-node-chip--core .net-node-led { background: var(--accent-blue); opacity: 1; box-shadow: 0 0 7px rgba(56, 189, 248, 0.85); }
-.net-node-chip--wan .net-node-led { background: var(--accent-green); opacity: 0.9; box-shadow: 0 0 6px rgba(34, 197, 94, 0.65); }
-.net-node-chip--wan.is-selected .net-node-led { background: var(--accent-green); opacity: 1; box-shadow: 0 0 8px rgba(34, 197, 94, 0.9); }
-.net-node-name { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; color: var(--text-primary); padding-right: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.net-node-sub { font-family: var(--font-mono); font-size: 0.59rem; font-weight: 400; letter-spacing: 0.03em; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.net-lab-trace { display: flex; align-items: center; gap: 8px; padding: 0 4px; opacity: 0.62; transition: opacity 0.18s ease; }
-.net-lab-trace.is-active { opacity: 1; }
-.net-trace-line { flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.32) 50%, transparent 100%); }
-.net-lab-trace.is-active .net-trace-line { background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.72) 50%, transparent 100%); }
-.net-trace-tag { font-family: var(--font-mono); font-size: 0.57rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent-blue); white-space: nowrap; }
-
-.netlab-inspector {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-subtle);
-  min-height: 60px;
-}
-.netlab-inspector-head {
+  flex: 1 1 0;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--btn-border);
+  background: var(--pill-bg);
+  color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.63rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.nt-type-pill:hover {
+  background: var(--pill-bg-hover);
+  color: var(--text-primary);
+}
+.nt-type-pill.is-active {
+  background: var(--pill-blue-bg);
+  border-color: var(--btn-border-blue);
+  color: #bae6fd;
+}
+:root[data-theme="light"] .nt-type-pill.is-active {
+  color: #0369a1;
+}
+
+.nt-readout {
+  flex: 1 1 0;
+  min-height: 150px;
+  max-height: 196px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--term-bg);
+  border: 1px solid var(--term-border);
+  border-radius: var(--radius-bay);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--term-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.28) transparent;
+}
+.nt-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+  word-break: break-word;
+}
+.nt-line:first-child {
+  padding-top: 0;
+}
+.nt-line:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.nt-line--muted {
+  color: var(--term-muted);
+  font-size: 0.64rem;
+}
+.nt-key {
+  flex: 0 0 76px;
+  color: var(--accent-blue);
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  line-height: 1.35;
-  color: var(--accent-blue);
-  white-space: normal;
-  overflow-wrap: break-word;
 }
-.netlab-inspector-detail {
-  font-family: var(--font-sans);
-  font-size: 0.81rem;
-  line-height: 1.44;
-  color: var(--text-secondary);
-  margin: 0;
+.nt-val {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-primary);
 }
 
-/* Right (40%): 5-Tab Workshop & Culture Folder-Tabbed Hub */
+/* Band 1 Capabilities Compact Rhythm (Matches 294px Hero Banner) */
+.hero-bento-grid .capabilities-card {
+  height: 100%;
+  gap: 10px;
+}
+.hero-bento-grid .capabilities-bay {
+  gap: 10px;
+  padding: 2px 0;
+}
+.hero-bento-grid .cap-group {
+  padding-bottom: 9px;
+}
+.hero-bento-grid .cap-group:last-child {
+  padding-bottom: 0;
+}
+.hero-bento-grid .cap-icon-box {
+  width: 34px;
+  height: 34px;
+}
+.hero-bento-grid .cap-group-text {
+  font-size: 0.79rem;
+  line-height: 1.42;
+}
+
+/* Band 2 Ambient Feed Full-Bleed Aspect Fill */
+.portfolio-grid .ambient-feed-card {
+  height: 100%;
+}
+.portfolio-grid .ambient-feed-card .culture-ambient-bay,
+.portfolio-grid .ambient-feed-card .card-media-wrap {
+  flex: 1 1 auto;
+  min-height: 240px;
+  height: 100%;
+}
+.portfolio-grid .ambient-feed-card .live-feed-video {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Right (40%): 4-Tab Workshop & Culture Folder-Tabbed Hub */
 .culture-hub-card { display: flex; flex-direction: column; }
 .culture-carousel-stage { display: flex; flex-direction: column; flex: 0 0 274px; height: 274px; min-height: 274px; max-height: 274px; min-width: 0; overflow: hidden; }
 .culture-panel { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; height: 100%; }
@@ -2301,7 +2372,6 @@ img, video, svg { max-width: 100%; }
   }
 }
 
-
 /* ==========================================================================
    11. MODALS (ABOUT, PROJECT, ART, AMBIENT, GITHUB, CONTACT, PATCH LOG, NETLAB)
    ========================================================================== */
@@ -2696,6 +2766,7 @@ img, video, svg { max-width: 100%; }
 :root[data-theme="light"] .folder-tab.is-active { background: transparent; color: var(--text-primary); border-color: transparent; border-bottom-color: var(--accent-amber); box-shadow: none; }
 :root[data-theme="light"] .theme-green .folder-tab.is-active { border-bottom-color: var(--accent-green); }
 :root[data-theme="light"] .theme-red .folder-tab.is-active { border-bottom-color: var(--accent-red); }
+:root[data-theme="light"] .theme-blue .folder-tab.is-active { border-bottom-color: var(--accent-blue); }
 :root[data-theme="light"] .bento-card.card--passive .folder-tab.is-active { background: transparent; }
 
 :root[data-theme="light"] .patch-drawer-backdrop { background: rgba(20, 24, 33, 0.42); }
@@ -2708,15 +2779,6 @@ img, video, svg { max-width: 100%; }
 :root[data-theme="light"] .bento-card.card--interactive,
 :root[data-theme="light"] .bento-card.card--passive { background-color: var(--bg-surface); border-color: var(--border-card); box-shadow: none; }
 :root[data-theme="light"] .featured-project-img { filter: none; }
-
-:root[data-theme="light"] .net-node-chip { background: var(--term-bg); border-color: rgba(17, 20, 20, 0.12); box-shadow: none; }
-:root[data-theme="light"] .net-node-chip:hover { background: rgba(2, 132, 199, 0.07); border-color: rgba(2, 132, 199, 0.44); }
-:root[data-theme="light"] .net-node-chip.is-selected { background: rgba(2, 132, 199, 0.12); border-color: rgba(2, 132, 199, 0.72); }
-:root[data-theme="light"] .net-node-chip--core { background: rgba(2, 132, 199, 0.06); border-color: rgba(2, 132, 199, 0.34); }
-:root[data-theme="light"] .net-node-chip--wan { background: rgba(21, 128, 61, 0.06); border-color: rgba(21, 128, 61, 0.32); }
-:root[data-theme="light"] .net-node-chip--wan.is-selected { background: rgba(21, 128, 61, 0.12); border-color: rgba(21, 128, 61, 0.72); }
-:root[data-theme="light"] .net-trace-line { background: linear-gradient(90deg, transparent 0%, rgba(2, 132, 199, 0.34) 50%, transparent 100%); }
-:root[data-theme="light"] .net-lab-trace.is-active .net-trace-line { background: linear-gradient(90deg, transparent 0%, rgba(2, 132, 199, 0.72) 50%, transparent 100%); }
 
 :root[data-theme="light"] .filmstrip-thumb { background: var(--term-bg); border-color: rgba(17, 20, 20, 0.10); }
 :root[data-theme="light"] .filmstrip-img-box img { filter: none; }
@@ -2856,17 +2918,14 @@ img, video, svg { max-width: 100%; }
   .dashboard-wrapper { padding: 18px 20px 92px; }
   .bottom-dock-bar { padding: 8px 20px; }
   .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .capabilities-card { grid-column: 1 / -1; }
-  .capabilities-bay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .cap-group { padding-bottom: 0; border-bottom: none; padding-right: 12px; border-right: 1px solid var(--border-subtle); }
-  .cap-group:last-child { padding-right: 0; border-right: none; }
+  .portfolio-grid .ambient-feed-card { grid-column: 1 / -1; }
+  .portfolio-grid .ambient-feed-card .culture-ambient-bay,
+  .portfolio-grid .ambient-feed-card .card-media-wrap { min-height: 220px; aspect-ratio: 16 / 9; }
   .featured-project-specs { white-space: normal; }
 }
 
 @media (max-width: 1080px) {
   .hero-bento-grid, .systems-grid { grid-template-columns: 1fr; }
-  .ambient-feed-card .culture-ambient-bay,
-  .ambient-feed-card .card-media-wrap { min-height: 220px; aspect-ratio: 16 / 9; }
   .featured-project-media { height: auto; aspect-ratio: 16 / 7; min-height: 140px; }
   .filmstrip-thumb--single .filmstrip-img-box { height: auto; aspect-ratio: 16 / 8; min-height: 160px; }
   .dock-status-group, .dock-signal-slot { display: none; }
@@ -2887,21 +2946,13 @@ img, video, svg { max-width: 100%; }
   .dock-nav-tray { left: 14px; right: 14px; }
   .editorial-stack, .hero-bento-grid, .systems-grid, .portfolio-grid { gap: 16px; }
   .portfolio-grid { grid-template-columns: 1fr; }
-  .capabilities-bay { display: flex; flex-direction: column; gap: 10px; }
-  .cap-group { padding-right: 0; border-right: none; padding-bottom: 9px; border-bottom: 1px solid var(--border-subtle); }
-  .cap-group:last-child { padding-bottom: 0; border-bottom: none; }
   .band-rail-meta { display: none; }
   .hero-utility-pill { gap: 5px; }
   .contact-label-full, .patch-label-full { display: none; }
   .contact-label-short, .patch-label-short { display: inline; }
   .utility-contact-btn, .utility-patch-btn { padding: 0 10px; font-size: 0.57rem; gap: 5px; }
 
-  .hero-bento-band,
-  .hero-bento-grid { display: contents; }
-  .hero-banner-card { order: 1; min-height: 240px; }
-  .portfolio-band { order: 2; }
-  .ambient-feed-card { order: 3; height: auto; }
-  .systems-band { order: 4; }
+  .hero-banner-card { min-height: 240px; }
   .hero-banner-img { object-position: 76% 30%; }
   .hero-banner-scrim { background: linear-gradient(180deg, rgba(6, 10, 9, 0.72) 0%, rgba(6, 10, 9, 0.86) 55%, rgba(6, 10, 9, 0.96) 100%); }
   .hero-banner-content { max-width: none; padding: 20px 18px; gap: 9px; }

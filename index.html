@@ -7,17 +7,17 @@
 
   <!-- Primary Meta & SEO -->
   <title>Paul Keys | Tomatoes &amp; Transistors</title>
-  <meta name="description" content="Paul Keys — IT &amp; Networking student, USAF avionics veteran, and hands-on systems builder. Live GitHub telemetry, interactive Home Net Lab, Edge AI assistant, and digital workshop.">
+  <meta name="description" content="Paul Keys — IT &amp; Networking student, USAF avionics veteran, and hands-on systems builder. Live GitHub telemetry, interactive Net Tools, Edge AI assistant, and digital workshop.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://tomatoesandtransistors.com/">
 
   <!-- Security Policy -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com https://openaccess-api.clevelandart.org https://ipapi.co https://ipwho.is https://speed.cloudflare.com https://patch-agent.ashtreyhead.workers.dev https://noembed.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com https://openaccess-api.clevelandart.org https://ipapi.co https://ipwho.is https://speed.cloudflare.com https://cloudflare-dns.com https://patch-agent.ashtreyhead.workers.dev https://noembed.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 
   <!-- Open Graph & Social -->
   <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
-  <meta property="og:description" content="IT &amp; Networking, hardware &amp; avionics diagnostics, zero-framework web engineering, interactive Home Net Lab, and Edge AI by Paul Keys.">
+  <meta property="og:description" content="IT &amp; Networking, hardware &amp; avionics diagnostics, zero-framework web engineering, interactive Net Tools, and Edge AI by Paul Keys.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tomatoesandtransistors.com/">
   <meta property="og:image" content="https://tomatoesandtransistors.com/images/site/HeroBan.jpg">
@@ -46,7 +46,7 @@
         "@type": "WebPage",
         "name": "Paul Keys | Tomatoes & Transistors",
         "url": "https://tomatoesandtransistors.com/",
-        "description": "IT & Networking portfolio, hardware & avionics diagnostics, interactive Home Net Lab, live telemetry dashboard, and digital workshop of Paul Keys.",
+        "description": "IT & Networking portfolio, hardware & avionics diagnostics, interactive Net Tools, live telemetry dashboard, and digital workshop of Paul Keys.",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://tomatoesandtransistors.com/images/site/HeroBan.jpg"
@@ -79,7 +79,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=61.5">
+  <link rel="stylesheet" href="css/style.css?v=61.6">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -160,8 +160,8 @@
   <div class="dashboard-wrapper">
     <main id="main-content" class="editorial-stack" tabindex="-1">
 
-      <!-- BAND 1: Above-the-Fold Identity (Hero Banner Left + Live Ambient Feed Right) -->
-      <section class="editorial-band hero-bento-band" aria-label="Hero and Live Ambient Feed">
+      <!-- BAND 1: Above-the-Fold Identity (Hero Banner Left + Capabilities Right) -->
+      <section class="editorial-band hero-bento-band" aria-label="Hero and Technical Capabilities">
         <div class="hero-bento-grid">
 
           <!-- Left (~61%): Hero Banner -->
@@ -202,163 +202,7 @@
             </div>
           </header>
 
-          <!-- Right (~39%): Dedicated Live Ambient Feed Window -->
-          <section class="bento-card theme-green card--hero ambient-feed-card" aria-label="Live Workshop Ambient Feed">
-            <div class="bento-header header-split">
-              <div class="header-title-group">
-                <span class="dot pulse-dot"></span>
-                <span>Ambient Feed</span>
-              </div>
-              <div class="header-controls-group">
-                <span id="garden-clock" class="hud-meta-text hud-time">00:00:00</span>
-                <button type="button" class="hud-badge hud-action-badge open-garden-modal" title="Open Ambient Feed full view" aria-haspopup="dialog">FEED <span id="garden-feed-num" class="feed-cam-num">01</span> &#8599;</button>
-              </div>
-            </div>
-
-            <div id="growth" class="culture-ambient-bay open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
-              <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
-                <video id="card-feed-video" class="live-feed-video" src="media/growroom_2.mp4" poster="images/feeds/poster_01.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-              </div>
-            </div>
-
-            <div class="media-card-foot">
-              <div class="feed-node-switcher" role="group" aria-label="Select ambient workshop feed">
-                <button type="button" class="feed-node-btn is-active" data-garden-node="0" aria-pressed="true" title="Node 01: Canopy Feed">01</button>
-                <button type="button" class="feed-node-btn" data-garden-node="1" aria-pressed="false" title="Node 02: Server Core">02</button>
-                <button type="button" class="feed-node-btn" data-garden-node="2" aria-pressed="false" title="Node 03: Hydro Array">03</button>
-                <button type="button" class="feed-node-btn" data-garden-node="3" aria-pressed="false" title="Node 04: Reactor Sub-Level">04</button>
-              </div>
-              <span class="hud-meta-text">Click video to expand</span>
-            </div>
-          </section>
-
-        </div>
-      </section>
-
-      <!-- BAND 2: Projects, Home Net Lab & Bench Capabilities (Portfolio / Job Search Row) -->
-      <section class="editorial-band portfolio-band reveal-band" aria-label="Featured Projects, Networking Lab, and Capabilities">
-        <div class="band-rail">
-          <span class="band-rail-index">01</span>
-          <span class="band-rail-title">Projects, Labs &amp; Capabilities</span>
-          <span class="band-rail-line" aria-hidden="true"></span>
-          <span class="band-rail-meta">IT &middot; Networking &middot; Hardware &middot; QA</span>
-        </div>
-
-        <div class="portfolio-grid">
-
-          <!-- Card 1: Featured Project -->
-          <article id="projects" class="bento-card theme-red featured-project-card card--hero" aria-label="Featured Project: Zero-Framework Telemetry Dashboard">
-            <div class="bento-header header-split">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span>Featured Project</span>
-              </div>
-              <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V61.5</span>
-              </div>
-            </div>
-
-            <div class="featured-project-console">
-              <div class="featured-project-thumbs">
-                <button type="button" id="card-project-stage" class="featured-project-media swipe-surface open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Dual-View Live Dashboard and Modular ES6 Code">
-                  <img id="featured-project-img" src="images/projects/Site_VS_Dual.png?v=5" alt="Tomatoes &amp; Transistors live dashboard side-by-side with modular ES6 source code" class="featured-project-img" width="1600" height="840" decoding="async" draggable="false">
-                  <span id="featured-project-slide-tag" class="filmstrip-tag filmstrip-tag--tech" aria-hidden="true">01 / 06 &middot; LIVE + ES6</span>
-                </button>
-              </div>
-
-              <div class="featured-project-copy">
-                <h2 class="featured-project-title">Zero-Framework Edge &amp; Telemetry Dashboard</h2>
-                <p class="featured-project-desc">
-                  Modular ES6 portfolio backed by a hardened Cloudflare Worker—routing Tavily RAG, Gemini AI, cached RSS, and live POP &amp; GitHub telemetry.
-                </p>
-                <div class="featured-project-specs" aria-label="Tech stack">
-                  HTML5 &middot; CSS Grid &middot; ES Modules &middot; Cloudflare Workers &middot; Tavily RAG
-                </div>
-              </div>
-            </div>
-
-            <div class="featured-project-footer">
-              <div class="project-slide-switcher" role="group" aria-label="Preview featured project slides">
-                <button type="button" class="project-slide-btn is-active" data-project-slide="0" aria-pressed="true" title="Slide 01: Dual-View Live Dashboard &amp; ES6">01</button>
-                <button type="button" class="project-slide-btn" data-project-slide="1" aria-pressed="false" title="Slide 02: Modular ES6 Architecture">02</button>
-                <button type="button" class="project-slide-btn" data-project-slide="2" aria-pressed="false" title="Slide 03: GitHub Repository &amp; Live Telemetry">03</button>
-                <button type="button" class="project-slide-btn" data-project-slide="3" aria-pressed="false" title="Slide 04: Cloudflare Worker Edge Gateway">04</button>
-                <button type="button" class="project-slide-btn" data-project-slide="4" aria-pressed="false" title="Slide 05: Tavily Web RAG + Gemini Pipeline">05</button>
-                <button type="button" class="project-slide-btn" data-project-slide="5" aria-pressed="false" title="Slide 06: PATCH AI &amp; 3-Tier Edge Telemetry Code">06</button>
-              </div>
-              <button type="button" class="hud-badge hud-action-badge open-project-modal" aria-haspopup="dialog">CASE STUDY &#8599;</button>
-            </div>
-          </article>
-
-          <!-- Card 2: Dedicated Interactive Home Net Lab Topology -->
-          <article id="netlab-section" class="bento-card theme-blue card--interactive netlab-card" aria-label="Home Network Switch and Router Lab">
-            <div class="bento-header header-split">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span>Home Net Lab</span>
-              </div>
-              <div class="header-controls-group">
-                <span class="hud-badge hud-badge--muted">IN PROGRESS</span>
-              </div>
-            </div>
-
-            <div id="network-lab-card" class="net-lab-bay">
-              <div class="net-lab-schematic" role="group" aria-label="Interactive home network topology — select a node to inspect">
-                <div class="net-lab-row net-lab-row--endpoints">
-                  <button type="button" class="net-node-chip" data-netlab-node="ws1" aria-pressed="false">
-                    <span class="net-node-led" aria-hidden="true"></span>
-                    <span class="net-node-name">WORKSTATION 01</span>
-                    <span class="net-node-sub">PRIMARY &middot; ETH</span>
-                  </button>
-                  <button type="button" class="net-node-chip" data-netlab-node="ws2" aria-pressed="false">
-                    <span class="net-node-led" aria-hidden="true"></span>
-                    <span class="net-node-name">WORKSTATION 02</span>
-                    <span class="net-node-sub">SECONDARY &middot; ETH</span>
-                  </button>
-                </div>
-
-                <div class="net-lab-trace" data-netlab-trace="lan" aria-hidden="true">
-                  <span class="net-trace-line"></span>
-                  <span class="net-trace-tag">CAT6 LAN</span>
-                  <span class="net-trace-line"></span>
-                </div>
-
-                <div class="net-lab-row">
-                  <button type="button" class="net-node-chip net-node-chip--core is-selected" data-netlab-node="switch" aria-pressed="true">
-                    <span class="net-node-led" aria-hidden="true"></span>
-                    <span class="net-node-name">MANAGED SWITCH</span>
-                    <span class="net-node-sub">VLAN &middot; TRUNK &middot; PORT LAB</span>
-                  </button>
-                </div>
-
-                <div class="net-lab-trace is-active" data-netlab-trace="uplink" aria-hidden="true">
-                  <span class="net-trace-line"></span>
-                  <span class="net-trace-tag">UPLINK</span>
-                  <span class="net-trace-line"></span>
-                </div>
-
-                <div class="net-lab-row">
-                  <button type="button" class="net-node-chip net-node-chip--wan" data-netlab-node="router" aria-pressed="false">
-                    <span class="net-node-led" aria-hidden="true"></span>
-                    <span class="net-node-name">EDGE ROUTER</span>
-                    <span class="net-node-sub">1 GBPS FIBER WAN</span>
-                  </button>
-                </div>
-              </div>
-
-              <div id="netlab-inspector" class="netlab-inspector" aria-live="polite">
-                <div class="netlab-inspector-head" id="netlab-inspector-head">MANAGED SWITCH &middot; VLAN 10/20/30 &middot; 192.168.10.2/24</div>
-                <p class="netlab-inspector-detail" id="netlab-inspector-detail">802.1Q trunking, port mirroring &amp; access-port isolation bridging wired workstations to fiber WAN.</p>
-              </div>
-            </div>
-
-            <div class="media-card-foot">
-              <span class="hud-meta-text">Click a node to inspect</span>
-              <button type="button" class="hud-badge hud-action-badge open-netlab-modal" aria-haspopup="dialog">LAB SPECS &#8599;</button>
-            </div>
-          </article>
-
-          <!-- Card 3: Bench Capabilities & Experience Summary -->
+          <!-- Right (~39%): Bench Capabilities & Experience Summary -->
           <article id="capabilities-card" class="bento-card theme-green card--interactive capabilities-card" aria-label="Technical Capabilities and Experience">
             <div class="bento-header header-split">
               <div class="header-title-group">
@@ -407,6 +251,153 @@
               <button type="button" class="hud-badge hud-action-badge open-about-modal" aria-haspopup="dialog">FULL BIO &#8599;</button>
             </div>
           </article>
+
+        </div>
+      </section>
+
+      <!-- BAND 2: Featured Project, Interactive Net Tools & Live Ambient Feed -->
+      <section class="editorial-band portfolio-band reveal-band" aria-label="Featured Projects, Network Diagnostics, and Live Feeds">
+        <div class="band-rail">
+          <span class="band-rail-index">01</span>
+          <span class="band-rail-title">Projects, Net Tools &amp; Feeds</span>
+          <span class="band-rail-line" aria-hidden="true"></span>
+          <span class="band-rail-meta">Case Studies &middot; DNS / RDAP / CIDR &middot; Live Feeds</span>
+        </div>
+
+        <div class="portfolio-grid">
+
+          <!-- Card 1: Featured Project -->
+          <article id="projects" class="bento-card theme-red featured-project-card card--hero" aria-label="Featured Project: Zero-Framework Telemetry Dashboard">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>Featured Project</span>
+              </div>
+              <div class="header-controls-group">
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V61.5</span>
+              </div>
+            </div>
+
+            <div class="featured-project-console">
+              <div class="featured-project-thumbs">
+                <button type="button" id="card-project-stage" class="featured-project-media swipe-surface open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Dual-View Live Dashboard and Modular ES6 Code">
+                  <img id="featured-project-img" src="images/projects/Site_VS_Dual.png?v=5" alt="Tomatoes &amp; Transistors live dashboard side-by-side with modular ES6 source code" class="featured-project-img" width="1600" height="840" decoding="async" draggable="false">
+                  <span id="featured-project-slide-tag" class="filmstrip-tag filmstrip-tag--tech" aria-hidden="true">01 / 06 &middot; LIVE + ES6</span>
+                </button>
+              </div>
+
+              <div class="featured-project-copy">
+                <h2 class="featured-project-title">Zero-Framework Edge &amp; Telemetry Dashboard</h2>
+                <p class="featured-project-desc">
+                  Modular ES6 portfolio backed by a hardened Cloudflare Worker—routing Tavily RAG, Gemini AI, cached RSS, and live POP &amp; GitHub telemetry.
+                </p>
+                <div class="featured-project-specs" aria-label="Tech stack">
+                  HTML5 &middot; CSS Grid &middot; ES Modules &middot; Cloudflare Workers &middot; Tavily RAG
+                </div>
+              </div>
+            </div>
+
+            <div class="featured-project-footer">
+              <div class="project-slide-switcher" role="group" aria-label="Preview featured project slides">
+                <button type="button" class="project-slide-btn is-active" data-project-slide="0" aria-pressed="true" title="Slide 01: Dual-View Live Dashboard &amp; ES6">01</button>
+                <button type="button" class="project-slide-btn" data-project-slide="1" aria-pressed="false" title="Slide 02: Modular ES6 Architecture">02</button>
+                <button type="button" class="project-slide-btn" data-project-slide="2" aria-pressed="false" title="Slide 03: GitHub Repository &amp; Live Telemetry">03</button>
+                <button type="button" class="project-slide-btn" data-project-slide="3" aria-pressed="false" title="Slide 04: Cloudflare Worker Edge Gateway">04</button>
+                <button type="button" class="project-slide-btn" data-project-slide="4" aria-pressed="false" title="Slide 05: Tavily Web RAG + Gemini Pipeline">05</button>
+                <button type="button" class="project-slide-btn" data-project-slide="5" aria-pressed="false" title="Slide 06: PATCH AI &amp; 3-Tier Edge Telemetry Code">06</button>
+              </div>
+              <button type="button" class="hud-badge hud-action-badge open-project-modal" aria-haspopup="dialog">CASE STUDY &#8599;</button>
+            </div>
+          </article>
+
+          <!-- Card 2: Height-Locked Interactive Net Tools Bench (Art-Card Tab Style) -->
+          <article id="net-tools-card" class="bento-card theme-blue folder-card card--interactive net-tools-card" data-active-tool="dns" aria-label="Browser Network Diagnostic Tools">
+            <div class="folder-tab-bar net-tools-tab-bar">
+              <div class="folder-tabs net-tools-tabs" role="tablist" aria-label="Network diagnostic tools">
+                <button type="button" class="folder-tab is-active" id="nt-tab-dns" role="tab" aria-selected="true" aria-controls="nt-readout" data-nt-tab="dns">
+                  <span class="tab-dot tab-dot--blue" aria-hidden="true"></span>
+                  <span>DNS</span>
+                </button>
+                <button type="button" class="folder-tab" id="nt-tab-whois" role="tab" aria-selected="false" aria-controls="nt-readout" data-nt-tab="whois">
+                  <span class="tab-dot tab-dot--amber" aria-hidden="true"></span>
+                  <span>WHOIS</span>
+                </button>
+                <button type="button" class="folder-tab" id="nt-tab-subnet" role="tab" aria-selected="false" aria-controls="nt-readout" data-nt-tab="subnet">
+                  <span class="tab-dot tab-dot--green" aria-hidden="true"></span>
+                  <span>SUBNET</span>
+                </button>
+                <button type="button" class="folder-tab" id="nt-tab-ip" role="tab" aria-selected="false" aria-controls="nt-readout" data-nt-tab="ip">
+                  <span class="tab-dot tab-dot--red" aria-hidden="true"></span>
+                  <span>IP</span>
+                </button>
+              </div>
+
+              <div class="folder-tab-controls">
+                <button type="button" class="hud-badge nt-reset-btn" id="nt-reset-btn" title="Reset tool output" aria-label="Reset tool output">CLR</button>
+              </div>
+            </div>
+
+            <div class="folder-card-body net-tools-body">
+              <!-- Input Row -->
+              <form id="nt-form" class="nt-input-row" autocomplete="off">
+                <input type="text" id="nt-input" class="nt-input" placeholder="tomatoesandtransistors.com" value="tomatoesandtransistors.com" aria-label="Domain, IP address, or CIDR block">
+                <button type="submit" id="nt-run-btn" class="hud-badge hud-action-badge nt-run-btn">RUN</button>
+              </form>
+
+              <!-- DNS Record Selector (Visible on DNS tab) -->
+              <div id="nt-dns-types" class="nt-dns-types" role="group" aria-label="DNS record type">
+                <button type="button" class="nt-type-pill is-active" data-dns-type="A" aria-pressed="true">A</button>
+                <button type="button" class="nt-type-pill" data-dns-type="AAAA" aria-pressed="false">AAAA</button>
+                <button type="button" class="nt-type-pill" data-dns-type="MX" aria-pressed="false">MX</button>
+                <button type="button" class="nt-type-pill" data-dns-type="TXT" aria-pressed="false">TXT</button>
+                <button type="button" class="nt-type-pill" data-dns-type="NS" aria-pressed="false">NS</button>
+              </div>
+
+              <!-- Height-Locked Scrollable Readout -->
+              <div id="nt-readout" class="nt-readout" role="tabpanel" aria-live="polite">
+                <div class="nt-line nt-line--muted">&gt; NET TOOLS // READY</div>
+                <div class="nt-line"><span class="nt-key">MODE</span><span class="nt-val">Cloudflare DoH (DNS-over-HTTPS)</span></div>
+                <div class="nt-line"><span class="nt-key">TARGET</span><span class="nt-val">tomatoesandtransistors.com</span></div>
+                <div class="nt-line nt-line--muted">Press RUN to query live records.</div>
+              </div>
+
+              <!-- Anchored Footer -->
+              <div class="media-card-foot">
+                <span id="nt-status" class="hud-meta-text">DoH &middot; READY</span>
+                <button type="button" id="nt-copy-btn" class="hud-badge hud-action-badge" title="Copy diagnostic output">COPY</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Moved Live Ambient Feed Window -->
+          <section class="bento-card theme-green card--hero ambient-feed-card" aria-label="Live Workshop Ambient Feed">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot pulse-dot"></span>
+                <span>Ambient Feed</span>
+              </div>
+              <div class="header-controls-group">
+                <span id="garden-clock" class="hud-meta-text hud-time">00:00:00</span>
+                <button type="button" class="hud-badge hud-action-badge open-garden-modal" title="Open Ambient Feed full view" aria-haspopup="dialog">FEED <span id="garden-feed-num" class="feed-cam-num">01</span> &#8599;</button>
+              </div>
+            </div>
+
+            <div id="growth" class="culture-ambient-bay open-garden-modal clickable-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Ambient Feed full view">
+              <div class="card-media-wrap crt-viewport live-feed-stage swipe-surface" id="card-garden-stage">
+                <video id="card-feed-video" class="live-feed-video" src="media/growroom_2.mp4" poster="images/feeds/poster_01.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+              </div>
+            </div>
+
+            <div class="media-card-foot">
+              <div class="feed-node-switcher" role="group" aria-label="Select ambient workshop feed">
+                <button type="button" class="feed-node-btn is-active" data-garden-node="0" aria-pressed="true" title="Node 01: Canopy Feed">01</button>
+                <button type="button" class="feed-node-btn" data-garden-node="1" aria-pressed="false" title="Node 02: Server Core">02</button>
+                <button type="button" class="feed-node-btn" data-garden-node="2" aria-pressed="false" title="Node 03: Hydro Array">03</button>
+                <button type="button" class="feed-node-btn" data-garden-node="3" aria-pressed="false" title="Node 04: Reactor Sub-Level">04</button>
+              </div>
+              <span class="hud-meta-text">Click video to expand</span>
+            </div>
+          </section>
 
         </div>
       </section>
@@ -1171,7 +1162,7 @@
     &uarr;
   </button>
 
-  <script type="module" src="js/app.js?v=61.5"></script>
+  <script type="module" src="js/app.js?v=61.6"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f066ef47b2fb4d029c89249c8d5f7151"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
