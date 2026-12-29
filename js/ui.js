@@ -529,7 +529,7 @@ export function initUI() {
     }
 
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isLight ? '#ece8de' : '#060808');
+      themeColorMeta.setAttribute('content', isLight ? '#f2efe8' : '#060808');
     }
 
     if (persist) {

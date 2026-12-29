@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V61.8 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V61.9 SITE CONFIGURATION
    ========================================================================== */
 export const SITE_CONFIG = {
   contact: {
