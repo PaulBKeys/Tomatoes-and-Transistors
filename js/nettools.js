@@ -207,16 +207,22 @@ export function initNetTools() {
     const t0 = performance.now();
     try {
       const res = await fetchWithTimeout(`${RDAP_WORKER_URL}?type=domain&q=${encodeURIComponent(domain)}`, {}, 8000);
-      if (res.status === 404) {
-        setStatus('RDAP \u00B7 ROUTE PENDING');
+      const data = await res.json().catch(() => ({}));
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+
+      if (!res.ok) {
+        const statusLabels = {
+          NOT_FOUND: 'UNREGISTERED',
+          UNSUPPORTED_TLD: 'TLD UNSUPPORTED',
+          RATE_LIMITED: 'RATE LIMITED'
+        };
+        const label = statusLabels[data.code] || `HTTP ${res.status}`;
+        setStatus(`RDAP \u00B7 ${label}`);
         return renderLines(
-          [{ key: 'STATUS', val: 'Add /api/rdap route to your Cloudflare Worker to enable live WHOIS.' }],
+          [{ key: 'STATUS', val: data.error || `Lookup failed (HTTP ${res.status})` }],
           `> WHOIS // ${domain}`
         );
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const ms = Math.max(1, Math.round(performance.now() - t0));
 
       const rows = [
         { key: 'DOMAIN', val: data.domain || domain },

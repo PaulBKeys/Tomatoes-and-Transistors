@@ -733,8 +733,29 @@
     </div>
   </aside>
 
-  <!-- Fixed Bottom Dock: System Status + Faint Signal Trace + Integrated Audio Mini-Player -->
-  <div class="bottom-dock-shell">
+  <!-- Fixed Bottom Dock: Collapsible Audio & Status Drawer -->
+  <div class="bottom-dock-shell is-collapsed" id="bottom-dock-shell">
+    <div class="audio-drawer-tab">
+      <button type="button" id="yt-mini-play-btn" class="yt-mini-play-btn" title="Play or Pause" aria-label="Play or Pause">
+        <svg class="yt-ctrl-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="audio-drawer-toggle"
+        class="audio-drawer-toggle"
+        aria-expanded="false"
+        aria-controls="audio-deck-card"
+        title="Toggle audio deck"
+        aria-label="Toggle audio deck"
+      >
+        <span class="status-indicator-dot audio-status-dot" aria-hidden="true"></span>
+        <span class="audio-drawer-label" id="yt-mini-title">AUDIO DECK</span>
+        <span class="audio-drawer-chevron" aria-hidden="true">&#9652;</span>
+      </button>
+    </div>
+
     <footer class="bottom-dock-bar" id="audio-deck-card" aria-label="System Status and YouTube Audio Deck">
       <div class="dock-status-group">
         <span class="status-indicator-dot audio-status-dot" aria-hidden="true"></span>
@@ -804,10 +825,11 @@
 
         <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw&amp;si=uvTjkJjl_xY5oSMp&amp;drli=1" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="hud-badge yt-header-btn" title="Open playlist on YouTube Music" aria-label="Open playlist on YouTube Music (opens in new tab)">YT &#8599;</a>
       </div>
-
-      <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true" inert></div>
     </footer>
   </div>
+
+  <!-- Keep YouTube host outside the sliding drawer so playback never pauses when collapsed -->
+  <div id="yt-audio-host" class="yt-hidden-host" aria-hidden="true" inert></div>
 
   <!-- Modals -->
   <div id="about-me-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
