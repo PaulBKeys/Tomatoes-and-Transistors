@@ -402,6 +402,8 @@ export function initMedia(ui) {
      10. Docked YouTube Audio Deck (Lazy-Loaded on Interaction)
      ------------------------------------------------------------------------ */
   const audioDeckCard = document.getElementById('audio-deck-card');
+  const ytDrawerToggle = document.getElementById('yt-drawer-toggle');
+  const ytTrackRow = audioDeckCard ? audioDeckCard.querySelector('.yt-track-row') : null;
   const ytTrackThumb = document.getElementById('yt-track-thumb');
   const ytTrackTitle = document.getElementById('yt-track-title');
   const ytTrackArtist = document.getElementById('yt-track-artist');
@@ -416,6 +418,51 @@ export function initMedia(ui) {
   const ytProgressTrack = document.getElementById('yt-progress-track');
   const ytProgressFill = document.getElementById('yt-progress-fill');
   const ytHostEl = document.getElementById('yt-audio-host');
+
+  const setAudioDrawerExpanded = (expanded) => {
+    if (!audioDeckCard) return;
+    audioDeckCard.classList.toggle('is-expanded', expanded);
+    if (ytDrawerToggle) {
+      ytDrawerToggle.setAttribute('aria-expanded', String(expanded));
+      ytDrawerToggle.setAttribute('title', expanded ? 'Collapse audio deck' : 'Expand audio deck');
+      ytDrawerToggle.setAttribute('aria-label', expanded ? 'Collapse audio deck' : 'Expand audio deck');
+    }
+  };
+
+  // Always start closed (slim bar) on page load / BFCache restore; never auto-start music
+  setAudioDrawerExpanded(false);
+  window.addEventListener('pageshow', () => setAudioDrawerExpanded(false));
+
+  if (ytDrawerToggle && audioDeckCard) {
+    ytDrawerToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setAudioDrawerExpanded(!audioDeckCard.classList.contains('is-expanded'));
+    });
+
+    if (ytTrackRow) {
+      ytTrackRow.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          setAudioDrawerExpanded(!audioDeckCard.classList.contains('is-expanded'));
+        }
+      });
+    }
+
+    window.addEventListener('tt:collapse-audio-drawer', () => {
+      setAudioDrawerExpanded(false);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && audioDeckCard.classList.contains('is-expanded') && activeModals.size === 0) {
+        setAudioDrawerExpanded(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && audioDeckCard.classList.contains('is-expanded')) {
+        setAudioDrawerExpanded(false);
+      }
+    }, { passive: true });
+  }
 
   if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
   if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
@@ -435,6 +482,7 @@ export function initMedia(ui) {
   let ytProgressTimer = null;
   let ytConsecutiveErrors = 0;
   let ytMetaRetryTimers = [];
+  let ytWantPlayOnCue = false;
 
   const formatAudioTime = (sec) => {
     if (!Number.isFinite(sec) || sec < 0) return '00:00';
@@ -626,6 +674,7 @@ export function initMedia(ui) {
             const { action, payload } = ytPendingAction;
             ytPendingAction = null;
             if (action === 'toggle' || action === 'shuffle') {
+              ytWantPlayOnCue = true;
               const list = typeof ytPlayer.getPlaylist === 'function' ? ytPlayer.getPlaylist() : null;
               if (Array.isArray(list) && list.length > 1 && typeof ytPlayer.loadPlaylist === 'function') {
                 const startIdx = Math.floor(Math.random() * list.length);
@@ -646,6 +695,12 @@ export function initMedia(ui) {
           scheduleAudioMetaSync();
         },
         onStateChange: (e) => {
+          if (e.data === 1) {
+            ytWantPlayOnCue = false;
+          } else if (e.data === 5 && ytWantPlayOnCue && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+            ytWantPlayOnCue = false;
+            ytPlayer.playVideo();
+          }
           const complete = syncAudioUI(e.data);
           if (!complete) scheduleAudioMetaSync();
         },

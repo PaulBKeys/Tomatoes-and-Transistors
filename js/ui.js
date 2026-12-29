@@ -177,6 +177,7 @@ export function initUI() {
     if (!modal) return;
     closeNavMenu();
     setNavHidden(false);
+    window.dispatchEvent(new CustomEvent('tt:collapse-audio-drawer'));
     if (activeModals.size === 0) {
       lastFocusedElement = document.activeElement;
     }
@@ -313,6 +314,7 @@ export function initUI() {
     if (!patchDrawer || patchDrawerOpen) return;
     closeNavMenu();
     setNavHidden(false);
+    window.dispatchEvent(new CustomEvent('tt:collapse-audio-drawer'));
     syncPatchModalMode();
     if (patchDrawerCloseTimer) {
       clearTimeout(patchDrawerCloseTimer);
@@ -392,11 +394,11 @@ export function initUI() {
   bindModalCloseEvents(aboutModal);
 
   const netlabModal = document.getElementById('netlab-modal');
-  document.querySelectorAll('.open-netlab-modal').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal(netlabModal);
-    });
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.open-netlab-modal');
+    if (!trigger) return;
+    e.preventDefault();
+    openModal(netlabModal);
   });
   bindModalCloseEvents(netlabModal);
 

@@ -116,6 +116,7 @@ export function initNetTools() {
       tab.setAttribute('aria-selected', String(match));
     });
 
+    if (readout) readout.setAttribute('aria-labelledby', `nt-tab-${tool}`);
     if (dnsTypesWrap) dnsTypesWrap.hidden = tool !== 'dns';
     input.placeholder = meta.placeholder;
     input.value = meta.defaultVal;
@@ -304,8 +305,19 @@ export function initNetTools() {
   };
 
   /* ---- Event Listeners ---- */
-  tabs.forEach((tab) => {
+  tabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => setActiveTool(tab.getAttribute('data-nt-tab')));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        const nextTab = tabs[(idx + delta + tabs.length) % tabs.length];
+        if (nextTab) {
+          setActiveTool(nextTab.getAttribute('data-nt-tab'));
+          nextTab.focus();
+        }
+      }
+    });
   });
 
   dnsTypePills.forEach((pill) => {

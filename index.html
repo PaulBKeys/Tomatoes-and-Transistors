@@ -79,7 +79,7 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css?v=61.6">
+  <link rel="stylesheet" href="css/style.css?v=61.8">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -274,7 +274,7 @@
                 <span>Featured Project</span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V61.5</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V61.8</span>
               </div>
             </div>
 
@@ -354,11 +354,11 @@
               </div>
 
               <!-- Height-Locked Scrollable Readout -->
-              <div id="nt-readout" class="nt-readout" role="tabpanel" aria-live="polite">
-                <div class="nt-line nt-line--muted">&gt; NET TOOLS // READY</div>
+              <div id="nt-readout" class="nt-readout" role="tabpanel" aria-labelledby="nt-tab-dns" aria-live="polite">
+                <div class="nt-line nt-line--muted">&gt; DNS // READY</div>
                 <div class="nt-line"><span class="nt-key">MODE</span><span class="nt-val">Cloudflare DoH (DNS-over-HTTPS)</span></div>
                 <div class="nt-line"><span class="nt-key">TARGET</span><span class="nt-val">tomatoesandtransistors.com</span></div>
-                <div class="nt-line nt-line--muted">Press RUN to query live records.</div>
+                <div class="nt-line nt-line--muted">Press RUN to execute.</div>
               </div>
 
               <!-- Anchored Footer -->
@@ -749,7 +749,10 @@
         <div class="yt-track-row">
           <img src="images/site/HeroBan.jpg" alt="Track cover" id="yt-track-thumb" class="yt-track-thumb" width="1600" height="1067" decoding="async">
           <div class="yt-track-meta">
-            <div class="yt-track-title clamp-1" id="yt-track-title">T&amp;T Workshop Mix</div>
+            <div class="yt-track-title-row">
+              <span class="yt-mobile-status-dot" aria-hidden="true"></span>
+              <div class="yt-track-title clamp-1" id="yt-track-title">T&amp;T Workshop Mix</div>
+            </div>
             <div class="yt-track-subline">
               <span class="yt-track-artist clamp-1" id="yt-track-artist">Ready to play</span>
             </div>
@@ -803,6 +806,12 @@
         </div>
 
         <a href="https://music.youtube.com/playlist?list=PLSebMVy5d6tw&amp;si=uvTjkJjl_xY5oSMp&amp;drli=1" target="_blank" rel="noopener noreferrer" id="yt-playlist-link" class="hud-badge yt-header-btn" title="Open playlist on YouTube Music" aria-label="Open playlist on YouTube Music (opens in new tab)">YT &#8599;</a>
+
+        <button type="button" id="yt-drawer-toggle" class="yt-ctrl-btn yt-drawer-toggle" aria-expanded="false" aria-controls="audio-deck-card" title="Expand audio deck" aria-label="Expand audio deck">
+          <svg class="yt-ctrl-svg yt-drawer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
       </div>
     </footer>
   </div>
@@ -1163,7 +1172,7 @@
     &uarr;
   </button>
 
-  <script type="module" src="js/app.js?v=61.6"></script>
+  <script type="module" src="js/app.js?v=61.8"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f066ef47b2fb4d029c89249c8d5f7151"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
