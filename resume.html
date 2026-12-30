@@ -477,7 +477,7 @@
         <div class="entry">
           <div class="entry-top">
             <div class="entry-role">Dyersburg State Community College <span class="entry-org">&mdash; Associate of Applied Science (A.A.S.), Computer Information Technology (Networking Concentration)</span></div>
-            <span class="entry-date">Expected Dec 2028</span>
+            <span class="entry-date">Aug 2025 &ndash; Expected Dec 2028</span>
           </div>
         </div>
       </section>
@@ -491,7 +491,7 @@
         <div class="skills-grid">
           <div class="skill-card">
             <div class="skill-card-label skill-blue">Networking &amp; Systems</div>
-            <p>WAN/LAN Diagnostics, VLANs &amp; Subnetting, DNS &amp; Custom Domain Configuration, Git &amp; GitHub Pages, Windows 10/11, macOS, AnyDesk, Enterprise Help Desk Ticketing &amp; SLA Management.</p>
+            <p>WAN/LAN Diagnostics, 802.1Q VLANs &amp; Subnetting, DNS (DoH) / RDAP / HTTP Header Analysis, Custom Domain Configuration, Linux (Debian), Windows 10/11, macOS, Git &amp; GitHub Pages, AnyDesk, Enterprise Help Desk Ticketing &amp; SLA Management.</p>
           </div>
           <div class="skill-card">
             <div class="skill-card-label skill-amber">Technical Support &amp; Operations</div>
@@ -513,13 +513,23 @@
         <div class="entry-list">
           <div class="entry">
             <div class="entry-top">
-              <div class="entry-role">Personal Telemetry Dashboard <span class="entry-org">(tomatoesandtransistors.com) &mdash; Architect &amp; Maintainer</span></div>
+              <div class="entry-role">Personal Telemetry &amp; Network Diagnostics Dashboard <span class="entry-org">(tomatoesandtransistors.com) &mdash; Architect &amp; Maintainer</span></div>
               <span class="entry-date">Active</span>
             </div>
             <ul class="entry-bullets">
-              <li>Architected a zero-framework ES6 web telemetry dashboard on GitHub Pages with strict Content Security Policy, custom domain DNS routing, live WAN/POP &amp; GitHub diagnostics, and a hardened Cloudflare Worker Edge gateway powering Tavily web RAG, Gemini AI (PATCH), and edge-cached RSS feeds.</li>
-              <li>Documenting a physical home managed-switch, VLAN, and subnetting lab connecting dual workstations through a 1 Gbps fiber WAN gateway.</li>
-              <li>Executed cross-viewport QA and iterative troubleshooting using Git version control and browser developer tools, optimizing asset payloads by 97% and maintaining dark/light accessibility across desktop and mobile.</li>
+              <li>Architected a zero-framework ES6 web telemetry dashboard on GitHub Pages with strict Content Security Policy, custom domain DNS routing, a 5-tool browser diagnostics bench (Cloudflare DoH DNS, RDAP WHOIS, SSRF-hardened HTTP timing &amp; security header inspector, IPv4 CIDR calculator, and IP/ASN lookup), and a front-door 403-gated Cloudflare Worker Edge gateway powering Tavily web RAG, Gemini AI (PATCH), and edge-cached RSS feeds.</li>
+              <li>Executed cross-viewport QA and iterative troubleshooting using Git version control and browser developer tools, compressing media payloads by 97% and maintaining WCAG AA dark/light accessibility across desktop and mobile.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-top">
+              <div class="entry-role">Home Net Lab <span class="entry-org">&mdash; 802.1Q VLAN Segmentation &amp; Managed Switch Topology</span></div>
+              <span class="entry-date">In Progress</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>Building and documenting a physical home switching and routing lab alongside DSCC Networking coursework, connecting dual wired CAT6 workstations through a managed Gigabit switch to a 1 Gbps fiber WAN gateway.</li>
+              <li>Configuring 802.1Q trunking, port mirroring, and segmented subnets across VLAN 10 (Management, 192.168.10.0/24), VLAN 20 (Workstations, 192.168.20.0/24), and an isolated VLAN 30 (Lab / Sandbox, 192.168.30.0/24) for packet capture and ACL verification.</li>
             </ul>
           </div>
 
@@ -545,10 +555,10 @@
         </div>
       </section>
 
-      <section class="section" aria-label="Experience">
+      <section class="section" aria-label="Relevant Experience">
         <div class="section-head">
           <span class="section-num">05</span>
-          <h2 class="section-title">Experience</h2>
+          <h2 class="section-title">Relevant Experience</h2>
           <span class="section-rule" aria-hidden="true"></span>
         </div>
         <div class="entry-list">
@@ -592,7 +602,8 @@
             </div>
             <ul class="entry-bullets">
               <li>Diagnosed and resolved complex enterprise hardware and software issues remotely using diagnostic logs, remote access tools, and structured troubleshooting workflows.</li>
-              <li>Documented root-cause findings in help desk ticketing systems to meet strict SLAs and escalated software bugs to engineering with reproducible test context.</li>
+              <li>Guided enterprise end users through device setup, firmware and driver configuration, and network/peripheral connectivity checks with clear step-by-step technical communication.</li>
+              <li>Documented root-cause findings in help desk ticketing systems to meet strict SLAs and escalated reproducible software defects to engineering teams.</li>
             </ul>
           </div>
         </div>

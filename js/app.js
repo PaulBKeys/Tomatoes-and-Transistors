@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V61.9 MODULE ENTRYPOINT
+   TOMATOES & TRANSISTORS // V62.0 MODULE ENTRYPOINT
    Zero frameworks, zero build step — native browser ES Modules.
    ========================================================================== */
 import { initUI } from './ui.js';

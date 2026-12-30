@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V61.9 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V62.0 SITE CONFIGURATION
    ========================================================================== */
 export const SITE_CONFIG = {
   contact: {
@@ -45,7 +45,7 @@ export const SITE_CONFIG = {
     },
     switch: {
       head: 'MANAGED SWITCH \u00B7 VLAN 10/20/30 \u00B7 192.168.10.2/24',
-      detail: '802.1Q trunking, port mirroring & access-port isolation out to fiber WAN.',
+      detail: '802.1Q trunking, port mirroring & VLAN 30 sandbox isolation out to 1 Gbps fiber WAN.',
       traces: ['lan', 'uplink']
     },
     router: {
@@ -150,9 +150,9 @@ export const SITE_CONFIG = {
     {
       tag: 'CLOUDFLARE // HARDENED EDGE GATEWAY',
       title: 'patch-agent: Cloudflare Worker Gateway & Encrypted Secrets',
-      desc: 'Hardened serverless edge gateway powering 3 production routes (/api/ping, /api/rss, POST /) with encrypted Cloudflare Secrets (GEMINI_API_KEY, TAVILY_API_KEY), strict Origin (403), JSON (415), and 12 KB body (413) gates.',
-      pills: ['Cloudflare Workers', 'Encrypted Secrets', '403 / 415 / 413 Gates', '30m Edge RSS Cache', '723 us CPU'],
-      notes: 'Security: Eliminated all public CORS proxies and kept 10 RSS feed URLs + both API keys strictly server-side with nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer, and HTTPS citation normalization.',
+      desc: 'Hardened serverless edge gateway powering 5 production routes (/api/ping, /api/rss, /api/rdap, /api/headers, POST /) with encrypted Secrets, front-door 403 Origin gating, SSRF blocking, JSON (415), and 12 KB body (413) gates.',
+      pills: ['Cloudflare Workers', 'Front-Door 403 Gate', 'SSRF Protection', '30m Edge RSS Cache', 'Encrypted Secrets'],
+      notes: 'Security: Eliminated all public CORS proxies and kept 10 RSS feed URLs + API keys strictly server-side with nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer, and HTTPS citation normalization.',
       img: 'images/projects/cloudflare_Thumb.png?v=2'
     },
     {

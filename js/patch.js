@@ -111,11 +111,11 @@ export function initPatch(ui) {
       const q = rawQuestion.toLowerCase();
 
       if (/net\s*lab|home\s*(?:net(?:working)?\s*)?lab|managed\s*switch|vlan|topology/.test(q)) {
-        return '<p><strong>HOME NET LAB:</strong> Paul is building a physical Gigabit managed-switch lab linking two wired CAT6 workstations (Workstation 01 &amp; Workstation 02) to a 1 Gbps fiber WAN edge router across VLAN 10 (Management <code>192.168.10.0/24</code>), VLAN 20 (Workstations <code>192.168.20.0/24</code>), and VLAN 30 (Isolated Lab <code>192.168.30.0/24</code>).</p><p>You can also run live DoH DNS, RDAP WHOIS, IPv4 CIDR, and IP/ASN diagnostics right on the <strong>Net Tools</strong> card.</p><div class="gb-sources-row"><span class="gb-sources-label">LAB:</span><button type="button" class="gb-source-link open-netlab-modal" aria-haspopup="dialog">VLAN Topology &amp; Specs &#8599;</button></div>';
+        return '<p><strong>HOME NET LAB:</strong> Paul is building a physical Gigabit managed-switch lab (featured right on Section 01) linking two wired CAT6 workstations to a 1 Gbps fiber WAN edge router across VLAN 10 (Management <code>192.168.10.0/24</code>), VLAN 20 (Workstations <code>192.168.20.0/24</code>), and VLAN 30 (Isolated Sandbox <code>192.168.30.0/24</code>) over 802.1Q trunking.</p><p>Click any node on the <strong>Home Net Lab</strong> card or open the full VLAN matrix below.</p><div class="gb-sources-row"><span class="gb-sources-label">LAB:</span><button type="button" class="gb-source-link open-netlab-modal" aria-haspopup="dialog">VLAN Topology &amp; Specs &#8599;</button></div>';
       }
 
-      if (/net\s*tools|\bdoh\b|\brdap\b|\bwhois\b|dns\s*lookup/.test(q)) {
-        return '<p><strong>BROWSER NET TOOLS:</strong> The 4-tab <strong>Net Tools</strong> card in Section 01 runs live Cloudflare DoH DNS queries (<code>A</code>, <code>AAAA</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>), Cloudflare Worker RDAP WHOIS lookups, a local IPv4 CIDR subnet calculator, and IP/ASN geolocation with automatic failover.</p>';
+      if (/net\s*tools|\bdoh\b|\brdap\b|\bwhois\b|dns\s*lookup|security\s*headers|\bhsts\b|\bttfb\b|http\s*probe/.test(q)) {
+        return '<p><strong>BROWSER NET TOOLS:</strong> The 5-tab <strong>Net Tools</strong> bench in Section 01 runs live Cloudflare DoH DNS queries (<code>A</code>, <code>AAAA</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>), Worker RDAP WHOIS lookups, an SSRF-hardened Edge HTTP TTFB &amp; Security Header Inspector (<code>HSTS</code>, <code>CSP</code>, <code>Referrer-Policy</code>, <code>nosniff</code>, <code>X-Frame-Options</code>), a local IPv4 CIDR calculator, and IP/ASN geolocation.</p>';
       }
 
       if (/\bpaul\b|\bhire\b|\bresume\b|\bcv\b|\bbackground\b|\bqualifications\b|\bwho built\b/.test(q)) {

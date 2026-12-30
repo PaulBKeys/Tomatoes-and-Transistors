@@ -1,9 +1,10 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // BROWSER NET TOOLS (DNS, WHOIS, SUBNET, IP)
+   TOMATOES & TRANSISTORS // BROWSER NET TOOLS (DNS, WHOIS, HTTP, SUBNET, IP)
    ========================================================================== */
-import { escapeHtml, copyTextToClipboard, fetchWithTimeout } from './utils.js';
+import { escapeHtml, safeUrl, copyTextToClipboard, fetchWithTimeout } from './utils.js';
 
 const RDAP_WORKER_URL = 'https://patch-agent.ashtreyhead.workers.dev/api/rdap';
+const HEADERS_WORKER_URL = 'https://patch-agent.ashtreyhead.workers.dev/api/headers';
 
 const TOOL_META = {
   dns: {
@@ -20,12 +21,19 @@ const TOOL_META = {
     mode: 'Domain WHOIS via Cloudflare RDAP',
     theme: 'theme-amber'
   },
+  http: {
+    placeholder: 'tomatoesandtransistors.com',
+    defaultVal: 'tomatoesandtransistors.com',
+    status: 'HTTP \u00B7 READY',
+    mode: 'Edge TTFB Timing & Security Headers',
+    theme: 'theme-green'
+  },
   subnet: {
     placeholder: '192.168.10.2/24',
     defaultVal: '192.168.10.2/24',
     status: 'CIDR \u00B7 READY',
     mode: 'Client-Side IPv4 Subnet Calculator',
-    theme: 'theme-green'
+    theme: 'theme-blue'
   },
   ip: {
     placeholder: '1.1.1.1',
@@ -76,10 +84,20 @@ export function initNetTools() {
         htmlParts.push(`<div class="nt-line nt-line--muted">${escapeHtml(row)}</div>`);
         plainParts.push(row);
       } else {
+        const badgeType = row.badge ? String(row.badge) : '';
+        const badgeLabel = row.badgeText ? String(row.badgeText) : '';
+        const badgeHtml = badgeType && badgeLabel
+          ? `<span class="nt-status-pill nt-status-pill--${escapeHtml(badgeType)}">${escapeHtml(badgeLabel)}</span> `
+          : '';
+        const plainPrefix = badgeLabel ? `[${badgeLabel}] ` : '';
+        const safeHref = row.href ? safeUrl(row.href, '') : '';
+        const valHtml = safeHref
+          ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${escapeHtml(row.val)}</a>`
+          : escapeHtml(row.val);
         htmlParts.push(
-          `<div class="nt-line"><span class="nt-key">${escapeHtml(row.key)}</span><span class="nt-val">${escapeHtml(row.val)}</span></div>`
+          `<div class="nt-line"><span class="nt-key">${escapeHtml(row.key)}</span><span class="nt-val">${badgeHtml}${valHtml}</span></div>`
         );
-        plainParts.push(`${row.key}: ${row.val}`);
+        plainParts.push(`${row.key}: ${plainPrefix}${safeHref || row.val}`);
       }
     });
 
@@ -215,14 +233,22 @@ export function initNetTools() {
         const statusLabels = {
           NOT_FOUND: 'UNREGISTERED',
           UNSUPPORTED_TLD: 'TLD UNSUPPORTED',
+          EDGE_RESTRICTED: 'EDGE RESTRICTED',
           RATE_LIMITED: 'RATE LIMITED'
         };
         const label = statusLabels[data.code] || `HTTP ${res.status}`;
         setStatus(`RDAP \u00B7 ${label}`);
-        return renderLines(
-          [{ key: 'STATUS', val: data.error || `Lookup failed (HTTP ${res.status})` }],
-          `> WHOIS // ${domain}`
-        );
+        const errRows = [
+          { key: 'STATUS', val: data.error || `Lookup failed (HTTP ${res.status})` }
+        ];
+        if (data.directUrl) {
+          errRows.push({
+            key: 'DIRECT',
+            val: 'Open record at rdap.cctld.au \u2197',
+            href: data.directUrl
+          });
+        }
+        return renderLines(errRows, `> WHOIS // ${domain}`);
       }
 
       const rows = [
@@ -237,6 +263,81 @@ export function initNetTools() {
     } catch (err) {
       setStatus('RDAP \u00B7 ERROR');
       renderLines([{ key: 'ERROR', val: err.message || 'RDAP lookup failed' }], '> WHOIS // FAILED');
+    }
+  };
+
+  /* ---- 3b. HTTP Timing & Security Header Probe (via Cloudflare Worker /api/headers) ---- */
+  const runHttpProbe = async (rawTarget) => {
+    const target = rawTarget.trim();
+    if (!target) return renderLines(['Enter a public domain or HTTPS URL.'], '> HTTP // INPUT REQUIRED');
+
+    setStatus('HTTP \u00B7 PROBING EDGE...');
+    try {
+      const res = await fetchWithTimeout(`${HEADERS_WORKER_URL}?q=${encodeURIComponent(target)}`, {}, 9000);
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.ok) {
+        const statusMap = {
+          INVALID_TARGET: 'BLOCKED / INVALID',
+          REDIRECT_BLOCKED: 'SSRF BLOCKED',
+          TOO_MANY_REDIRECTS: 'REDIRECT LOOP',
+          PROBE_TIMEOUT: 'TIMEOUT'
+        };
+        setStatus(`HTTP \u00B7 ${statusMap[data.code] || `HTTP ${res.status}`}`);
+        return renderLines(
+          [{ key: 'STATUS', val: data.error || `Probe failed (HTTP ${res.status})`, badge: 'warn', badgeText: 'ERR' }],
+          `> HTTP PROBE // ${target}`
+        );
+      }
+
+      const cleanHeaderText = (raw = '') => String(raw || 'N/A')
+        .replace(/\u00e2\u20ac\u00a6/g, '...')
+        .replace(/Ã¢â‚¬Â¦/g, '...');
+
+      const c = data.checks || {};
+      const mapCheck = (key, item) => {
+        const st = item?.state || 'info';
+        const badge = st === 'pass' ? 'pass' : st === 'meta' ? 'meta' : st === 'warn' ? 'warn' : 'info';
+        const badgeText = st === 'pass' ? 'PASS' : st === 'meta' ? 'META' : st === 'warn' ? 'MISS' : 'INFO';
+        return { key, val: cleanHeaderText(item?.value || 'N/A'), badge, badgeText };
+      };
+
+      const httpOk = data.status >= 200 && data.status < 400;
+      const hopCount = Array.isArray(data.hops) ? data.hops.length : 0;
+      const hopText = hopCount > 0
+        ? `${data.hops.map((h) => `${h.status} (${h.ms}ms)`).join(' \u2192 ')} \u2192 ${data.status}`
+        : 'Direct (0 redirects)';
+
+      const rows = [
+        {
+          key: 'STATUS',
+          val: `${data.https ? 'HTTPS' : 'HTTP'} \u00B7 ${data.server || 'Server'}`,
+          badge: httpOk && data.https ? 'pass' : 'warn',
+          badgeText: String(data.status)
+        },
+        {
+          key: 'TIMING',
+          val: `${data.ttfbMs} ms TTFB \u00B7 ${data.totalMs} ms total (CF ${data.colo || 'EDGE'})`
+        },
+        ...(hopCount > 0 ? [{ key: 'HOPS', val: hopText }] : []),
+        {
+          key: 'SCORE',
+          val: `${data.score?.passed ?? 0}/${data.score?.total ?? 5} core security controls`,
+          badge: (data.score?.passed ?? 0) >= 4 ? 'pass' : (data.score?.passed ?? 0) >= 2 ? 'meta' : 'warn',
+          badgeText: `${data.score?.passed ?? 0}/${data.score?.total ?? 5}`
+        },
+        mapCheck('HSTS', c.hsts),
+        mapCheck('CSP', c.csp),
+        mapCheck('REFERRER', c.referrerPolicy),
+        mapCheck('NOSNIFF', c.xContentTypeOptions),
+        mapCheck('FRAME', c.frameProtection)
+      ];
+
+      setStatus(`HTTP ${data.status} \u00B7 ${data.ttfbMs} ms TTFB`);
+      renderLines(rows, `> HTTP PROBE // ${data.finalUrl || target}`);
+    } catch (err) {
+      setStatus('HTTP \u00B7 OFFLINE');
+      renderLines([{ key: 'ERROR', val: err.message || 'HTTP probe failed', badge: 'warn', badgeText: 'ERR' }], '> HTTP // FAILED');
     }
   };
 
@@ -341,6 +442,7 @@ export function initNetTools() {
       const query = input.value.trim();
       if (activeTool === 'dns') await runDnsLookup(query);
       else if (activeTool === 'whois') await runWhoisLookup(query);
+      else if (activeTool === 'http') await runHttpProbe(query);
       else if (activeTool === 'subnet') runSubnetCalc(query);
       else if (activeTool === 'ip') await runIpLookup(query);
       if (runBtn) runBtn.disabled = false;

@@ -441,9 +441,7 @@ export function initMedia(ui) {
 
     if (ytTrackRow) {
       ytTrackRow.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          setAudioDrawerExpanded(!audioDeckCard.classList.contains('is-expanded'));
-        }
+        setAudioDrawerExpanded(!audioDeckCard.classList.contains('is-expanded'));
       });
     }
 
@@ -456,12 +454,6 @@ export function initMedia(ui) {
         setAudioDrawerExpanded(false);
       }
     });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && audioDeckCard.classList.contains('is-expanded')) {
-        setAudioDrawerExpanded(false);
-      }
-    }, { passive: true });
   }
 
   if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
