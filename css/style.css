@@ -1747,6 +1747,38 @@ img, video, svg { max-width: 100%; }
   .net-action-btn, .net-copy-btn, .net-speed-btn { width: 100%; }
 }
 @container (max-width: 245px) { .net-stats-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .net-telemetry-box {
+    padding: 11px 12px;
+  }
+
+  .net-wan-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-left: 0;
+  }
+
+  .net-wan-value {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .net-wan-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  .net-wan-actions .net-action-btn,
+  .net-wan-actions .net-copy-btn,
+  .net-wan-actions .net-speed-btn {
+    width: 100%;
+  }
+}
+
 
 /* Net Tools Height-Locked Shell (Band 2 Center Slot) */
 .net-tools-card {
@@ -3651,5 +3683,23 @@ img, video, svg { max-width: 100%; }
     width: 100%;
     min-width: 0;
     max-width: none;
+  }
+}
+@media (max-width: 768px) {
+  .telemetry-dual-grid,
+  .telemetry-bay,
+  .telemetry-bay-git,
+  .telemetry-bay-net {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-left: 0 !important;
+  }
+
+  .telemetry-bay-net .net-telemetry-box {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
   }
 }
