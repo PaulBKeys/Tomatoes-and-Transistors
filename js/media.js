@@ -12,10 +12,10 @@ export function initMedia(ui) {
      ------------------------------------------------------------------------ */
   const projectsData = SITE_CONFIG.projects;
   const PROJECT_SHORT_TAGS = [
-    'LIVE + ES6',
+    'CLOUDFLARE',
     'MODULAR ES6',
     'GITHUB API',
-    'CLOUDFLARE',
+    'LIVE + ES6',
     'EDGE RAG',
     'ES6 CODE'
   ];

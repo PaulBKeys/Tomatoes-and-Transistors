@@ -132,12 +132,12 @@ export const SITE_CONFIG = {
 
   projects: [
     {
-      tag: 'DUAL VIEW // LIVE DASHBOARD & ES6 CODE',
-      title: 'Tomatoes & Transistors: Dual-View Live Development',
-      desc: 'Side-by-side architecture pairing the telemetry & diagnostics dashboard with modular native ES6 utilities—dialing in strict CSP (zero unsafe-inline scripts), recruiter CTA hierarchy, DOMParser sanitization, and HTTPS-enforced URL safety.',
-      pills: ['HTML5 / CSS Grid', 'Native ES6 Modules', 'Strict Script CSP', '81% Smaller Media', 'Zero Dependencies'],
-      notes: 'Workflow: Iterated live with zero build steps, strict Content Security Policy across all pages, 81% video compression + poster frames, and 0px horizontal overflow across desktop, tablet, and mobile.',
-      img: 'images/projects/Site_VS_Dual.png?v=5'
+      tag: 'CLOUDFLARE // HARDENED EDGE GATEWAY',
+      title: 'patch-agent: Cloudflare Worker Gateway & Encrypted Secrets',
+      desc: 'Hardened serverless edge gateway powering 5 production routes (/api/ping, /api/rss, /api/rdap, /api/headers, POST /) with encrypted Secrets, front-door 403 Origin gating, SSRF blocking, JSON (415), and 12 KB body (413) gates.',
+      pills: ['Cloudflare Workers', 'Front-Door 403 Gate', 'SSRF Protection', '30m Edge RSS Cache', 'Encrypted Secrets'],
+      notes: 'Security: Eliminated all public CORS proxies and kept 10 RSS feed URLs + API keys strictly server-side with nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer, and HTTPS citation normalization.',
+      img: 'images/projects/cloudflare_Thumb.png?v=3'
     },
     {
       tag: 'SOURCE CODE // MODULAR ES6',
@@ -156,12 +156,12 @@ export const SITE_CONFIG = {
       img: 'images/projects/Github_thumb.png?v=2'
     },
     {
-      tag: 'CLOUDFLARE // HARDENED EDGE GATEWAY',
-      title: 'patch-agent: Cloudflare Worker Gateway & Encrypted Secrets',
-      desc: 'Hardened serverless edge gateway powering 5 production routes (/api/ping, /api/rss, /api/rdap, /api/headers, POST /) with encrypted Secrets, front-door 403 Origin gating, SSRF blocking, JSON (415), and 12 KB body (413) gates.',
-      pills: ['Cloudflare Workers', 'Front-Door 403 Gate', 'SSRF Protection', '30m Edge RSS Cache', 'Encrypted Secrets'],
-      notes: 'Security: Eliminated all public CORS proxies and kept 10 RSS feed URLs + API keys strictly server-side with nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer, and HTTPS citation normalization.',
-      img: 'images/projects/cloudflare_Thumb.png?v=2'
+      tag: 'DUAL VIEW // LIVE DASHBOARD & ES6 CODE',
+      title: 'Tomatoes & Transistors: Dual-View Live Development',
+      desc: 'Side-by-side architecture pairing the telemetry & diagnostics dashboard with modular native ES6 utilities—dialing in strict CSP (zero unsafe-inline scripts), recruiter CTA hierarchy, DOMParser sanitization, and HTTPS-enforced URL safety.',
+      pills: ['HTML5 / CSS Grid', 'Native ES6 Modules', 'Strict Script CSP', '81% Smaller Media', 'Zero Dependencies'],
+      notes: 'Workflow: Iterated live with zero build steps, strict Content Security Policy across all pages, 81% video compression + poster frames, and 0px horizontal overflow across desktop, tablet, and mobile.',
+      img: 'images/projects/Site_VS_Dual.png?v=5'
     },
     {
       tag: 'EDGE RAG // TAVILY + GEMINI PIPELINE',

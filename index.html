@@ -72,8 +72,8 @@
   </script>
 
   <!-- Theme Pre-Boot & Styles -->
-  <script src="js/theme-boot.js?v=62.5"></script>
-  <link rel="stylesheet" href="css/style.css?v=62.5">
+  <script src="js/theme-boot.js?v=62.6"></script>
+  <link rel="stylesheet" href="css/style.css?v=62.6">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -99,6 +99,10 @@
         </svg>
         <span>MENU</span>
       </button>
+
+      <a href="#home" class="brand-bar-logo" aria-label="Tomatoes &amp; Transistors Home" title="Tomatoes &amp; Transistors">
+        <img src="images/site/t-t-bar-logo.png?v=62.6" alt="" class="brand-bar-logo-img" width="18" height="27" decoding="async">
+      </a>
 
       <nav class="dock-nav" aria-label="Main Navigation">
         <div id="dock-nav-tray" class="dock-nav-tray">
@@ -273,15 +277,15 @@
                 <span>Featured Project</span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V62.2</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V62.3</span>
               </div>
             </div>
 
             <div class="featured-project-console">
               <div class="featured-project-thumbs">
-                <button type="button" id="card-project-stage" class="featured-project-media swipe-surface open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Dual-View Live Dashboard and Modular ES6 Code">
-                  <img id="featured-project-img" src="images/projects/Site_VS_Dual.png?v=5" alt="Tomatoes &amp; Transistors live dashboard side-by-side with modular ES6 source code" class="featured-project-img" width="1600" height="840" decoding="async" draggable="false">
-                  <span id="featured-project-slide-tag" class="filmstrip-tag filmstrip-tag--tech" aria-hidden="true">01 / 06 &middot; LIVE + ES6</span>
+                <button type="button" id="card-project-stage" class="featured-project-media swipe-surface open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: patch-agent Cloudflare Worker Gateway and Encrypted Secrets">
+                  <img id="featured-project-img" src="images/projects/cloudflare_Thumb.png?v=3" alt="Cloudflare Workers patch-agent edge gateway overview, encrypted secrets, and Worker source code" class="featured-project-img" width="1600" height="840" decoding="async" draggable="false">
+                  <span id="featured-project-slide-tag" class="filmstrip-tag filmstrip-tag--tech" aria-hidden="true">01 / 06 &middot; CLOUDFLARE</span>
                 </button>
               </div>
 
@@ -298,10 +302,10 @@
 
             <div class="featured-project-footer">
               <div class="project-slide-switcher" role="group" aria-label="Preview featured project slides">
-                <button type="button" class="project-slide-btn is-active" data-project-slide="0" aria-pressed="true" title="Slide 01: Dual-View Live Dashboard &amp; ES6">01</button>
+                <button type="button" class="project-slide-btn is-active" data-project-slide="0" aria-pressed="true" title="Slide 01: Cloudflare Worker Edge Gateway">01</button>
                 <button type="button" class="project-slide-btn" data-project-slide="1" aria-pressed="false" title="Slide 02: Modular ES6 Architecture">02</button>
                 <button type="button" class="project-slide-btn" data-project-slide="2" aria-pressed="false" title="Slide 03: GitHub Repository &amp; Live Telemetry">03</button>
-                <button type="button" class="project-slide-btn" data-project-slide="3" aria-pressed="false" title="Slide 04: Cloudflare Worker Edge Gateway">04</button>
+                <button type="button" class="project-slide-btn" data-project-slide="3" aria-pressed="false" title="Slide 04: Dual-View Live Dashboard &amp; ES6">04</button>
                 <button type="button" class="project-slide-btn" data-project-slide="4" aria-pressed="false" title="Slide 05: Tavily Web RAG + Gemini Pipeline">05</button>
                 <button type="button" class="project-slide-btn" data-project-slide="5" aria-pressed="false" title="Slide 06: PATCH AI &amp; 3-Tier Edge Telemetry Code">06</button>
               </div>
@@ -310,14 +314,14 @@
           </article>
 
           <!-- Card 2: Height-Locked Interactive Net Tools Bench (Art-Card Tab Style) -->
-          <article id="net-tools-card" class="bento-card theme-blue folder-card card--interactive net-tools-card" data-active-tool="dns" aria-label="Browser Network Diagnostic Tools">
+          <article id="net-tools-card" class="bento-card theme-amber folder-card card--interactive net-tools-card" data-active-tool="whois" aria-label="Browser Network Diagnostic Tools">
             <div class="folder-tab-bar net-tools-tab-bar">
               <div class="folder-tabs net-tools-tabs" role="tablist" aria-label="Network diagnostic tools">
-                <button type="button" class="folder-tab is-active" id="nt-tab-dns" role="tab" aria-selected="true" aria-controls="nt-readout" data-nt-tab="dns">
+                <button type="button" class="folder-tab" id="nt-tab-dns" role="tab" aria-selected="false" aria-controls="nt-readout" data-nt-tab="dns">
                   <span class="tab-dot tab-dot--blue" aria-hidden="true"></span>
                   <span>DNS</span>
                 </button>
-                <button type="button" class="folder-tab" id="nt-tab-whois" role="tab" aria-selected="false" aria-controls="nt-readout" data-nt-tab="whois">
+                <button type="button" class="folder-tab is-active" id="nt-tab-whois" role="tab" aria-selected="true" aria-controls="nt-readout" data-nt-tab="whois">
                   <span class="tab-dot tab-dot--amber" aria-hidden="true"></span>
                   <span>WHOIS</span>
                 </button>
@@ -348,7 +352,7 @@
               </form>
 
               <!-- DNS Record Selector (Visible on DNS tab) -->
-              <div id="nt-dns-types" class="nt-dns-types" role="group" aria-label="DNS record type">
+              <div id="nt-dns-types" class="nt-dns-types" role="group" aria-label="DNS record type" hidden>
                 <button type="button" class="nt-type-pill is-active" data-dns-type="A" aria-pressed="true">A</button>
                 <button type="button" class="nt-type-pill" data-dns-type="AAAA" aria-pressed="false">AAAA</button>
                 <button type="button" class="nt-type-pill" data-dns-type="MX" aria-pressed="false">MX</button>
@@ -357,19 +361,19 @@
               </div>
 
               <!-- Quick Target Presets (Visible on WHOIS, HTTP, SUBNET & IP tabs) -->
-              <div id="nt-quick-presets" class="nt-dns-types" role="group" aria-label="Quick diagnostic presets" hidden></div>
+              <div id="nt-quick-presets" class="nt-dns-types" role="group" aria-label="Quick diagnostic presets"></div>
 
               <!-- Height-Locked Scrollable Readout -->
-              <div id="nt-readout" class="nt-readout" role="tabpanel" aria-labelledby="nt-tab-dns" aria-live="polite">
-                <div class="nt-line nt-line--muted">&gt; DNS // READY</div>
-                <div class="nt-line"><span class="nt-key">MODE</span><span class="nt-val">Cloudflare DoH (DNS-over-HTTPS)</span></div>
+              <div id="nt-readout" class="nt-readout" role="tabpanel" aria-labelledby="nt-tab-whois" aria-live="polite">
+                <div class="nt-line nt-line--muted">&gt; WHOIS // READY</div>
+                <div class="nt-line"><span class="nt-key">MODE</span><span class="nt-val">IANA RDAP Registry Lookup</span></div>
                 <div class="nt-line"><span class="nt-key">TARGET</span><span class="nt-val">tomatoesandtransistors.com</span></div>
                 <div class="nt-line nt-line--muted">Press RUN to execute.</div>
               </div>
 
               <!-- Anchored Footer -->
               <div class="media-card-foot">
-                <span id="nt-status" class="hud-meta-text">DoH &middot; READY</span>
+                <span id="nt-status" class="hud-meta-text">RDAP &middot; READY</span>
                 <button type="button" id="nt-copy-btn" class="hud-badge hud-action-badge" title="Copy diagnostic output">COPY</button>
               </div>
             </div>
@@ -832,6 +836,7 @@
   <div class="bottom-dock-shell" id="bottom-dock-shell">
     <footer class="bottom-dock-bar" id="audio-deck-card" aria-label="System Status and YouTube Audio Deck">
       <div class="dock-status-group">
+        <img src="images/site/t-t-bar-logo.png?v=62.6" alt="" class="dock-footer-logo" width="15" height="22" aria-hidden="true" decoding="async">
         <span class="status-indicator-dot audio-status-dot" aria-hidden="true"></span>
         <span class="footer-meta">Bench online &middot; Coffee: nominal &middot; Tomatoes &amp; Transistors 2026</span>
       </div>
@@ -1267,7 +1272,7 @@
     &uarr;
   </button>
 
-  <script type="module" src="js/app.js?v=62.5"></script>
+  <script type="module" src="js/app.js?v=62.6"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f066ef47b2fb4d029c89249c8d5f7151"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -367,13 +367,26 @@ export function initNetTools() {
           : '';
         const plainPrefix = badgeLabel ? `[${badgeLabel}] ` : '';
         const safeHref = row.href ? safeUrl(row.href, '') : '';
-        const valHtml = safeHref
-          ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${escapeHtml(row.val)}</a>`
-          : escapeHtml(row.val);
+        const fullVal = row.fullVal ? String(row.fullVal) : '';
+        const isExpandable = Boolean(fullVal && fullVal.length > String(row.val || '').length);
+
+        let valHtml;
+        if (safeHref) {
+          valHtml = `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${escapeHtml(row.val)}</a>`;
+        } else if (isExpandable) {
+          valHtml =
+            `<span class="nt-expand-preview">${escapeHtml(row.val)}</span>` +
+            `<span class="nt-expand-full" hidden>${escapeHtml(fullVal)}</span> ` +
+            `<button type="button" class="nt-expand-btn" aria-expanded="false" title="Toggle full ${escapeHtml(row.key)} policy">FULL \u25BE</button>`;
+        } else {
+          valHtml = escapeHtml(row.val);
+        }
+
+        const lineClass = isExpandable ? 'nt-line nt-line--expandable' : 'nt-line';
         htmlParts.push(
-          `<div class="nt-line"><span class="nt-key">${escapeHtml(row.key)}</span><span class="nt-val">${badgeHtml}${valHtml}</span></div>`
+          `<div class="${lineClass}"><span class="nt-key">${escapeHtml(row.key)}</span><span class="nt-val">${badgeHtml}${valHtml}</span></div>`
         );
-        plainParts.push(`${row.key}: ${plainPrefix}${safeHref || row.val}`);
+        plainParts.push(`${row.key}: ${plainPrefix}${safeHref || fullVal || row.val}`);
       }
     });
 
@@ -710,7 +723,9 @@ export function initNetTools() {
         const st = item?.state || 'info';
         const badge = st === 'pass' ? 'pass' : st === 'meta' ? 'meta' : st === 'warn' ? 'warn' : 'info';
         const badgeText = st === 'pass' ? 'PASS' : st === 'meta' ? 'META' : st === 'warn' ? 'MISS' : 'INFO';
-        return { key, val: cleanHeaderText(item?.value || 'N/A'), badge, badgeText };
+        const val = cleanHeaderText(item?.value || 'N/A');
+        const fullVal = item?.fullValue ? cleanHeaderText(item.fullValue) : '';
+        return { key, val, ...(fullVal && fullVal.length > val.length ? { fullVal } : {}), badge, badgeText };
       };
 
       const httpOk = data.status >= 200 && data.status < 400;
@@ -994,5 +1009,23 @@ export function initNetTools() {
     card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
   });
 
-  setActiveTool('dns', true);
+  readout.addEventListener('click', (e) => {
+    const btn = e.target.closest('.nt-expand-btn');
+    const row = btn ? btn.closest('.nt-line--expandable') : e.target.closest('.nt-line--expandable');
+    if (!row) return;
+    if (!btn && e.target.closest('a')) return;
+    const toggleBtn = btn || row.querySelector('.nt-expand-btn');
+    const preview = row.querySelector('.nt-expand-preview');
+    const full = row.querySelector('.nt-expand-full');
+    if (!toggleBtn || !preview || !full) return;
+    const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    const next = !expanded;
+    toggleBtn.setAttribute('aria-expanded', String(next));
+    toggleBtn.textContent = next ? 'LESS \u25B4' : 'FULL \u25BE';
+    preview.hidden = next;
+    full.hidden = !next;
+    row.classList.toggle('is-expanded', next);
+  });
+
+  setActiveTool('whois', true);
 }
