@@ -748,7 +748,7 @@ export function initMedia(ui) {
       ytWantPlayOnCue = false;
       if (audioDeckCard) audioDeckCard.classList.remove('audio-pinned');
       if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
-      if (ytTrackArtist) ytTrackArtist.textContent = 'Offline — open YT \u2197';
+      if (ytTrackArtist) ytTrackArtist.textContent = 'Offline \u00B7 open YT \u2197';
     };
     document.head.appendChild(tag);
   };

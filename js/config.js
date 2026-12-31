@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // V62.0 SITE CONFIGURATION
+   TOMATOES & TRANSISTORS // V62.4 SITE CONFIGURATION
    ========================================================================== */
 export const SITE_CONFIG = {
   contact: {
@@ -35,14 +35,14 @@ export const SITE_CONFIG = {
   netlabNodes: {
     ws1: {
       head: 'WORKSTATIONS \u00B7 VLAN 20 \u00B7 192.168.20.10/24',
-      detail: 'Planned CAT6 access ports (WS-01 & WS-02) — ALLOW -> WAN, isolated from VLAN 30.',
+      detail: 'Planned CAT6 access ports (WS-01 & WS-02): ALLOW -> WAN, isolated from VLAN 30.',
       traces: ['lan'],
       cidr: '192.168.20.10/24',
       actionLabel: 'LOAD IN SUBNET \u2191'
     },
     ws2: {
       head: 'LAB SANDBOX \u00B7 VLAN 30 \u00B7 192.168.30.50/24',
-      detail: 'Planned isolated packet-capture & ACL VLAN — DENY -> VLAN 10/20, WAN-only egress.',
+      detail: 'Planned isolated packet-capture & ACL VLAN: DENY -> VLAN 10/20, WAN-only egress.',
       traces: ['lan'],
       cidr: '192.168.30.50/24',
       actionLabel: 'LOAD IN SUBNET \u2191'
@@ -72,22 +72,22 @@ export const SITE_CONFIG = {
     fallbackCommits: [
       {
         dateStr: 'Today',
-        hash: 'faee7e6',
-        msg: 'V61.3: zero-truncation polish, Theater Mode fullscreen across all modals, neutral ASK PATCH & on-demand 1080p HD feeds',
+        hash: '3f3c4b1',
+        msg: 'Delete CNAME after Cloudflare Pages cutover',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       },
       {
         dateStr: 'Today',
-        hash: 'ba4240d',
-        msg: 'V61.2: CTA hierarchy, 6-slide Case Study overhaul, OPSEC cleanup, SEO & JS polishes',
+        hash: '9d5d5cc',
+        msg: 'SHOP_V62.3: default Net Tools to WHOIS, Cloudflare lead card, transparent bar logo, expandable CSP, 5/5 _headers',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       },
       {
         dateStr: 'Today',
-        hash: '1009471',
-        msg: 'V61.1: ES6 modules, video compression, Cloudflare edge gateway, security hardening & QA polish',
+        hash: '2d5b671',
+        msg: 'SHOP_V62.2: multi-TLD RDAP, Net Tools fixes, and strict CSP across all pages',
         author: 'PaulBKeys',
         url: 'https://github.com/PaulBKeys/Tomatoes-and-Transistors'
       }
@@ -100,7 +100,7 @@ export const SITE_CONFIG = {
     openers: [
       {
         prompt: "> PATCH // DON'T PANIC",
-        html: '<p>In the beginning, the garden was planted. This has made a lot of people very happy and been widely regarded as a good move.</p><p>I handle quick heirloom tomato and networking lookups locally—plus live Edge AI for everything else. Ask away.</p>'
+        html: '<p>In the beginning, the garden was planted. This has made a lot of people very happy and been widely regarded as a good move.</p><p>I handle quick heirloom tomato and networking lookups locally, plus live Edge AI for everything else. Ask away.</p>'
       },
       {
         prompt: '> PATCH // BENCH WARM',
@@ -116,7 +116,7 @@ export const SITE_CONFIG = {
       },
       {
         prompt: '> PATCH // WORKSHOP WATCH',
-        html: '<p>Time is an illusion. A misconfigured subnet mask, however, is a remarkably stubborn bit of math that your router will hold a grudge over.</p><p>Ask me anything—from heirloom tomatoes and houseplants to networking, code, and hardware.</p>'
+        html: '<p>Time is an illusion. A misconfigured subnet mask, however, is a remarkably stubborn bit of math that your router will hold a grudge over.</p><p>Ask me anything, from heirloom tomatoes and houseplants to networking, code, and hardware.</p>'
       },
       {
         prompt: '> PATCH // STANDING BY',
@@ -124,9 +124,9 @@ export const SITE_CONFIG = {
       }
     ],
     replies: [
-      "<strong>BENCH NOTE:</strong> Edge uplink is offline right now. Local ROM is still online—try asking about <em>tomato soil pH</em>, <em>blossom end rot</em>, <em>watering</em>, or <em>CIDR subnets</em>.",
-      "<strong>WORKSHOP QUIP:</strong> Edge link timed out—falling back to local notes (tomatoes, soil pH, watering, and networking basics). Try again in a moment.",
-      "<strong>BENCH SCAN:</strong> Couldn&rsquo;t reach the Cloudflare Worker. Local helper is still online—try <em>&ldquo;soil pH&rdquo;</em>, <em>&ldquo;blossom end rot&rdquo;</em>, or <em>&ldquo;subnet mask&rdquo;</em>."
+      "<strong>BENCH NOTE:</strong> Edge uplink is offline right now. Local ROM is still online. Try asking about <em>tomato soil pH</em>, <em>blossom end rot</em>, <em>watering</em>, or <em>CIDR subnets</em>.",
+      "<strong>WORKSHOP QUIP:</strong> Edge link timed out, falling back to local notes (tomatoes, soil pH, watering, and networking basics). Try again in a moment.",
+      "<strong>BENCH SCAN:</strong> Couldn&rsquo;t reach the Cloudflare Worker. Local helper is still online. Try <em>&ldquo;soil pH&rdquo;</em>, <em>&ldquo;blossom end rot&rdquo;</em>, or <em>&ldquo;subnet mask&rdquo;</em>."
     ]
   },
 
@@ -142,31 +142,31 @@ export const SITE_CONFIG = {
     {
       tag: 'SOURCE CODE // MODULAR ES6',
       title: 'Tomatoes & Transistors: Architecture & Debugging',
-      desc: 'Architected in modular vanilla JavaScript (config, utils, ui, media, nettools, archives, telemetry, patch), coordinating live REST APIs, a 5-tool Net Tools bench, HUD modals, and media syncing with zero dependencies.',
-      pills: ['Vanilla JS (ES Modules)', '5-Tab Net Tools', 'Cloudflare Edge', 'DOM State & A11y'],
+      desc: 'Architected in modular vanilla JavaScript (config, utils, ui, media, nettools, archives, telemetry, patch), coordinating live REST APIs, a 5-tool Net Tools bench opening on WHOIS by default, HUD modals, and media syncing with zero dependencies.',
+      pills: ['Vanilla JS (ES Modules)', 'WHOIS-Default Net Tools', '5-Route CF Worker', 'DOM State & A11y'],
       notes: 'Architecture: Strict URL sanitization, modal keyboard focus traps, AbortController fetch timeouts, and localStorage fallbacks so every card stays responsive even when third-party feeds stall.',
       img: 'images/projects/VS_Dual.png?v=4'
     },
     {
-      tag: 'GITHUB // REPOSITORY & LIVE TELEMETRY',
-      title: 'Tomatoes & Transistors: Deployment, DNS & GitHub API',
-      desc: 'Public repository tracking continuous commits across HTML, CSS, and modular ES6 JavaScript—powering GitHub Pages custom CNAME hosting alongside the live GitHub REST API commit & language telemetry card.',
-      pills: ['Git & GitHub Pages', 'Custom CNAME / HTTPS', 'GitHub REST API', 'Google Search Console', 'CF Web Analytics'],
-      notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, cookie-free Cloudflare Web Analytics, custom 404 route, and 30-min cached API stats.',
+      tag: 'GITHUB + CF PAGES // AUTO-DEPLOY & TELEMETRY',
+      title: 'Tomatoes & Transistors: Cloudflare Pages, GitHub Repo & DNS',
+      desc: 'Public GitHub repository tracking continuous commits across HTML, CSS, and modular ES6 JavaScript, powering automatic Cloudflare Pages deployments alongside the live GitHub REST API commit and language telemetry card.',
+      pills: ['Cloudflare Pages', 'GitHub Auto-Deploy', 'Full (strict) TLS', '5/5 Security Headers', '301 www Redirect'],
+      notes: 'Deployment: Pushing to main updates GitHub and auto-deploys to Cloudflare Pages with Full (strict) TLS, www-to-apex 301 redirect, custom 404.html, and 5/5 HTTP security headers (HSTS, CSP, Referrer-Policy, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Permissions-Policy).',
       img: 'images/projects/Github_thumb.png?v=2'
     },
     {
       tag: 'DUAL VIEW // LIVE DASHBOARD & ES6 CODE',
       title: 'Tomatoes & Transistors: Dual-View Live Development',
-      desc: 'Side-by-side architecture pairing the telemetry & diagnostics dashboard with modular native ES6 utilities—dialing in strict CSP (zero unsafe-inline scripts), recruiter CTA hierarchy, DOMParser sanitization, and HTTPS-enforced URL safety.',
-      pills: ['HTML5 / CSS Grid', 'Native ES6 Modules', 'Strict Script CSP', '81% Smaller Media', 'Zero Dependencies'],
+      desc: 'Side-by-side architecture pairing the telemetry & diagnostics dashboard with modular native ES6 utilities, dialing in 5/5 HTTP security headers, strict script CSP, DOMParser sanitization, and HTTPS-enforced URL safety.',
+      pills: ['HTML5 / CSS Grid', 'Native ES6 Modules', '5/5 HTTP Headers', '81% Smaller Media', 'Zero Dependencies'],
       notes: 'Workflow: Iterated live with zero build steps, strict Content Security Policy across all pages, 81% video compression + poster frames, and 0px horizontal overflow across desktop, tablet, and mobile.',
       img: 'images/projects/Site_VS_Dual.png?v=5'
     },
     {
       tag: 'EDGE RAG // TAVILY + GEMINI PIPELINE',
       title: 'PATCH Edge AI: Live Tavily Web RAG & Slide-Push Terminal',
-      desc: 'End-to-end retrieval-augmented generation pipeline connecting the unblurred slide-push PATCH terminal to Tavily live web search and Gemini 3.5 Flash-Lite—returning grounded prose with clickable HTTPS WEB: citations.',
+      desc: 'End-to-end retrieval-augmented generation pipeline connecting the unblurred slide-push PATCH terminal to Tavily live web search and Gemini 3.5 Flash-Lite, returning grounded prose with clickable HTTPS WEB: citations.',
       pills: ['Tavily Web RAG', 'Gemini 3.5 Flash-Lite', 'HTTPS Citations', '8-Turn Memory', 'Zero Key Exposure'],
       notes: 'Pipeline: Local ROM resolves instant gardening, resume, and Net Lab lookups in-browser; open-ended questions route over HTTPS JSON to Cloudflare Edge -> Tavily Search -> Gemini synthesis.',
       img: 'images/projects/Edge_RAG_Pipeline.png?v=1'
@@ -176,7 +176,7 @@ export const SITE_CONFIG = {
       title: 'Modular Client Code: PATCH AI & 3-Tier Edge Telemetry',
       desc: 'Side-by-side walkthrough of two core ES6 modules: js/patch.js (HTML-escaped prose rendering + safeUrl WEB: citation chips) paired with js/telemetry.js (3-tier Cloudflare POP ping failover & sparkline engine).',
       pills: ['Native ES6 Modules', 'XSS-Safe Rendering', 'AbortController Timeouts', '3-Tier Ping Failover', 'Zero Build Step'],
-      notes: 'Resilience: Every external fetch uses bounded timeouts and clean fallbacks—Cloudflare Worker /api/ping -> speed.cloudflare.com -> Network Information API RTT—so the dashboard never stalls.',
+      notes: 'Resilience: Every external fetch uses bounded timeouts and clean fallbacks (Cloudflare Worker /api/ping -> speed.cloudflare.com -> Network Information API RTT) so the dashboard never stalls.',
       img: 'images/projects/Dual_ES6_Code.png?v=1'
     }
   ],
@@ -234,7 +234,7 @@ export const SITE_CONFIG = {
     {
       num: '01',
       title: 'Ambient Feed \u00B7 Node 01',
-      heading: 'Canopy Feed 01 \u2014 Subterranean Cavern Sector',
+      heading: 'Canopy Feed 01: Subterranean Cavern Sector',
       desc: 'Deep-rock vault cultivation array with automated trellis tracking and pressurized atmospheric misting.',
       video: 'media/growroom_2.mp4',
       hdVideo: 'media/hd/growroom_2_hd.mp4',
@@ -243,7 +243,7 @@ export const SITE_CONFIG = {
     {
       num: '02',
       title: 'Ambient Feed \u00B7 Node 02',
-      heading: 'Server Core 02 \u2014 Mainframe & Network Uplink',
+      heading: 'Server Core 02: Mainframe & Network Uplink',
       desc: 'Subterranean server corridor running routing arrays, sensor logging, and automated telemetry.',
       video: 'media/serverroom_1.mp4',
       hdVideo: 'media/hd/serverroom_1_hd.mp4',
@@ -252,7 +252,7 @@ export const SITE_CONFIG = {
     {
       num: '03',
       title: 'Ambient Feed \u00B7 Node 03',
-      heading: 'Canopy Feed 03 \u2014 Lower Aisle Hydro Array',
+      heading: 'Canopy Feed 03: Lower Aisle Hydro Array',
       desc: 'Secondary cavern growth chamber monitoring high-density foliage and nutrient irrigation lines.',
       video: 'media/growroom_3.mp4',
       hdVideo: 'media/hd/growroom_3_hd.mp4',
@@ -261,7 +261,7 @@ export const SITE_CONFIG = {
     {
       num: '04',
       title: 'Ambient Feed \u00B7 Node 04',
-      heading: 'Reactor Sub-Level 04 \u2014 Power & Cooling Sector',
+      heading: 'Reactor Sub-Level 04: Power & Cooling Sector',
       desc: 'Heavy-duty mechanical turbines and high-pressure steam cooling infrastructure.',
       video: 'media/steamroom.mp4',
       hdVideo: 'media/hd/steamroom_hd.mp4',
