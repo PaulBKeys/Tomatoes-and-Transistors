@@ -13,10 +13,10 @@ export function initMedia(ui) {
   const projectsData = SITE_CONFIG.projects;
   const PROJECT_SHORT_TAGS = [
     'CLOUDFLARE',
-    'MODULAR ES6',
-    'GITHUB API',
-    'LIVE + ES6',
-    'EDGE RAG',
+    'LIVE SITE',
+    '5/5 HEADERS',
+    'PATCH AI',
+    'TELEMETRY',
     'ES6 CODE'
   ];
   const cardProjectStage = document.getElementById('card-project-stage');

@@ -72,8 +72,8 @@
   </script>
 
   <!-- Theme Pre-Boot & Styles -->
-  <script src="js/theme-boot.js?v=62.7"></script>
-  <link rel="stylesheet" href="css/style.css?v=62.8">
+  <script src="js/theme-boot.js?v=62.9"></script>
+  <link rel="stylesheet" href="css/style.css?v=62.9">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -275,14 +275,14 @@
                 <span>Featured Project</span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V62.4</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V62.6</span>
               </div>
             </div>
 
             <div class="featured-project-console">
               <div class="featured-project-thumbs">
-                <button type="button" id="card-project-stage" class="featured-project-media swipe-surface open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: patch-agent Cloudflare Worker Gateway and Encrypted Secrets">
-                  <img id="featured-project-img" src="images/projects/cloudflare_Thumb.png?v=3" alt="Cloudflare Workers patch-agent edge gateway overview, encrypted secrets, and Worker source code" class="featured-project-img" width="1600" height="840" decoding="async" draggable="false">
+                <button type="button" id="card-project-stage" class="featured-project-media swipe-surface open-project-modal" data-project-index="0" aria-haspopup="dialog" aria-label="Open Case Study slide 1: Cloudflare Pages and patch-agent Worker Edge Analytics">
+                  <img id="featured-project-img" src="images/projects/cloudflare_Thumb.png?v=4" alt="Cloudflare Analytics dashboard showing 3.01k total requests, 399 Worker invocations, 0 Worker errors, 6.84% cache hit rate, and 12 ms P90 CPU time" class="featured-project-img" width="1600" height="840" decoding="async" draggable="false">
                   <span id="featured-project-slide-tag" class="filmstrip-tag filmstrip-tag--tech" aria-hidden="true">01 / 06 &middot; CLOUDFLARE</span>
                 </button>
               </div>
@@ -300,12 +300,12 @@
 
             <div class="featured-project-footer">
               <div class="project-slide-switcher" role="group" aria-label="Preview featured project slides">
-                <button type="button" class="project-slide-btn is-active" data-project-slide="0" aria-pressed="true" title="Slide 01: Cloudflare Worker Edge Gateway">01</button>
-                <button type="button" class="project-slide-btn" data-project-slide="1" aria-pressed="false" title="Slide 02: Modular ES6 Architecture">02</button>
-                <button type="button" class="project-slide-btn" data-project-slide="2" aria-pressed="false" title="Slide 03: GitHub Repository &amp; Live Telemetry">03</button>
-                <button type="button" class="project-slide-btn" data-project-slide="3" aria-pressed="false" title="Slide 04: Dual-View Live Dashboard &amp; ES6">04</button>
-                <button type="button" class="project-slide-btn" data-project-slide="4" aria-pressed="false" title="Slide 05: Tavily Web RAG + Gemini Pipeline">05</button>
-                <button type="button" class="project-slide-btn" data-project-slide="5" aria-pressed="false" title="Slide 06: PATCH AI &amp; 3-Tier Edge Telemetry Code">06</button>
+                <button type="button" class="project-slide-btn is-active" data-project-slide="0" aria-pressed="true" title="Slide 01: Cloudflare Pages &amp; Worker Edge Analytics">01</button>
+                <button type="button" class="project-slide-btn" data-project-slide="1" aria-pressed="false" title="Slide 02: Live Homepage &amp; WHOIS-Default Bench">02</button>
+                <button type="button" class="project-slide-btn" data-project-slide="2" aria-pressed="false" title="Slide 03: Browser Net Tools &amp; 5/5 Security Headers">03</button>
+                <button type="button" class="project-slide-btn" data-project-slide="3" aria-pressed="false" title="Slide 04: PATCH Edge AI Slide-Push Terminal">04</button>
+                <button type="button" class="project-slide-btn" data-project-slide="4" aria-pressed="false" title="Slide 05: Live Telemetry, Visitor WAN &amp; Home Net Lab">05</button>
+                <button type="button" class="project-slide-btn" data-project-slide="5" aria-pressed="false" title="Slide 06: Modular ES6 Client Code (PATCH &amp; Telemetry)">06</button>
               </div>
               <button type="button" class="hud-badge hud-action-badge open-project-modal" aria-haspopup="dialog">CASE STUDY &#8599;</button>
             </div>
@@ -485,6 +485,40 @@
                 <div class="net-stat-cell">
                   <span class="net-stat-label">LOCATION</span>
                   <span class="net-stat-val" id="net-loc-val">Masked</span>
+                </div>
+              </div>
+
+              <!-- Live Client-Side Page Speed & Core Web Vitals Strip -->
+              <div class="net-perf-strip" id="net-perf-strip" aria-label="Client-side page load and Core Web Vitals telemetry">
+                <div class="net-perf-head">
+                  <span class="net-stat-label">PAGE SPEED &middot; VITALS</span>
+                  <span class="net-perf-meta" id="net-perf-conn">DNS/TCP/TLS</span>
+                </div>
+                <div class="net-perf-grid">
+                  <div class="net-perf-cell" title="Time to First Byte (responseStart - requestStart)">
+                    <span class="net-perf-k">TTFB</span>
+                    <span class="net-perf-v" id="perf-ttfb-val">&mdash;</span>
+                  </div>
+                  <div class="net-perf-cell" title="Total Page Load (loadEventEnd - startTime)">
+                    <span class="net-perf-k">LOAD</span>
+                    <span class="net-perf-v" id="perf-load-val">&mdash;</span>
+                  </div>
+                  <div class="net-perf-cell" title="DNS lookup + TCP connect + TLS handshake">
+                    <span class="net-perf-k">CONN</span>
+                    <span class="net-perf-v" id="perf-conn-val">&mdash;</span>
+                  </div>
+                  <div class="net-perf-cell" title="First Contentful Paint">
+                    <span class="net-perf-k">FCP</span>
+                    <span class="net-perf-v" id="perf-fcp-val">&mdash;</span>
+                  </div>
+                  <div class="net-perf-cell" title="Largest Contentful Paint">
+                    <span class="net-perf-k">LCP</span>
+                    <span class="net-perf-v" id="perf-lcp-val">&mdash;</span>
+                  </div>
+                  <div class="net-perf-cell" title="Cumulative Layout Shift (excluding recent input)">
+                    <span class="net-perf-k">CLS</span>
+                    <span class="net-perf-v" id="perf-cls-val">&mdash;</span>
+                  </div>
                 </div>
               </div>
 
@@ -999,11 +1033,11 @@
       </div>
       <div class="modal-body project-layout">
         <div class="media-frame swipe-surface" id="modal-project-touch">
-          <img id="modal-project-img" src="images/projects/cloudflare_Thumb.png?v=3" alt="Cloudflare Workers patch-agent edge gateway overview, encrypted secrets, and Worker source code" width="1600" height="840" loading="lazy" decoding="async">
+          <img id="modal-project-img" src="images/projects/cloudflare_Thumb.png?v=4" alt="Cloudflare Analytics dashboard showing 3.01k total requests, 399 Worker invocations, 0 Worker errors, 6.84% cache hit rate, and 12 ms P90 CPU time" width="1600" height="840" loading="lazy" decoding="async">
         </div>
         <div class="modal-text modal-caption-block">
           <div class="modal-caption-text">
-            <h3 id="modal-project-heading" class="modal-item-heading">patch-agent: Cloudflare Worker Gateway &amp; Encrypted Secrets</h3>
+            <h3 id="modal-project-heading" class="modal-item-heading">Cloudflare Pages &amp; patch-agent Worker Edge Analytics</h3>
             <p id="modal-project-desc" class="modal-clean-desc"></p>
             <div id="modal-project-pills" class="tech-stack-pills"></div>
             <p id="modal-project-notes" class="modal-arch-notes"></p>
@@ -1270,7 +1304,7 @@
     &uarr;
   </button>
 
-  <script type="module" src="js/app.js?v=62.7"></script>
+  <script type="module" src="js/app.js?v=62.9"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f066ef47b2fb4d029c89249c8d5f7151"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

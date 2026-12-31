@@ -132,44 +132,44 @@ export const SITE_CONFIG = {
 
   projects: [
     {
-      tag: 'CLOUDFLARE // HARDENED EDGE GATEWAY',
-      title: 'patch-agent: Cloudflare Worker Gateway & Encrypted Secrets',
-      desc: 'Hardened serverless edge gateway powering 5 production routes (/api/ping, /api/rss, /api/rdap, /api/headers, POST /) with encrypted Secrets, front-door 403 Origin gating, SSRF blocking, JSON (415), and 12 KB body (413) gates.',
-      pills: ['Cloudflare Workers', 'Front-Door 403 Gate', 'SSRF Protection', '30m Edge RSS Cache', 'Encrypted Secrets'],
-      notes: 'Security: Eliminated all public CORS proxies and kept 10 RSS feed URLs + API keys strictly server-side with nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer, and HTTPS citation normalization.',
-      img: 'images/projects/cloudflare_Thumb.png?v=3'
+      tag: 'CLOUDFLARE // EDGE ANALYTICS & 5-ROUTE WORKER',
+      title: 'Cloudflare Pages & patch-agent Worker Edge Analytics',
+      desc: 'Production Cloudflare Pages hosting paired with the 5-route patch-agent Worker (/api/ping, /api/rss, /api/rdap, /api/headers, POST /), handling 3.01k requests and 399 Worker invocations in 24 hours with 0 errors and 12 ms P90 CPU time.',
+      pills: ['Cloudflare Pages', '5-Route CF Worker', '0 Worker Errors', '12 ms P90 CPU', 'Encrypted Secrets'],
+      notes: 'Edge Hardening: Front-door 403 Origin gating, SSRF blocking, 415 JSON and 12 KB 413 body gates, 30-minute edge RSS caching, and zero API keys or public CORS proxies in client code.',
+      img: 'images/projects/cloudflare_Thumb.png?v=4'
     },
     {
-      tag: 'SOURCE CODE // MODULAR ES6',
-      title: 'Tomatoes & Transistors: Architecture & Debugging',
-      desc: 'Architected in modular vanilla JavaScript (config, utils, ui, media, nettools, archives, telemetry, patch), coordinating live REST APIs, a 5-tool Net Tools bench opening on WHOIS by default, HUD modals, and media syncing with zero dependencies.',
-      pills: ['Vanilla JS (ES Modules)', 'WHOIS-Default Net Tools', '5-Route CF Worker', 'DOM State & A11y'],
-      notes: 'Architecture: Strict URL sanitization, modal keyboard focus traps, AbortController fetch timeouts, and localStorage fallbacks so every card stays responsive even when third-party feeds stall.',
-      img: 'images/projects/VS_Dual.png?v=4'
+      tag: 'LIVE SITE // SHOP_V62.5 HIERARCHY & WHOIS BENCH',
+      title: 'Live Homepage: Work-First Hierarchy & WHOIS-Default Bench',
+      desc: 'Zero-framework dark-mode homepage on Cloudflare Pages featuring a streamlined top command bar with green-bordered ASK PATCH, Hero + Capabilities with paired RESUME and FULL BIO actions, and Browser Net Tools opening on WHOIS for tomatoesandtransistors.com.',
+      pills: ['Zero Dependencies', 'HTML5 / CSS Grid', 'Native ES6 Modules', 'WHOIS Default Bench', 'Responsive Layout'],
+      notes: 'UX & Hierarchy: Moved RESUME directly beside FULL BIO inside Capabilities, highlighted ASK PATCH with the site accent green, and added breathing room above Section 01 for a clean visual break.',
+      img: 'images/projects/Live_Homepage.png?v=1'
     },
     {
-      tag: 'GITHUB + CF PAGES // AUTO-DEPLOY & TELEMETRY',
-      title: 'Tomatoes & Transistors: Cloudflare Pages, GitHub Repo & DNS',
-      desc: 'Public GitHub repository tracking continuous commits across HTML, CSS, and modular ES6 JavaScript, powering automatic Cloudflare Pages deployments alongside the live GitHub REST API commit and language telemetry card.',
-      pills: ['Cloudflare Pages', 'GitHub Auto-Deploy', 'Full (strict) TLS', '5/5 Security Headers', '301 www Redirect'],
-      notes: 'Deployment: Pushing to main updates GitHub and auto-deploys to Cloudflare Pages with Full (strict) TLS, www-to-apex 301 redirect, custom 404.html, and 5/5 HTTP security headers (HSTS, CSP, Referrer-Policy, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Permissions-Policy).',
-      img: 'images/projects/Github_thumb.png?v=2'
+      tag: 'SECURITY // LIVE HTTP PROBE & 5/5 HEADERS',
+      title: 'Browser Net Tools: Live HTTP Probe & 5/5 Security Headers',
+      desc: 'Live server-assisted HTTP header inspector verifying 5/5 core security controls (HSTS, strict CSP with inline FULL expand and copy, Referrer-Policy, X-Content-Type-Options: nosniff, and X-Frame-Options: DENY) directly from the portfolio bench.',
+      pills: ['5/5 Security Headers', 'Strict CSP + FULL Expand', 'Full (strict) TLS', '301 www Redirect', 'Worker /api/headers'],
+      notes: 'Security Parity: Cloudflare Pages _headers delivers HSTS (max-age=31536000; includeSubDomains), HTTP CSP with frame-ancestors none, nosniff, X-Frame-Options: DENY, and Permissions-Policy across all routes.',
+      img: 'images/projects/NetTools_HTTP_5of5.png?v=1'
     },
     {
-      tag: 'DUAL VIEW // LIVE DASHBOARD & ES6 CODE',
-      title: 'Tomatoes & Transistors: Dual-View Live Development',
-      desc: 'Side-by-side architecture pairing the telemetry & diagnostics dashboard with modular native ES6 utilities, dialing in 5/5 HTTP security headers, strict script CSP, DOMParser sanitization, and HTTPS-enforced URL safety.',
-      pills: ['HTML5 / CSS Grid', 'Native ES6 Modules', '5/5 HTTP Headers', '81% Smaller Media', 'Zero Dependencies'],
-      notes: 'Workflow: Iterated live with zero build steps, strict Content Security Policy across all pages, 81% video compression + poster frames, and 0px horizontal overflow across desktop, tablet, and mobile.',
-      img: 'images/projects/Site_VS_Dual.png?v=5'
+      tag: 'EDGE AI // SLIDE-PUSH PATCH TERMINAL',
+      title: 'PATCH Edge AI: Slide-Push Terminal & Tavily Web RAG',
+      desc: 'Unblurred slide-push PATCH assistant docked beside the live dashboard, pairing instant in-browser ROM lookups with a Cloudflare Worker RAG pipeline (Tavily web search + Gemini 3.5 Flash-Lite) and clickable HTTPS WEB: citations.',
+      pills: ['Tavily Web RAG', 'Gemini 3.5 Flash-Lite', 'Slide-Push Drawer', '8-Turn Memory', 'Zero Key Exposure'],
+      notes: 'Pipeline: Local ROM resolves instant gardening, bio, and Net Lab lookups in-browser; open-ended questions route over HTTPS JSON to Cloudflare Edge -> Tavily Search -> Gemini synthesis.',
+      img: 'images/projects/Patch_Edge_AI.png?v=1'
     },
     {
-      tag: 'EDGE RAG // TAVILY + GEMINI PIPELINE',
-      title: 'PATCH Edge AI: Live Tavily Web RAG & Slide-Push Terminal',
-      desc: 'End-to-end retrieval-augmented generation pipeline connecting the unblurred slide-push PATCH terminal to Tavily live web search and Gemini 3.5 Flash-Lite, returning grounded prose with clickable HTTPS WEB: citations.',
-      pills: ['Tavily Web RAG', 'Gemini 3.5 Flash-Lite', 'HTTPS Citations', '8-Turn Memory', 'Zero Key Exposure'],
-      notes: 'Pipeline: Local ROM resolves instant gardening, resume, and Net Lab lookups in-browser; open-ended questions route over HTTPS JSON to Cloudflare Edge -> Tavily Search -> Gemini synthesis.',
-      img: 'images/projects/Edge_RAG_Pipeline.png?v=1'
+      tag: 'TELEMETRY // GIT, WAN EDGE & HOME NET LAB',
+      title: 'Live GitHub Telemetry, Visitor WAN & Home Net Lab',
+      desc: 'Real-time 3-column operations row combining GitHub REST API commit and language telemetry, masked Visitor WAN & Cloudflare POP latency sparkline, and an interactive 802.1Q VLAN Home Net Lab topology inspector.',
+      pills: ['GitHub REST API', 'CF POP Ping Sparkline', 'Masked Visitor WAN', '802.1Q VLAN Lab', 'On-Demand IP Lookup'],
+      notes: 'Privacy & Resilience: Visitor IP stays masked until clicked, external fetches use AbortController timeouts with localStorage fallbacks, and Git telemetry auto-tracks commits pushed to main.',
+      img: 'images/projects/Telemetry_NetLab.png?v=1'
     },
     {
       tag: 'CODE // DUAL ES6 MODULES',

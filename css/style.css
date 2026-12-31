@@ -1705,11 +1705,11 @@ img, video, svg { max-width: 100%; }
   border: 1px solid var(--term-border);
   border-radius: var(--radius-bay);
   box-shadow: var(--port-shadow);
-  padding: 11px 13px;
+  padding: 10px 13px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -1798,6 +1798,72 @@ img, video, svg { max-width: 100%; }
 .telemetry-bay-net.is-revealed .net-lookup-details {
   opacity: 1;
 }
+
+.net-perf-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+.net-perf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.net-perf-meta {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--term-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.net-perf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+.net-perf-cell {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding: 2px 5px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+}
+.net-perf-k {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--term-muted);
+  flex-shrink: 0;
+}
+.net-perf-v {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.net-perf-v.is-good { color: #86efac; }
+.net-perf-v.is-mid { color: #fde68a; }
+.net-perf-v.is-low { color: #ffb4a8; }
+
+:root[data-theme="light"] .net-perf-cell { background: rgba(17, 20, 20, 0.03); }
+:root[data-theme="light"] .net-perf-v.is-good { color: var(--accent-green); }
+:root[data-theme="light"] .net-perf-v.is-mid { color: var(--accent-amber); }
+:root[data-theme="light"] .net-perf-v.is-low { color: var(--accent-red); }
 
 .net-client-strip {
   display: flex;

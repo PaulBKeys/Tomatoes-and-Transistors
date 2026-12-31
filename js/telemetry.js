@@ -813,4 +813,165 @@ export function initTelemetry(ui) {
     });
   }
 
+  /* ------------------------------------------------------------------------
+     11. Client-Side Page Speed & Core Web Vitals (Performance API)
+     ------------------------------------------------------------------------ */
+  const initPagePerfTelemetry = () => {
+    const ttfbEl = document.getElementById('perf-ttfb-val');
+    const loadEl = document.getElementById('perf-load-val');
+    const connEl = document.getElementById('perf-conn-val');
+    const connMetaEl = document.getElementById('net-perf-conn');
+    const fcpEl = document.getElementById('perf-fcp-val');
+    const lcpEl = document.getElementById('perf-lcp-val');
+    const clsEl = document.getElementById('perf-cls-val');
+    if (!ttfbEl && !loadEl && !fcpEl && !lcpEl && !clsEl) return;
+
+    const safeDelta = (end, start) => {
+      if (typeof end !== 'number' || typeof start !== 'number' || !Number.isFinite(end) || !Number.isFinite(start)) {
+        return null;
+      }
+      const diff = Math.round(end - start);
+      return diff < 0 ? 0 : diff;
+    };
+
+    const setMetric = (el, text, tier = '', title = '') => {
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('is-good', 'is-mid', 'is-low');
+      if (tier) el.classList.add(tier);
+      if (title && el.parentElement) el.parentElement.title = title;
+    };
+
+    const tierByThresholds = (val, goodMax, midMax) => {
+      if (val === null || !Number.isFinite(val)) return '';
+      if (val <= goodMax) return 'is-good';
+      if (val <= midMax) return 'is-mid';
+      return 'is-low';
+    };
+
+    const readNavTiming = () => {
+      if (typeof performance === 'undefined' || typeof performance.getEntriesByType !== 'function') {
+        setMetric(ttfbEl, 'N/A');
+        setMetric(loadEl, 'N/A');
+        setMetric(connEl, 'N/A');
+        return;
+      }
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (!nav) {
+        setMetric(ttfbEl, 'N/A');
+        setMetric(loadEl, 'N/A');
+        setMetric(connEl, 'N/A');
+        return;
+      }
+
+      const dns = safeDelta(nav.domainLookupEnd, nav.domainLookupStart) ?? 0;
+      const hasTls = typeof nav.secureConnectionStart === 'number' && nav.secureConnectionStart > 0;
+      const tcp = hasTls
+        ? (safeDelta(nav.secureConnectionStart, nav.connectStart) ?? 0)
+        : (safeDelta(nav.connectEnd, nav.connectStart) ?? 0);
+      const tls = hasTls ? (safeDelta(nav.connectEnd, nav.secureConnectionStart) ?? 0) : 0;
+      const connTotal = safeDelta(nav.connectEnd, nav.domainLookupStart) ?? (dns + tcp + tls);
+
+      setMetric(
+        connEl,
+        `${connTotal}ms`,
+        tierByThresholds(connTotal, 150, 400),
+        `DNS ${dns}ms · TCP ${tcp}ms · TLS ${tls}ms`
+      );
+      if (connMetaEl) {
+        connMetaEl.textContent = `DNS ${dns} \u00B7 TCP ${tcp} \u00B7 TLS ${tls}ms`;
+      }
+
+      const ttfb = safeDelta(nav.responseStart, nav.requestStart);
+      if (ttfb !== null) {
+        setMetric(ttfbEl, `${ttfb}ms`, tierByThresholds(ttfb, 800, 1800));
+      } else {
+        setMetric(ttfbEl, 'N/A');
+      }
+
+      const loadEnd = nav.loadEventEnd > 0 ? nav.loadEventEnd : nav.domContentLoadedEventEnd;
+      const totalLoad = loadEnd > 0 ? safeDelta(loadEnd, nav.startTime) : null;
+      if (totalLoad !== null) {
+        setMetric(loadEl, `${totalLoad}ms`, tierByThresholds(totalLoad, 2500, 4000));
+      } else {
+        setMetric(loadEl, 'N/A');
+      }
+    };
+
+    const scheduleNavTiming = () => {
+      setTimeout(readNavTiming, 0);
+    };
+    if (document.readyState === 'complete') {
+      scheduleNavTiming();
+    } else {
+      window.addEventListener('load', scheduleNavTiming, { once: true });
+    }
+
+    // Core Web Vitals via PerformanceObserver (with buffered entries & safe fallbacks)
+    let fcpCaptured = false;
+    let lcpCaptured = false;
+    let clsScore = 0;
+
+    if (typeof PerformanceObserver !== 'undefined') {
+      try {
+        const paintObs = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (entry.name === 'first-contentful-paint' && Number.isFinite(entry.startTime)) {
+              fcpCaptured = true;
+              const fcpMs = Math.max(0, Math.round(entry.startTime));
+              setMetric(fcpEl, `${fcpMs}ms`, tierByThresholds(fcpMs, 1800, 3000));
+            }
+          }
+        });
+        paintObs.observe({ type: 'paint', buffered: true });
+      } catch (e) {}
+
+      try {
+        const lcpObs = new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          const last = entries[entries.length - 1];
+          if (last && Number.isFinite(last.startTime)) {
+            lcpCaptured = true;
+            const lcpMs = Math.max(0, Math.round(last.startTime));
+            setMetric(lcpEl, `${lcpMs}ms`, tierByThresholds(lcpMs, 2500, 4000));
+          }
+        });
+        lcpObs.observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch (e) {}
+
+      try {
+        setMetric(clsEl, '0.000', 'is-good');
+        const clsObs = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (!entry.hadRecentInput && typeof entry.value === 'number' && Number.isFinite(entry.value)) {
+              clsScore += entry.value;
+            }
+          }
+          setMetric(clsEl, clsScore.toFixed(3), tierByThresholds(clsScore, 0.1, 0.25));
+        });
+        clsObs.observe({ type: 'layout-shift', buffered: true });
+      } catch (e) {
+        setMetric(clsEl, 'N/A');
+      }
+    }
+
+    // Fallback check for paint entries if PerformanceObserver didn't fire
+    setTimeout(() => {
+      if (!fcpCaptured && typeof performance !== 'undefined' && typeof performance.getEntriesByName === 'function') {
+        const fcpEntry = performance.getEntriesByName('first-contentful-paint')[0];
+        if (fcpEntry && Number.isFinite(fcpEntry.startTime)) {
+          const fcpMs = Math.max(0, Math.round(fcpEntry.startTime));
+          setMetric(fcpEl, `${fcpMs}ms`, tierByThresholds(fcpMs, 1800, 3000));
+        } else {
+          setMetric(fcpEl, 'N/A');
+        }
+      }
+      if (!lcpCaptured) {
+        setMetric(lcpEl, 'N/A');
+      }
+    }, 1500);
+  };
+
+  initPagePerfTelemetry();
+
 }
