@@ -3189,8 +3189,12 @@ img, video, svg { max-width: 100%; }
 .media-frame .modal-art-foreground, .art-modal-stage .art-backdrop-img { transition: opacity 0.22s ease; }
 .media-frame .modal-art-foreground.is-loading, .art-modal-stage .art-backdrop-img.is-loading { opacity: 0; }
 
-#digital-archives-modal .modal-caption-block { min-height: 112px; }
-#featured-project-modal .modal-caption-block { min-height: 158px; }
+#digital-archives-modal .modal-caption-block,
+#living-garden-modal .modal-caption-block { height: 118px; min-height: 118px; max-height: 118px; overflow-y: auto; }
+#featured-project-modal .modal-caption-block { height: 196px; min-height: 196px; max-height: 196px; overflow-y: auto; }
+#featured-project-modal .modal-header .title,
+#digital-archives-modal .modal-header .title,
+#living-garden-modal .modal-header .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 #modal-art-heading { margin-bottom: 0; }
 #modal-art-desc { margin-bottom: 0; }
 .modal-overlay.is-expanded #modal-art-heading { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
@@ -3580,8 +3584,9 @@ img, video, svg { max-width: 100%; }
   .modal-item-heading { font-size: 0.95rem; line-height: 1.28; }
   .modal-clean-desc { font-size: 0.82rem; line-height: 1.44; }
   .art-source-link { max-width: 100%; white-space: normal; text-align: center; font-size: 0.56rem; line-height: 1.3; padding: 6px 10px; }
-  #digital-archives-modal .modal-caption-block { min-height: 165px; }
-  #featured-project-modal .modal-caption-block { min-height: 355px; }
+  #digital-archives-modal .modal-caption-block,
+  #living-garden-modal .modal-caption-block { height: 168px; min-height: 168px; max-height: 168px; overflow-y: auto; }
+  #featured-project-modal .modal-caption-block { height: 320px; min-height: 320px; max-height: 320px; overflow-y: auto; }
   .github-modal-commit-row { grid-template-columns: 24px minmax(0, 1fr); gap: 8px 10px; padding: 10px 11px; }
   .gh-modal-index { width: 24px; height: 24px; font-size: 0.58rem; }
   .gh-modal-arrow { display: none; }

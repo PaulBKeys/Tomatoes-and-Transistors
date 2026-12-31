@@ -1,8 +1,8 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // CORE UI SHELL, MODALS, DRAWER, THEME & A11Y
    ========================================================================== */
-import { SITE_CONFIG } from './config.js';
-import { copyTextToClipboard, prefersReducedMotion } from './utils.js';
+import { SITE_CONFIG } from './config.js?v=62.10';
+import { copyTextToClipboard, prefersReducedMotion } from './utils.js?v=62.10';
 
 export function initUI() {
   const heroOuterWrapper = document.getElementById('home');

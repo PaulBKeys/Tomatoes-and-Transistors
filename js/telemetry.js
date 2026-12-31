@@ -1,8 +1,8 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // HOME NET LAB, GITHUB & WAN NETWORK TELEMETRY
    ========================================================================== */
-import { SITE_CONFIG } from './config.js';
-import { escapeHtml, safeUrl, bindCardKeyboard, copyTextToClipboard, fetchWithTimeout } from './utils.js';
+import { SITE_CONFIG } from './config.js?v=62.10';
+import { escapeHtml, safeUrl, bindCardKeyboard, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.10';
 
 export function initTelemetry(ui) {
   const { openModal, bindModalCloseEvents } = ui;

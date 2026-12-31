@@ -1,8 +1,8 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // PATCH GROW BENCH (LOCAL ROM + EDGE AI)
    ========================================================================== */
-import { SITE_CONFIG } from './config.js';
-import { escapeHtml, safeUrl, htmlToPlainText, copyTextToClipboard, fetchWithTimeout } from './utils.js';
+import { SITE_CONFIG } from './config.js?v=62.10';
+import { escapeHtml, safeUrl, htmlToPlainText, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.10';
 
 export function initPatch(ui) {
   const { openModal, bindModalCloseEvents } = ui;

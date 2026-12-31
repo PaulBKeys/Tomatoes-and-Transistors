@@ -1,7 +1,7 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // BROWSER NET TOOLS (DNS, WHOIS, HTTP, SUBNET, IP)
    ========================================================================== */
-import { escapeHtml, safeUrl, copyTextToClipboard, fetchWithTimeout } from './utils.js';
+import { escapeHtml, safeUrl, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.10';
 
 const RDAP_WORKER_URL = 'https://patch-agent.ashtreyhead.workers.dev/api/rdap';
 const HEADERS_WORKER_URL = 'https://patch-agent.ashtreyhead.workers.dev/api/headers';
