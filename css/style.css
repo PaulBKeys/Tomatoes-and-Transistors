@@ -607,18 +607,22 @@ img, video, svg { max-width: 100%; }
 .utility-patch-btn {
   gap: 6px;
   padding: 0 11px;
-  background: transparent;
-  border-color: var(--border-subtle);
+  background: rgba(34, 197, 94, 0.06);
+  border-color: var(--accent-green);
   box-shadow: none;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
-.utility-patch-btn:hover,
+.utility-patch-btn:hover {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: var(--accent-green);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.22);
+}
 .utility-patch-btn[aria-expanded="true"] {
   background: var(--accent-green);
   border-color: var(--accent-green);
   color: #060908;
 }
-.utility-patch-btn:hover .status-dot,
 .utility-patch-btn[aria-expanded="true"] .status-dot {
   background: #060908;
   box-shadow: none;
@@ -670,6 +674,7 @@ img, video, svg { max-width: 100%; }
 .dashboard-wrapper { max-width: var(--layout-max); margin: 0 auto; padding: 14px 24px 96px; }
 .editorial-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .editorial-band { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.portfolio-band { margin-top: 28px; }
 
 /* Section Chapter Rails */
 .band-rail {
@@ -2288,6 +2293,20 @@ img, video, svg { max-width: 100%; }
 .filmstrip-caption { font-family: var(--font-sans); font-size: 0.74rem; font-weight: 600; line-height: 1.24; color: var(--text-primary); transition: color 0.16s ease; }
 
 .media-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 18px; margin-top: auto; }
+.capabilities-card-foot { flex-wrap: wrap; row-gap: 6px; }
+.capabilities-foot-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
+.theme-green .hud-action-badge.capabilities-resume-btn {
+  color: #ffc5bc;
+  background: var(--pill-red-bg);
+  border-color: var(--btn-border-red);
+}
+@media (hover: hover) {
+  .theme-green .hud-action-badge.capabilities-resume-btn:hover {
+    color: #ffffff;
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+  }
+}
 
 .shuffle-icon-btn { width: var(--btn-h-sm); padding: 0; }
 .art-shuffle-btn { cursor: pointer; color: #fde68a; background: var(--pill-amber-bg); border-color: var(--btn-border-amber); }
@@ -3147,9 +3166,14 @@ img, video, svg { max-width: 100%; }
 :root[data-theme="light"] .top-command-bar.is-menu-open .nav-menu-toggle { background: var(--accent-red); color: #ffffff; }
 :root[data-theme="light"] .dock-nav-link:hover, :root[data-theme="light"] .nav-menu-toggle:hover { color: var(--text-primary); background: var(--pill-bg-hover); }
 :root[data-theme="light"] .dock-nav-link.active { color: var(--text-primary); background: rgba(17, 20, 20, 0.06); border-color: rgba(17, 20, 20, 0.14); box-shadow: inset 0 -2px 0 var(--accent-red); }
-:root[data-theme="light"] .utility-patch-btn { color: var(--text-secondary); background: transparent; border-color: rgba(17, 20, 20, 0.14); box-shadow: none; }
-:root[data-theme="light"] .utility-patch-btn:hover, :root[data-theme="light"] .utility-patch-btn[aria-expanded="true"] { color: #ffffff; background: var(--accent-green); border-color: var(--accent-green); box-shadow: none; }
-:root[data-theme="light"] .utility-patch-btn:hover .status-dot, :root[data-theme="light"] .utility-patch-btn[aria-expanded="true"] .status-dot { background: #ffffff; }
+:root[data-theme="light"] .utility-patch-btn { color: var(--text-primary); background: rgba(21, 128, 61, 0.05); border-color: var(--accent-green); box-shadow: none; }
+:root[data-theme="light"] .utility-patch-btn:hover { color: #14532d; background: rgba(21, 128, 61, 0.14); border-color: var(--accent-green); box-shadow: 0 0 8px rgba(21, 128, 61, 0.16); }
+:root[data-theme="light"] .utility-patch-btn[aria-expanded="true"] { color: #ffffff; background: var(--accent-green); border-color: var(--accent-green); box-shadow: none; }
+:root[data-theme="light"] .utility-patch-btn[aria-expanded="true"] .status-dot { background: #ffffff; }
+:root[data-theme="light"] .theme-green .hud-action-badge.capabilities-resume-btn { color: #991b1b; background: var(--pill-red-bg); border-color: var(--btn-border-red); }
+@media (hover: hover) {
+  :root[data-theme="light"] .theme-green .hud-action-badge.capabilities-resume-btn:hover { color: #ffffff; background: var(--accent-red); border-color: var(--accent-red); }
+}
 :root[data-theme="light"] .utility-resume-btn { color: var(--text-primary); background: #ffffff; border-color: rgba(17, 20, 20, 0.34); box-shadow: 0 1px 3px rgba(17, 20, 20, 0.06); }
 :root[data-theme="light"] .utility-resume-btn:hover { color: #ffffff; background: #111414; border-color: #111414; }
 :root[data-theme="light"] .net-node-chip { background: var(--term-bg); border-color: rgba(17, 20, 20, 0.12); box-shadow: none; }
