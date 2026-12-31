@@ -441,7 +441,9 @@ export function initMedia(ui) {
 
     if (ytTrackRow) {
       ytTrackRow.addEventListener('click', () => {
-        setAudioDrawerExpanded(!audioDeckCard.classList.contains('is-expanded'));
+        if (window.innerWidth <= 768) {
+          setAudioDrawerExpanded(!audioDeckCard.classList.contains('is-expanded'));
+        }
       });
     }
 
@@ -454,6 +456,12 @@ export function initMedia(ui) {
         setAudioDrawerExpanded(false);
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && audioDeckCard.classList.contains('is-expanded')) {
+        setAudioDrawerExpanded(false);
+      }
+    }, { passive: true });
   }
 
   if (ytPlaylistLink) ytPlaylistLink.href = SITE_CONFIG.audio.playlistUrl;
@@ -555,8 +563,12 @@ export function initMedia(ui) {
 
   const syncAudioUI = (state) => {
     const isPlaying = state === 1;
+    const isPinned = isPlaying || state === 3 || ytWantPlayOnCue || Boolean(ytPendingAction);
 
-    if (audioDeckCard) audioDeckCard.classList.toggle('audio-playing', isPlaying);
+    if (audioDeckCard) {
+      audioDeckCard.classList.toggle('audio-playing', isPlaying);
+      audioDeckCard.classList.toggle('audio-pinned', isPinned);
+    }
     if (ytPlayBtn) {
       ytPlayBtn.innerHTML = isPlaying ? YT_SVG_PAUSE : YT_SVG_PLAY;
     }
@@ -701,6 +713,8 @@ export function initMedia(ui) {
           if (ytConsecutiveErrors <= YT_MAX_CONSECUTIVE_ERRORS && ytPlayer && typeof ytPlayer.nextVideo === 'function') {
             ytPlayer.nextVideo();
           } else {
+            ytWantPlayOnCue = false;
+            ytPendingAction = null;
             if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
             if (ytTrackArtist) ytTrackArtist.textContent = 'Open playlist via YT \u2197';
             syncAudioUI(-1);
@@ -731,6 +745,8 @@ export function initMedia(ui) {
     tag.onerror = () => {
       ytApiRequested = false;
       ytPendingAction = null;
+      ytWantPlayOnCue = false;
+      if (audioDeckCard) audioDeckCard.classList.remove('audio-pinned');
       if (ytTrackTitle) ytTrackTitle.textContent = 'T&T Workshop Mix';
       if (ytTrackArtist) ytTrackArtist.textContent = 'Offline — open YT \u2197';
     };
@@ -741,6 +757,9 @@ export function initMedia(ui) {
     ytConsecutiveErrors = 0;
     if (!ytPlayer || !ytReady) {
       ytPendingAction = { action, payload };
+      if (action !== 'mute' && audioDeckCard) {
+        audioDeckCard.classList.add('audio-pinned');
+      }
       if (ytTrackTitle && action !== 'mute') ytTrackTitle.textContent = 'Loading Deck...';
       if (ytTrackArtist && action !== 'mute') ytTrackArtist.textContent = 'Connecting...';
       initYouTubeAudio();
@@ -748,16 +767,24 @@ export function initMedia(ui) {
     }
     if (action === 'toggle') {
       const state = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
-      if (state === 1) ytPlayer.pauseVideo();
-      else ytPlayer.playVideo();
+      if (state === 1) {
+        ytPlayer.pauseVideo();
+      } else {
+        if (audioDeckCard) audioDeckCard.classList.add('audio-pinned');
+        ytPlayer.playVideo();
+      }
     } else if (action === 'next') {
+      if (audioDeckCard) audioDeckCard.classList.add('audio-pinned');
       ytPlayer.nextVideo();
     } else if (action === 'prev') {
+      if (audioDeckCard) audioDeckCard.classList.add('audio-pinned');
       ytPlayer.previousVideo();
     } else if (action === 'shuffle') {
+      if (audioDeckCard) audioDeckCard.classList.add('audio-pinned');
       playRandomFromPlaylist();
     } else if (action === 'playAt' && typeof payload === 'number') {
       if (typeof ytPlayer.playVideoAt === 'function') {
+        if (audioDeckCard) audioDeckCard.classList.add('audio-pinned');
         ytPlayer.playVideoAt(payload);
       }
     } else if (action === 'mute') {

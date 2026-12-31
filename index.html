@@ -13,7 +13,7 @@
 
   <!-- Security Policy -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com https://openaccess-api.clevelandart.org https://ipapi.co https://ipwho.is https://speed.cloudflare.com https://cloudflare-dns.com https://patch-agent.ashtreyhead.workers.dev https://noembed.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://api.github.com https://openaccess-api.clevelandart.org https://ipapi.co https://ipwho.is https://speed.cloudflare.com https://cloudflare-dns.com https://patch-agent.ashtreyhead.workers.dev https://rdap.cctld.au https://rdap.identitydigital.services https://rdap.registry.co https://rdap.nic.us https://rdap.centralnic.com https://noembed.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 
   <!-- Open Graph & Social -->
   <meta property="og:title" content="Tomatoes &amp; Transistors | Paul Keys">
@@ -72,8 +72,8 @@
   </script>
 
   <!-- Theme Pre-Boot & Styles -->
-  <script src="js/theme-boot.js?v=62.0"></script>
-  <link rel="stylesheet" href="css/style.css?v=62.0">
+  <script src="js/theme-boot.js?v=62.5"></script>
+  <link rel="stylesheet" href="css/style.css?v=62.5">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -254,13 +254,13 @@
         </div>
       </section>
 
-      <!-- BAND 2: Featured Project, Interactive Net Tools & Home Net Lab -->
-      <section class="editorial-band portfolio-band reveal-band" aria-label="Featured Projects, Network Diagnostics, and Home Net Lab">
+      <!-- BAND 2: Featured Project & Interactive Net Tools (50% / 50% Live Software Row) -->
+      <section class="editorial-band portfolio-band reveal-band" aria-label="Featured Project and Browser Network Diagnostic Tools">
         <div class="band-rail">
           <span class="band-rail-index">01</span>
-          <span class="band-rail-title">Projects, Net Tools &amp; Home Net Lab</span>
+          <span class="band-rail-title">Featured Project &amp; Browser Net Tools</span>
           <span class="band-rail-line" aria-hidden="true"></span>
-          <span class="band-rail-meta">Case Studies &middot; DNS / RDAP / HTTP / CIDR &middot; 802.1Q VLAN Lab</span>
+          <span class="band-rail-meta">Case Study &middot; DoH DNS &middot; RDAP WHOIS &middot; HTTP Headers &middot; CIDR &middot; IP</span>
         </div>
 
         <div class="portfolio-grid">
@@ -273,7 +273,7 @@
                 <span>Featured Project</span>
               </div>
               <div class="header-controls-group">
-                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V62.0</span>
+                <span id="shop-version-tag" class="hud-meta-text hero-shop-tag">SHOP_V62.2</span>
               </div>
             </div>
 
@@ -356,6 +356,9 @@
                 <button type="button" class="nt-type-pill" data-dns-type="NS" aria-pressed="false">NS</button>
               </div>
 
+              <!-- Quick Target Presets (Visible on WHOIS, HTTP, SUBNET & IP tabs) -->
+              <div id="nt-quick-presets" class="nt-dns-types" role="group" aria-label="Quick diagnostic presets" hidden></div>
+
               <!-- Height-Locked Scrollable Readout -->
               <div id="nt-readout" class="nt-readout" role="tabpanel" aria-labelledby="nt-tab-dns" aria-live="polite">
                 <div class="nt-line nt-line--muted">&gt; DNS // READY</div>
@@ -372,36 +375,160 @@
             </div>
           </article>
 
-          <!-- Card 3: Dedicated Interactive Home Net Lab Topology -->
-          <article id="netlab-section" class="bento-card theme-blue card--interactive netlab-card" aria-label="Home Network Switch and Router Lab">
+        </div>
+      </section>
+
+      <!-- BAND 3: Equal 3-Column Telemetry & Home Net Lab (33.3% / 33.3% / 33.3%) -->
+      <section class="editorial-band systems-band reveal-band" aria-label="Live Telemetry and Home Net Lab">
+        <div class="band-rail">
+          <span class="band-rail-index">02</span>
+          <span class="band-rail-title">Live Telemetry &amp; Home Net Lab</span>
+          <span class="band-rail-line" aria-hidden="true"></span>
+          <span class="band-rail-meta">GitHub REST API &middot; Visitor WAN &amp; POP Ping &middot; VLAN Lab (In Progress)</span>
+        </div>
+
+        <div class="systems-grid">
+
+          <!-- Card 1 (33.3%): GitHub Commits & Language Telemetry -->
+          <section id="github-telemetry-card" class="bento-card theme-red card--interactive telemetry-single-card" aria-label="GitHub Repository Telemetry">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>Git Telemetry</span>
+              </div>
+              <div class="header-controls-group">
+                <span class="hud-meta-text">MAIN BRANCH</span>
+              </div>
+            </div>
+
+            <div id="github-card" class="telemetry-bay telemetry-bay-git">
+              <div class="bento-terminal open-github-modal clickable-card" id="github-feed-content" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
+                Syncing repository telemetry...
+              </div>
+              <div class="github-card-footer">
+                <a href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)"><svg class="tele-inline-icon tele-icon--git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>View on GitHub &#8599;</a>
+                <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2 (33.3%): Visitor WAN IP & Edge Ping Telemetry -->
+          <section id="net-telemetry-card" class="bento-card theme-red card--interactive telemetry-single-card telemetry-bay-net" aria-label="Visitor WAN and Edge Latency Telemetry">
+            <div class="bento-header header-split">
+              <div class="header-title-group">
+                <span class="dot"></span>
+                <span>Visitor WAN &amp; Edge</span>
+              </div>
+              <div class="header-controls-group">
+                <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
+              </div>
+            </div>
+
+            <div class="net-telemetry-box">
+              <!-- Top Row: WAN IP + Actions -->
+              <div class="net-wan-row net-wan-inline">
+                <div class="net-wan-meta">
+                  <span class="net-field-label"><svg class="tele-inline-icon tele-icon--net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>VISITOR WAN IP</span>
+                  <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
+                </div>
+                <div class="net-wan-actions">
+                  <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary" title="Look up or mask visitor WAN IP">LOOKUP</button>
+                  <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
+                  <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" disabled title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
+                </div>
+              </div>
+
+              <!-- Hairline Uplink Meter -->
+              <div class="net-signal-strip" aria-live="polite">
+                <div class="net-signal-meta">
+                  <span class="net-field-label">UPLINK</span>
+                  <span class="net-signal-status" id="net-signal-label">STANDBY</span>
+                </div>
+                <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
+                  <div class="net-signal-fill" id="net-signal-fill"></div>
+                </div>
+              </div>
+
+              <!-- Live Mini Ping Oscilloscope Sparkline -->
+              <div class="net-sparkline-box" aria-label="Edge latency trace">
+                <div class="net-sparkline-meta">
+                  <span class="net-field-label">LATENCY TRACE</span>
+                  <span class="net-sparkline-readout" id="net-sparkline-readout">INIT</span>
+                </div>
+                <svg id="net-ping-sparkline" class="net-sparkline-svg" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="0" y1="17" x2="240" y2="17" class="spark-grid-line"></line>
+                  <polygon id="net-sparkline-area" class="spark-area" points="0,34 240,34"></polygon>
+                  <polyline id="net-sparkline-line" class="spark-line" points="0,24 240,24"></polyline>
+                </svg>
+              </div>
+
+              <!-- Primary Metrics (Borderless 2-Col) -->
+              <div class="net-stats-grid net-stats-primary">
+                <div class="net-stat-cell">
+                  <span class="net-stat-label">EDGE PING</span>
+                  <span class="net-stat-val net-stat-val--hero" id="net-ping-val">Probing...</span>
+                </div>
+                <div class="net-stat-cell">
+                  <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
+                  <span class="net-stat-val" id="net-link-val">Detecting...</span>
+                </div>
+              </div>
+
+              <!-- On-Demand Lookup Details (Hidden until LOOKUP is clicked) -->
+              <div class="net-stats-grid net-lookup-details" id="net-lookup-details">
+                <div class="net-stat-cell">
+                  <span class="net-stat-label">ISP / ASN</span>
+                  <span class="net-stat-val" id="net-isp-val">On-demand</span>
+                </div>
+                <div class="net-stat-cell">
+                  <span class="net-stat-label">LOCATION</span>
+                  <span class="net-stat-val" id="net-loc-val">Masked</span>
+                </div>
+              </div>
+
+              <!-- Quiet Single-Line Client Strip -->
+              <div class="net-client-strip" aria-label="Client environment">
+                <span id="net-client-val">Detecting...</span>
+                <span class="net-sep" aria-hidden="true">&middot;</span>
+                <span id="net-env-val">Detecting...</span>
+                <span class="net-sep" aria-hidden="true">&middot;</span>
+                <span id="net-hw-val">Detecting...</span>
+                <span class="net-sep" aria-hidden="true">&middot;</span>
+                <span id="net-proto-val">Detecting...</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 3 (33.3%): Interactive Home Net Lab Topology (Explicitly In Progress + Live Subnet/Ping Hooks) -->
+          <article id="netlab-section" class="bento-card theme-blue card--interactive netlab-card" aria-label="Home Network Switch and Router Lab (In Progress)">
             <div class="bento-header header-split">
               <div class="header-title-group">
                 <span class="dot"></span>
                 <span>Home Net Lab</span>
               </div>
               <div class="header-controls-group">
-                <span class="hud-badge hud-badge--muted">802.1Q &middot; VLAN 10&ndash;30</span>
+                <span class="hud-badge netlab-progress-badge" title="Physical lab build in progress alongside DSCC Networking coursework">IN PROGRESS</span>
               </div>
             </div>
 
             <div id="network-lab-card" class="net-lab-bay">
-              <div class="net-lab-schematic" role="group" aria-label="Interactive home network topology — select a node to inspect">
+              <div class="net-lab-schematic" role="group" aria-label="Planned home network topology — select a node to inspect or test">
                 <div class="net-lab-row net-lab-row--endpoints">
                   <button type="button" class="net-node-chip" data-netlab-node="ws1" aria-pressed="false">
                     <span class="net-node-led" aria-hidden="true"></span>
-                    <span class="net-node-name">WORKSTATION 01</span>
-                    <span class="net-node-sub">VLAN 20 &middot; CAT6</span>
+                    <span class="net-node-name">WORKSTATIONS</span>
+                    <span class="net-node-sub">VLAN 20 &middot; ACCESS</span>
                   </button>
                   <button type="button" class="net-node-chip" data-netlab-node="ws2" aria-pressed="false">
                     <span class="net-node-led" aria-hidden="true"></span>
-                    <span class="net-node-name">WORKSTATION 02</span>
-                    <span class="net-node-sub">VLAN 20 &middot; CAT6</span>
+                    <span class="net-node-name">LAB SANDBOX</span>
+                    <span class="net-node-sub">VLAN 30 &middot; ISOLATED</span>
                   </button>
                 </div>
 
                 <div class="net-lab-trace" data-netlab-trace="lan" aria-hidden="true">
                   <span class="net-trace-line"></span>
-                  <span class="net-trace-tag">CAT6 ACCESS</span>
+                  <span class="net-trace-tag">CAT6 VLAN ACCESS</span>
                   <span class="net-trace-line"></span>
                 </div>
 
@@ -409,7 +536,7 @@
                   <button type="button" class="net-node-chip net-node-chip--core is-selected" data-netlab-node="switch" aria-pressed="true">
                     <span class="net-node-led" aria-hidden="true"></span>
                     <span class="net-node-name">MANAGED SWITCH</span>
-                    <span class="net-node-sub">802.1Q TRUNK &middot; VLAN 30 SANDBOX</span>
+                    <span class="net-node-sub">VLAN 10 MGMT &middot; 802.1Q TRUNK</span>
                   </button>
                 </div>
 
@@ -429,133 +556,16 @@
               </div>
 
               <div id="netlab-inspector" class="netlab-inspector" aria-live="polite">
-                <div class="netlab-inspector-head" id="netlab-inspector-head">MANAGED SWITCH &middot; VLAN 10/20/30 &middot; 192.168.10.2/24</div>
-                <p class="netlab-inspector-detail" id="netlab-inspector-detail">802.1Q trunking, port mirroring &amp; VLAN 30 sandbox isolation out to 1 Gbps fiber WAN.</p>
+                <div class="netlab-inspector-head" id="netlab-inspector-head">MANAGED SWITCH &middot; VLAN 10 &middot; 192.168.10.2/24</div>
+                <p class="netlab-inspector-detail" id="netlab-inspector-detail">Planned 802.1Q trunking, port mirroring &amp; tagged VLAN 10/20/30 segmentation.</p>
               </div>
             </div>
 
-            <div class="media-card-foot">
-              <span class="hud-meta-text">Click a node to inspect</span>
+            <div class="media-card-foot netlab-card-foot">
+              <button type="button" id="netlab-action-btn" class="hud-badge hud-action-badge netlab-action-btn" title="Calculate selected VLAN CIDR block in Net Tools">LOAD IN SUBNET &#8593;</button>
               <button type="button" class="hud-badge hud-action-badge open-netlab-modal" aria-haspopup="dialog">LAB SPECS &#8599;</button>
             </div>
           </article>
-
-        </div>
-      </section>
-
-      <!-- BAND 3: Live GitHub & Edge Network Telemetry (Work / Engineering Proof) -->
-      <section class="editorial-band systems-band reveal-band" aria-label="Live GitHub and Network Telemetry">
-        <div class="band-rail">
-          <span class="band-rail-index">02</span>
-          <span class="band-rail-title">Live Git &amp; Edge Telemetry</span>
-          <span class="band-rail-line" aria-hidden="true"></span>
-          <span class="band-rail-meta">GitHub REST API &middot; Cloudflare POP Ping &middot; WAN Probe</span>
-        </div>
-
-        <div class="systems-grid systems-grid--full">
-
-          <!-- Left (~58%): Live GitHub & Network Telemetry Card -->
-          <section id="telemetry-hub-card" class="bento-card theme-red telemetry-hub-card card--interactive" aria-label="GitHub and Network Telemetry">
-            <div class="bento-header header-split">
-              <div class="header-title-group">
-                <span class="dot"></span>
-                <span>Git &amp; Network Telemetry</span>
-              </div>
-              <div class="header-controls-group">
-                <span class="hud-meta-text net-status-text" id="net-status-badge">MASKED</span>
-              </div>
-            </div>
-
-            <div class="telemetry-dual-grid">
-              <!-- Left Bay: GitHub Commits + Language Telemetry -->
-              <div id="github-card" class="telemetry-bay telemetry-bay-git">
-                <div class="bento-terminal open-github-modal clickable-card" id="github-feed-content" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">
-                  Syncing repository telemetry...
-                </div>
-                <div class="github-card-footer">
-                  <a href="https://github.com/PaulBKeys/Tomatoes-and-Transistors" target="_blank" rel="noopener noreferrer" id="github-card-repo-link" class="github-footer-link" title="Open repository on GitHub" aria-label="View repository on GitHub (opens in new tab)"><svg class="tele-inline-icon tele-icon--git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>View on GitHub &#8599;</a>
-                  <button type="button" class="hud-badge hud-action-badge open-github-modal" title="View last 10 repository commits" aria-haspopup="dialog" aria-label="Open GitHub repository log with last 10 updates">TOP 10 &#8599;</button>
-                </div>
-              </div>
-
-              <!-- Right Bay: Decluttered Network & Client Telemetry -->
-              <div id="net-telemetry-card" class="telemetry-bay telemetry-bay-net" aria-label="Network and IP Telemetry">
-                <div class="net-telemetry-box">
-                  <!-- Top Row: WAN IP + Actions -->
-                  <div class="net-wan-row net-wan-inline">
-                    <div class="net-wan-meta">
-                      <span class="net-field-label"><svg class="tele-inline-icon tele-icon--net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>VISITOR WAN IP</span>
-                      <span class="net-wan-value" id="net-ip-value">&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;.&bull;&bull;&bull;</span>
-                    </div>
-                    <div class="net-wan-actions">
-                      <button type="button" id="net-lookup-btn" class="net-action-btn btn-primary" title="Look up or mask visitor WAN IP">LOOKUP</button>
-                      <button type="button" id="net-speed-btn" class="net-copy-btn net-speed-btn btn-ghost" title="Run live download speed and edge ping test" aria-label="Run live download speed and edge ping test">TEST</button>
-                      <button type="button" id="net-copy-btn" class="net-copy-btn btn-ghost" disabled title="Copy visitor IP" aria-label="Copy visitor IP">COPY</button>
-                    </div>
-                  </div>
-
-                  <!-- Hairline Uplink Meter -->
-                  <div class="net-signal-strip" aria-live="polite">
-                    <div class="net-signal-meta">
-                      <span class="net-field-label">UPLINK</span>
-                      <span class="net-signal-status" id="net-signal-label">STANDBY</span>
-                    </div>
-                    <div class="net-signal-track" role="progressbar" aria-label="Measured throughput" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="net-signal-track">
-                      <div class="net-signal-fill" id="net-signal-fill"></div>
-                    </div>
-                  </div>
-
-                  <!-- Live Mini Ping Oscilloscope Sparkline -->
-                  <div class="net-sparkline-box" aria-label="Edge latency trace">
-                    <div class="net-sparkline-meta">
-                      <span class="net-field-label">LATENCY TRACE</span>
-                      <span class="net-sparkline-readout" id="net-sparkline-readout">INIT</span>
-                    </div>
-                    <svg id="net-ping-sparkline" class="net-sparkline-svg" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true">
-                      <line x1="0" y1="17" x2="240" y2="17" class="spark-grid-line"></line>
-                      <polygon id="net-sparkline-area" class="spark-area" points="0,34 240,34"></polygon>
-                      <polyline id="net-sparkline-line" class="spark-line" points="0,24 240,24"></polyline>
-                    </svg>
-                  </div>
-
-                  <!-- Primary Metrics (Borderless 2-Col) -->
-                  <div class="net-stats-grid net-stats-primary">
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">EDGE PING</span>
-                      <span class="net-stat-val net-stat-val--hero" id="net-ping-val">Probing...</span>
-                    </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label" id="net-link-label">EST. LINK / RTT</span>
-                      <span class="net-stat-val" id="net-link-val">Detecting...</span>
-                    </div>
-                  </div>
-
-                  <!-- On-Demand Lookup Details (Hidden until LOOKUP is clicked) -->
-                  <div class="net-stats-grid net-lookup-details" id="net-lookup-details">
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">ISP / ASN</span>
-                      <span class="net-stat-val" id="net-isp-val">On-demand</span>
-                    </div>
-                    <div class="net-stat-cell">
-                      <span class="net-stat-label">LOCATION</span>
-                      <span class="net-stat-val" id="net-loc-val">Masked</span>
-                    </div>
-                  </div>
-
-                  <!-- Quiet Single-Line Client Strip -->
-                  <div class="net-client-strip" aria-label="Client environment">
-                    <span id="net-client-val">Detecting...</span>
-                    <span class="net-sep" aria-hidden="true">&middot;</span>
-                    <span id="net-env-val">Detecting...</span>
-                    <span class="net-sep" aria-hidden="true">&middot;</span>
-                    <span id="net-hw-val">Detecting...</span>
-                    <span class="net-sep" aria-hidden="true">&middot;</span>
-                    <span id="net-proto-val">Detecting...</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
 
         </div>
       </section>
@@ -1257,7 +1267,7 @@
     &uarr;
   </button>
 
-  <script type="module" src="js/app.js?v=62.0"></script>
+  <script type="module" src="js/app.js?v=62.5"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f066ef47b2fb4d029c89249c8d5f7151"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

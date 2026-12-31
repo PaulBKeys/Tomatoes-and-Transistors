@@ -14,10 +14,28 @@ export function initTelemetry(ui) {
   const netlabTraces = Array.from(document.querySelectorAll('.net-lab-trace[data-netlab-trace]'));
   const netlabHead = document.getElementById('netlab-inspector-head');
   const netlabDetail = document.getElementById('netlab-inspector-detail');
+  const netlabActionBtn = document.getElementById('netlab-action-btn');
+  let activeNetlabKey = 'switch';
+  let netlabActionTimer = null;
+
+  const syncNetlabActionBtn = (info) => {
+    if (!netlabActionBtn || !info) return;
+    if (netlabActionTimer) {
+      clearTimeout(netlabActionTimer);
+      netlabActionTimer = null;
+    }
+    netlabActionBtn.classList.remove('is-confirmed');
+    netlabActionBtn.disabled = false;
+    netlabActionBtn.textContent = info.actionLabel || 'LOAD IN SUBNET \u2191';
+    netlabActionBtn.title = info.pingAction
+      ? 'Run live Cloudflare POP latency probe'
+      : `Load ${info.cidr || 'subnet'} into Net Tools CIDR calculator`;
+  };
 
   const selectNetlabNode = (nodeKey) => {
     const info = SITE_CONFIG.netlabNodes && SITE_CONFIG.netlabNodes[nodeKey];
     if (!info) return;
+    activeNetlabKey = nodeKey;
 
     netlabNodeBtns.forEach(btn => {
       const active = btn.getAttribute('data-netlab-node') === nodeKey;
@@ -32,6 +50,7 @@ export function initTelemetry(ui) {
 
     if (netlabHead) netlabHead.textContent = info.head;
     if (netlabDetail) netlabDetail.textContent = info.detail;
+    syncNetlabActionBtn(info);
   };
 
   if (netlabNodeBtns.length > 0) {
@@ -744,6 +763,34 @@ export function initTelemetry(ui) {
       }
     }
   };
+
+  if (netlabActionBtn) {
+    netlabActionBtn.addEventListener('click', async () => {
+      const info = SITE_CONFIG.netlabNodes && SITE_CONFIG.netlabNodes[activeNetlabKey];
+      if (!info) return;
+
+      if (netlabActionTimer) clearTimeout(netlabActionTimer);
+
+      if (info.pingAction) {
+        netlabActionBtn.disabled = true;
+        netlabActionBtn.textContent = 'PINGING...';
+        const ms = await probeEdgePing();
+        netlabActionBtn.disabled = false;
+        netlabActionBtn.classList.add('is-confirmed');
+        netlabActionBtn.textContent = ms ? `${ms} MS \u00B7 LIVE \u2713` : 'OFFLINE';
+      } else if (info.cidr) {
+        window.dispatchEvent(new CustomEvent('tt:nettools-load', {
+          detail: { tool: 'subnet', query: info.cidr }
+        }));
+        netlabActionBtn.classList.add('is-confirmed');
+        netlabActionBtn.textContent = 'LOADED IN SUBNET \u2713';
+      }
+
+      netlabActionTimer = setTimeout(() => {
+        syncNetlabActionBtn(SITE_CONFIG.netlabNodes[activeNetlabKey]);
+      }, 2000);
+    });
+  }
 
   if (netLookupBtn) netLookupBtn.addEventListener('click', runIpLookup);
   if (netSpeedBtn) netSpeedBtn.addEventListener('click', runSpeedTest);

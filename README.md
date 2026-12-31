@@ -9,39 +9,39 @@ I started tinkering with computers back in the 1980s (soldering a keyboard onto 
 ## What's Under the Hood
 Zero frameworks and zero build steps—built cleanly in vanilla HTML, CSS, and JavaScript:
 
-- **3-Band Hardware-Bench Layout:** Full-bleed sticky command bar, fixed bottom YouTube audio dock, dark/light themes, crisp `IBM Plex Sans` / `IBM Plex Mono` / `Teko` typography, and unified sharp rectangular hardware controls.
-- **Live Ambient Feed:** Dedicated looping 4-node workshop CRT video bay with direct `01–04` node switching and swipe/modal inspection.
-- **Projects, Home Net Lab & Capabilities:** Case study gallery for the dashboard, interactive managed-switch/VLAN home lab specs modal, printable privacy-safe web resume (`resume.html`), and a concise Networking/Hardware/Web capability overview.
-- **Live GitHub & Network Telemetry:** Real-time GitHub commit/language telemetry via the GitHub REST API alongside an on-demand visitor WAN IP lookup, live Cloudflare Edge latency sparkline, and download throughput tester.
-- **PATCH Edge AI Drawer:** Side-docked workshop assistant combining instant local gardening & networking notes with a serverless Cloudflare Worker (`patch-agent`).
-- **Archives & Reading Hub:** 4-tab switcher featuring 28 archived early-2000s Terragen/Bryce/Apophysis renders, Cleveland Museum of Art CC0 Open Access pieces, and live Grow & Tech RSS feeds.
+- **4-Band Work-First Hardware Layout:** Full-bleed sticky command bar (`RESUME ↗` + `GET IN TOUCH` primary CTAs + `ASK PATCH`), dark and Field Manual light themes, crisp `IBM Plex Sans` / `IBM Plex Mono` / `Teko` typography, sharp rectangular hardware controls, and a static workshop audio footer that pins sticky only while playing.
+- **5-Tab Browser Net Tools Bench:** Live Cloudflare DoH DNS (`A`, `AAAA`, `MX`, `TXT`, `NS` + DNSSEC `AD` status), multi-registry RDAP WHOIS (`.com`, `.org`, `.io`, `.au`, `.co`, `.us`, `.uk`, `.dev`, `.xyz`, etc.), SSRF-hardened Edge HTTP TTFB & security-header inspector, RFC 3021/1918-aware IPv4 CIDR subnet calculator, and GeoIP/BGP ASN lookup.
+- **Equal 3-Column Live Telemetry & Home Net Lab:** Real-time GitHub commit/language telemetry, on-demand visitor WAN IP lookup + live Cloudflare POP latency sparkline & throughput tester, and an interactive **Home Net Lab (`IN PROGRESS`)** topology card wired to live `SUBNET` and `EDGE PING` actions.
+- **PATCH Edge AI Drawer:** Side-docked workshop assistant combining instant local gardening & networking notes with a front-door `403`-gated Cloudflare Worker (`patch-agent`) powering Tavily Web RAG and Gemini AI.
+- **Off the Clock — Ambient Feed & Archives Hub:** Looping 4-node workshop CRT video bay (`01–04` with on-demand `1080p` Theater Mode) paired with a 4-tab switcher featuring 28 archived early-2000s Terragen/Bryce/Apophysis renders, Cleveland Museum of Art CC0 pieces, and edge-cached Grow & Tech RSS feeds.
 
 ## Project Structure
 ```text
-├── index.html                           # Main page, semantic bands, CSP, PATCH drawer & modals
-├── resume.html                          # Printable, privacy-safe public web resume
-├── 404.html                             # Custom dark-obsidian 404 route
+├── index.html                           # Main page, semantic bands, strict CSP, PATCH drawer & modals
+├── resume.html                          # Printable, privacy-safe public web resume (strict CSP)
+├── 404.html                             # Custom dark-obsidian 404 route (strict CSP)
 ├── css/
 │   └── style.css                        # Design tokens, dark/light themes & responsive grid
 ├── js/                                  # Native ES6 Modules (zero frameworks / zero build)
-│   ├── app.js                           # Entrypoint wiring UI, media, archives, telemetry & PATCH
+│   ├── app.js                           # Entrypoint wiring UI, media, nettools, archives, telemetry & PATCH
+│   ├── theme-boot.js                    # Pre-paint dark/light theme initializer
+│   ├── resume.js                        # Print & theme controls for resume.html
 │   ├── config.js                        # Endpoints, project slides, Net Lab nodes & art catalog
 │   ├── utils.js                         # HTML escaping, safeUrl validator, timeouts & clipboard
 │   ├── ui.js                            # Command bar, modal focus traps, drawer, theme & a11y
 │   ├── media.js                         # Case Study modal, Ambient videos & YouTube audio deck
+│   ├── nettools.js                      # 5-tab DoH DNS, RDAP WHOIS, HTTP Headers, CIDR & IP bench
 │   ├── archives.js                      # 4-tab ART/CMA/GROW/TECH hub & RSS/CMA loaders
-│   ├── telemetry.js                     # Interactive Home Net Lab, GitHub stats & WAN ping trace
+│   ├── telemetry.js                     # GitHub stats, WAN ping trace & Home Net Lab hooks
 │   └── patch.js                         # PATCH local ROM, Cloudflare Worker AI & session log
-├── media/                               # 4 web-optimized ambient workshop loop MP4 videos
+├── media/                               # Web-optimized 540p ambient loops + on-demand 1080p HD loops
 ├── images/
 │   ├── site/                            # Hero banner, portraits & PATCH avatar
-│   ├── projects/                        # Lossless dual-view & workbench case-study screenshots
+│   ├── projects/                        # Dual-view & backend case-study screenshots
 │   ├── feeds/                           # Video poster frames & fallback artwork for Grow/Tech RSS
 │   └── art/                             # 28 archived Terragen / Bryce / Apophysis pieces
 ├── CNAME                                # Custom domain for GitHub Pages
-├── site.webmanifest + favicons          # Root browser/PWA icons
-├── AGENTS.md                            # Antigravity workspace preferences & guardrails
-└── Tomatoes-and-Transistors.code-workspace
+└── site.webmanifest + favicons          # Root browser/PWA icons
 ```
 
 ---

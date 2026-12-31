@@ -263,19 +263,19 @@ body.modal-open { overflow: hidden; }
     border-radius: var(--radius-btn);
     background: var(--pill-bg);
   }
-  body.drawer-open .portfolio-grid {
+  body.drawer-open .systems-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  body.drawer-open .portfolio-grid .netlab-card {
+  body.drawer-open .systems-grid .netlab-card {
     grid-column: 1 / -1;
   }
-  body.drawer-open .portfolio-grid .netlab-card .net-lab-bay {
+  body.drawer-open .systems-grid .netlab-card .net-lab-bay {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 16px;
     align-items: center;
   }
-  body.drawer-open .portfolio-grid .netlab-card .netlab-inspector {
+  body.drawer-open .systems-grid .netlab-card .netlab-inspector {
     border-top: none;
     padding: 12px 14px;
     background: var(--term-bg);
@@ -304,9 +304,24 @@ body.modal-open { overflow: hidden; }
 }
 @media (min-width: 1081px) and (max-width: 1320px) {
   body.drawer-open .hero-bento-grid,
+  body.drawer-open .portfolio-grid,
   body.drawer-open .systems-grid,
   body.drawer-open .bench-grid {
     grid-template-columns: 1fr;
+  }
+  body.drawer-open .systems-grid .netlab-card .net-lab-bay {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  body.drawer-open .systems-grid .netlab-card .netlab-inspector {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background: transparent;
+    padding: 9px 0 0;
+    height: auto;
   }
   body.drawer-open .bench-grid .ambient-feed-card .culture-ambient-bay,
   body.drawer-open .bench-grid .ambient-feed-card .card-media-wrap {
@@ -1064,10 +1079,10 @@ img, video, svg { max-width: 100%; }
   min-height: 184px;
 }
 
-/* Band 2: 3-Column Portfolio, Net Tools & Home Net Lab Grid */
+/* Band 2 (Row 01): Equal 50% / 50% Featured Project & Net Tools Grid */
 .portfolio-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1.15fr) minmax(0, 1.01fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   align-items: stretch;
   min-width: 0;
@@ -1078,6 +1093,28 @@ img, video, svg { max-width: 100%; }
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+.netlab-progress-badge {
+  color: #fde68a;
+  background: var(--pill-amber-bg);
+  border-color: var(--btn-border-amber);
+  font-weight: 600;
+}
+:root[data-theme="light"] .netlab-progress-badge {
+  color: #92400e;
+  background: var(--pill-amber-bg);
+  border-color: var(--btn-border-amber);
+}
+.netlab-card-foot {
+  gap: 6px;
+}
+.netlab-action-btn.is-confirmed {
+  color: #060908 !important;
+  background: var(--accent-green) !important;
+  border-color: var(--accent-green) !important;
+}
+:root[data-theme="light"] .netlab-action-btn.is-confirmed {
+  color: #ffffff !important;
 }
 .net-lab-bay {
   display: flex;
@@ -1530,25 +1567,33 @@ img, video, svg { max-width: 100%; }
 }
 
 /* ==========================================================================
-   7. BAND 2 & 3: NET TOOLS SHELL, TELEMETRY & 4-TAB CULTURE HUB
+   7. BAND 3 & 4: 3-COLUMN TELEMETRY/NET LAB & 2-COLUMN OFF-THE-CLOCK BENCH
    ========================================================================== */
-.systems-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 18px; align-items: stretch; min-width: 0; }
-.systems-grid--full { grid-template-columns: 1fr; }
-.systems-grid--full .telemetry-dual-grid { gap: 18px; }
-.systems-grid--full .telemetry-bay-net { padding-left: 18px; }
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+  min-width: 0;
+}
+.telemetry-single-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 
-/* Band 4 (03 Off the Clock): 2-Column Ambient Feed + 4-Tab Archives Grid */
+/* Band 4 (03 Off the Clock): Equal 50% / 50% Ambient Feed + 4-Tab Archives Grid */
 .bench-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   align-items: stretch;
   min-width: 0;
 }
 .telemetry-dual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; flex: 1 1 auto; min-width: 0; }
-.telemetry-bay { display: flex; flex-direction: column; gap: 6px; min-width: 0; height: 100%; container-type: inline-size; }
+.telemetry-bay { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 auto; height: 100%; container-type: inline-size; }
 .telemetry-bay-git { border-radius: var(--radius-bay); }
-.telemetry-bay-net { padding-left: 12px; border-left: 1px solid var(--border-subtle); }
+.telemetry-bay-net { padding-left: 0; border-left: none; }
 
 @container (max-width: 520px) {
   .telemetry-dual-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -1890,14 +1935,38 @@ img, video, svg { max-width: 100%; }
   border-color: var(--btn-border-blue);
   color: #bae6fd;
 }
+.theme-amber .nt-type-pill.is-active {
+  background: var(--pill-amber-bg);
+  border-color: var(--btn-border-amber);
+  color: #fde68a;
+}
+.theme-green .nt-type-pill.is-active {
+  background: var(--pill-green-bg);
+  border-color: var(--btn-border-green);
+  color: #86efac;
+}
+.theme-red .nt-type-pill.is-active {
+  background: var(--pill-red-bg);
+  border-color: var(--btn-border-red);
+  color: #ffc5bc;
+}
 :root[data-theme="light"] .nt-type-pill.is-active {
   color: #0369a1;
+}
+:root[data-theme="light"] .theme-amber .nt-type-pill.is-active {
+  color: #92400e;
+}
+:root[data-theme="light"] .theme-green .nt-type-pill.is-active {
+  color: #166534;
+}
+:root[data-theme="light"] .theme-red .nt-type-pill.is-active {
+  color: #991b1b;
 }
 
 .nt-readout {
   flex: 1 1 0;
-  min-height: 150px;
-  max-height: 196px;
+  min-height: 158px;
+  max-height: 222px;
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--term-bg);
@@ -3170,8 +3239,8 @@ img, video, svg { max-width: 100%; }
    ========================================================================== */
 @media (min-width: 1081px) {
   .featured-project-media {
-    height: 158px;
-    min-height: 158px;
+    height: 194px;
+    min-height: 194px;
   }
 }
 
@@ -3191,17 +3260,17 @@ img, video, svg { max-width: 100%; }
 
   :root[data-theme="light"] .dock-nav-tray { background: rgba(253, 251, 247, 0.96); border-color: rgba(100, 94, 86, 0.28); box-shadow: 0 16px 32px -8px rgba(28, 25, 23, 0.18); }
   :root[data-theme="light"] .dock-nav-link:not(.active) { background: var(--pill-bg); }
-  .dashboard-wrapper { padding: 18px 20px 92px; }
+  .dashboard-wrapper { padding: 18px 20px 32px; }
   .bottom-dock-bar { padding: 8px 20px; }
-  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .portfolio-grid .netlab-card { grid-column: 1 / -1; }
-  .portfolio-grid .netlab-card .net-lab-bay {
+  .systems-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .systems-grid .netlab-card { grid-column: 1 / -1; }
+  .systems-grid .netlab-card .net-lab-bay {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 16px;
     align-items: center;
   }
-  .portfolio-grid .netlab-card .netlab-inspector {
+  .systems-grid .netlab-card .netlab-inspector {
     border-top: none;
     padding: 12px 14px;
     background: var(--term-bg);
@@ -3214,7 +3283,16 @@ img, video, svg { max-width: 100%; }
 }
 
 @media (max-width: 1080px) {
-  .hero-bento-grid, .systems-grid, .bench-grid { grid-template-columns: 1fr; }
+  .hero-bento-grid, .portfolio-grid, .systems-grid, .bench-grid { grid-template-columns: 1fr; }
+  .systems-grid .netlab-card .net-lab-bay { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .systems-grid .netlab-card .netlab-inspector {
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background: transparent;
+    padding: 9px 0 0;
+    height: auto;
+  }
   .bench-grid .ambient-feed-card .culture-ambient-bay,
   .bench-grid .ambient-feed-card .card-media-wrap { min-height: 220px; aspect-ratio: 16 / 9; }
   .featured-project-media { height: auto; aspect-ratio: 16 / 7; min-height: 140px; }
@@ -3236,16 +3314,7 @@ img, video, svg { max-width: 100%; }
   .top-command-bar { padding: 7px 14px; }
   .dock-nav-tray { left: 14px; right: 14px; }
   .editorial-stack, .hero-bento-grid, .systems-grid, .bench-grid, .portfolio-grid { gap: 16px; }
-  .portfolio-grid { grid-template-columns: 1fr; }
-  .portfolio-grid .netlab-card .net-lab-bay { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
-  .portfolio-grid .netlab-card .netlab-inspector {
-    border: none;
-    border-top: 1px solid var(--border-subtle);
-    border-radius: 0;
-    background: transparent;
-    padding: 9px 0 0;
-    height: auto;
-  }
+  .portfolio-grid, .systems-grid { grid-template-columns: 1fr; }
   .band-rail-meta { display: none; }
   .hero-utility-pill { gap: 5px; }
   .contact-label-full, .patch-label-full, .resume-label-full { display: none; }
@@ -3398,7 +3467,7 @@ img, video, svg { max-width: 100%; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 /* ==========================================================================
-   OPT-IN COLLAPSIBLE AUDIO DECK (DESKTOP CORNER MODULE + SLIM MOBILE BAR)
+   AUDIO DECK: STATIC PAGE FOOTER ON DESKTOP (STICKY WHILE PLAYING) + SLIM MOBILE
    ========================================================================== */
 .yt-track-title-row {
   display: flex;
@@ -3408,7 +3477,7 @@ img, video, svg { max-width: 100%; }
 }
 
 .yt-mobile-status-dot {
-  display: inline-block;
+  display: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -3418,111 +3487,47 @@ img, video, svg { max-width: 100%; }
   transition: background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
 }
 
-.bottom-dock-bar.audio-playing .yt-mobile-status-dot {
-  background: var(--accent-green);
-  opacity: 1;
-  box-shadow: 0 0 6px rgba(34, 197, 94, 0.85);
-  animation: statusPulse 2.4s ease-in-out infinite;
-}
-
 .yt-ctrl-btn.yt-drawer-toggle {
-  display: inline-flex;
+  display: none;
 }
 
 .yt-drawer-chevron {
   transition: transform 0.22s var(--ease-snappy);
 }
 
-.bottom-dock-bar.is-expanded .yt-drawer-chevron {
-  transform: rotate(180deg);
-}
-
-.bottom-dock-bar .yt-track-row {
-  cursor: pointer;
-}
-
 @media (min-width: 769px) {
   .dashboard-wrapper {
-    padding-bottom: 68px;
+    padding-bottom: 32px;
   }
 
-  body:has(.bottom-dock-bar.is-expanded) .dashboard-wrapper {
-    padding-bottom: 96px;
+  /* Reserve exact footer height when pinned so scroll height never jumps */
+  body:has(.bottom-dock-bar.audio-pinned) .dashboard-wrapper {
+    padding-bottom: 81px;
   }
 
-  /* Desktop Collapsed Opt-In Corner Pill (Default on Load) */
-  .bottom-dock-shell:not(:has(.bottom-dock-bar.is-expanded)) {
+  /* Idle / Paused: quiet static page footer below Section 03 (never floats over cards) */
+  .bottom-dock-shell:not(:has(.bottom-dock-bar.audio-pinned)) {
+    position: static;
     left: auto;
-    right: 24px;
-    bottom: 14px;
-    width: auto;
-    max-width: calc(100vw - 48px);
-    border: 1px solid var(--border-card-hover);
-    border-radius: 4px;
-    background-color: rgba(10, 14, 14, 0.94);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.62);
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    z-index: auto;
   }
 
-  :root[data-theme="light"] .bottom-dock-shell:not(:has(.bottom-dock-bar.is-expanded)) {
-    background-color: rgba(250, 248, 244, 0.96);
-    border-color: rgba(17, 20, 20, 0.20);
-    box-shadow: 0 8px 22px rgba(17, 20, 20, 0.14);
-  }
-
-  .bottom-dock-bar:not(.is-expanded) {
-    padding: 5px 7px 5px 12px;
-    gap: 8px;
-  }
-
-  .bottom-dock-bar:not(.is-expanded).audio-playing::before {
-    left: 10px;
-    right: 10px;
-  }
-
-  .bottom-dock-bar:not(.is-expanded) .dock-status-group,
-  .bottom-dock-bar:not(.is-expanded) .dock-signal-slot,
-  .bottom-dock-bar:not(.is-expanded) .yt-track-thumb,
-  .bottom-dock-bar:not(.is-expanded) .yt-track-subline,
-  .bottom-dock-bar:not(.is-expanded) .yt-progress-row,
-  .bottom-dock-bar:not(.is-expanded) .yt-header-btn,
-  .bottom-dock-bar:not(.is-expanded) #yt-prev-btn,
-  .bottom-dock-bar:not(.is-expanded) #yt-next-btn,
-  .bottom-dock-bar:not(.is-expanded) #yt-shuffle-btn,
-  .bottom-dock-bar:not(.is-expanded) #yt-mute-btn {
-    display: none;
-  }
-
-  .bottom-dock-bar:not(.is-expanded) .dock-audio-player {
-    gap: 8px;
-    width: auto;
-  }
-
-  .bottom-dock-bar:not(.is-expanded) .yt-track-row {
-    width: auto;
-    max-width: 196px;
-    flex: 0 1 auto;
-  }
-
-  .bottom-dock-bar:not(.is-expanded) .yt-track-title {
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .bottom-dock-bar:not(.is-expanded) .yt-ctrl-btn {
-    width: 26px;
-    height: 26px;
-  }
-
-  /* Desktop Expanded Full Bar */
-  .bottom-dock-bar.is-expanded .yt-mobile-status-dot {
-    display: none;
+  /* Actively Playing: pin sticky across the bottom viewport */
+  .bottom-dock-shell:has(.bottom-dock-bar.audio-pinned) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 840;
   }
 }
 
 @media (min-width: 1081px) {
-  body.drawer-open .bottom-dock-shell:not(:has(.bottom-dock-bar.is-expanded)) {
-    right: calc(var(--patch-dock-w) + 20px);
+  body.drawer-open .bottom-dock-shell:has(.bottom-dock-bar.audio-pinned) {
+    right: var(--patch-dock-w);
   }
 }
 

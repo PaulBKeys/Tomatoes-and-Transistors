@@ -18,33 +18,262 @@ const TOOL_META = {
     placeholder: 'tomatoesandtransistors.com',
     defaultVal: 'tomatoesandtransistors.com',
     status: 'RDAP \u00B7 READY',
-    mode: 'Domain WHOIS via Cloudflare RDAP',
-    theme: 'theme-amber'
+    mode: 'Authoritative Domain RDAP Lookup',
+    theme: 'theme-amber',
+    presets: [
+      { label: 'THIS SITE', val: 'tomatoesandtransistors.com' },
+      { label: 'IANA.ORG', val: 'iana.org' },
+      { label: 'GITHUB.IO', val: 'github.io' },
+      { label: 'ABC.NET.AU', val: 'abc.net.au' },
+      { label: 'CLOUDFLARE', val: 'cloudflare.com' }
+    ]
   },
   http: {
     placeholder: 'tomatoesandtransistors.com',
     defaultVal: 'tomatoesandtransistors.com',
     status: 'HTTP \u00B7 READY',
     mode: 'Edge TTFB Timing & Security Headers',
-    theme: 'theme-green'
+    theme: 'theme-green',
+    presets: [
+      { label: 'THIS SITE', val: 'tomatoesandtransistors.com' },
+      { label: 'CLOUDFLARE', val: 'cloudflare.com' },
+      { label: 'GITHUB', val: 'github.com' },
+      { label: 'IANA.ORG', val: 'iana.org' },
+      { label: 'ABC.NET.AU', val: 'abc.net.au' }
+    ]
   },
   subnet: {
     placeholder: '192.168.10.2/24',
     defaultVal: '192.168.10.2/24',
     status: 'CIDR \u00B7 READY',
     mode: 'Client-Side IPv4 Subnet Calculator',
-    theme: 'theme-blue'
+    theme: 'theme-blue',
+    presets: [
+      { label: 'VLAN 10', val: '192.168.10.2/24' },
+      { label: 'VLAN 20', val: '192.168.20.10/24' },
+      { label: 'VLAN 30', val: '192.168.30.50/24' },
+      { label: 'P2P /30', val: '10.0.0.1/30' },
+      { label: 'LAN /26', val: '172.16.1.1/26' }
+    ]
   },
   ip: {
     placeholder: '1.1.1.1',
     defaultVal: '1.1.1.1',
     status: 'IP \u00B7 READY',
     mode: 'IP Ownership, ASN & Geolocation',
-    theme: 'theme-red'
+    theme: 'theme-red',
+    presets: [
+      { label: '1.1.1.1', val: '1.1.1.1' },
+      { label: '8.8.8.8', val: '8.8.8.8' },
+      { label: '9.9.9.9', val: '9.9.9.9' },
+      { label: '208.67.222.222', val: '208.67.222.222' }
+    ]
   }
 };
 
 const DNS_TYPE_NAMES = { 1: 'A', 2: 'NS', 5: 'CNAME', 15: 'MX', 16: 'TXT', 28: 'AAAA' };
+const DNS_RCODE_LABELS = {
+  0: 'NOERROR',
+  1: 'FORMERR',
+  2: 'SERVFAIL',
+  3: 'NXDOMAIN (domain does not exist)',
+  5: 'REFUSED'
+};
+
+// Common 2-level public suffixes so subdomains like www.abc.net.au or docs.bbc.co.uk normalize to the registrable apex
+const MULTI_PART_SUFFIXES = new Set([
+  'com.au', 'net.au', 'org.au', 'edu.au', 'gov.au', 'asn.au', 'id.au',
+  'co.uk', 'org.uk', 'gov.uk', 'ac.uk', 'me.uk', 'net.uk',
+  'co.nz', 'org.nz', 'net.nz', 'govt.nz', 'ac.nz',
+  'co.jp', 'or.jp', 'ne.jp', 'ac.jp', 'go.jp',
+  'com.br', 'org.br', 'net.br', 'gov.br',
+  'co.za', 'org.za', 'gov.za',
+  'co.in', 'org.in', 'net.in', 'gov.in', 'ac.in',
+  'com.sg', 'edu.sg', 'gov.sg',
+  'com.mx', 'org.mx', 'gob.mx'
+]);
+
+// Authoritative CORS-enabled public RDAP registries that either omit IANA bootstrap entries (.io, .me, .co, .us)
+// or block/rate-limit cloud datacenter IPs (.au auDA, .ai Identity Digital, .xyz CentralNic)
+const DIRECT_RDAP_MAP = {
+  au: { base: 'https://rdap.cctld.au/rdap', authority: '.AU \u00B7 auDA Registry Direct RDAP (HTTPS)' },
+  io: { base: 'https://rdap.identitydigital.services/rdap', authority: '.IO \u00B7 Identity Digital RDAP (HTTPS)' },
+  me: { base: 'https://rdap.identitydigital.services/rdap', authority: '.ME \u00B7 Identity Digital RDAP (HTTPS)' },
+  ai: { base: 'https://rdap.identitydigital.services/rdap', authority: '.AI \u00B7 Identity Digital RDAP (HTTPS)' },
+  sh: { base: 'https://rdap.identitydigital.services/rdap', authority: '.SH \u00B7 Identity Digital RDAP (HTTPS)' },
+  ac: { base: 'https://rdap.identitydigital.services/rdap', authority: '.AC \u00B7 Identity Digital RDAP (HTTPS)' },
+  co: { base: 'https://rdap.registry.co/co', authority: '.CO \u00B7 .CO Internet Registry RDAP (HTTPS)' },
+  us: { base: 'https://rdap.nic.us', authority: '.US \u00B7 Registry Services RDAP (HTTPS)' },
+  xyz: { base: 'https://rdap.centralnic.com/xyz', authority: '.XYZ \u00B7 CentralNic Registry RDAP (HTTPS)' },
+  tech: { base: 'https://rdap.centralnic.com/tech', authority: '.TECH \u00B7 CentralNic Registry RDAP (HTTPS)' },
+  online: { base: 'https://rdap.centralnic.com/online', authority: '.ONLINE \u00B7 CentralNic Registry RDAP (HTTPS)' },
+  site: { base: 'https://rdap.centralnic.com/site', authority: '.SITE \u00B7 CentralNic Registry RDAP (HTTPS)' },
+  store: { base: 'https://rdap.centralnic.com/store', authority: '.STORE \u00B7 CentralNic Registry RDAP (HTTPS)' }
+};
+
+// Registries that factually do not expose unauthenticated public HTTPS RDAP
+const NON_RDAP_TLD_NOTES = {
+  edu: 'Educause (.EDU) serves records via port-43 WHOIS (whois.educause.edu) rather than public HTTPS RDAP.',
+  de: 'DENIC (.DE) restricts unauthenticated public RDAP lookups under EU GDPR policy.',
+  eu: 'EURid (.EU) restricts unauthenticated public RDAP lookups under EU GDPR policy.',
+  it: 'Registro .IT serves domain records via port-43 WHOIS rather than public HTTPS RDAP.',
+  jp: 'JPRS (.JP) serves domain records via port-43 WHOIS (whois.jprs.jp) rather than public HTTPS RDAP.',
+  cn: 'CNNIC (.CN) serves domain records via port-43 WHOIS rather than public HTTPS RDAP.',
+  ru: 'TCINET (.RU) serves domain records via port-43 WHOIS rather than public HTTPS RDAP.'
+};
+
+function sanitizeHostname(raw = '') {
+  return String(raw || '')
+    .trim()
+    .replace(/^[a-z]+:\/\//i, '')
+    .replace(/[/?#].*$/, '')
+    .replace(/:\d+$/, '')
+    .replace(/\.+$/, '')
+    .trim()
+    .toLowerCase();
+}
+
+function normalizeRegistrableDomain(raw = '') {
+  const host = sanitizeHostname(raw);
+  if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) {
+    return { apex: host, original: host, wasSubdomain: false };
+  }
+  const labels = host.split('.').filter(Boolean);
+  if (labels.length <= 2) {
+    return { apex: host, original: host, wasSubdomain: false };
+  }
+  const lastTwo = `${labels[labels.length - 2]}.${labels[labels.length - 1]}`;
+  const keepCount = MULTI_PART_SUFFIXES.has(lastTwo) ? 3 : 2;
+  if (labels.length <= keepCount) {
+    return { apex: host, original: host, wasSubdomain: false };
+  }
+  const apex = labels.slice(-keepCount).join('.');
+  return { apex, original: host, wasSubdomain: apex !== host };
+}
+
+function parseRawRdapJson(raw, fallbackDomain) {
+  let registrar = 'Registry Direct / Not Listed';
+  const entities = Array.isArray(raw?.entities) ? raw.entities : [];
+  const regEntity = entities.find((e) => Array.isArray(e?.roles) && e.roles.includes('registrar'));
+  const extractFn = (ent) => {
+    const vcard = ent?.vcardArray?.[1];
+    if (!Array.isArray(vcard)) return '';
+    const fn = vcard.find((v) => v && v[0] === 'fn');
+    return fn && fn[3] ? String(fn[3]).trim() : '';
+  };
+  if (regEntity) {
+    registrar = extractFn(regEntity) || regEntity.handle || registrar;
+  } else if (entities.length > 0) {
+    const registrantOrAdmin = entities.map(extractFn).find(Boolean);
+    if (registrantOrAdmin) registrar = registrantOrAdmin;
+  }
+
+  const events = Array.isArray(raw?.events) ? raw.events : [];
+  const getEventDate = (action) => {
+    const ev = events.find((e) => e && e.eventAction === action);
+    return ev?.eventDate ? String(ev.eventDate).slice(0, 10) : 'N/A';
+  };
+
+  const nameservers = (Array.isArray(raw?.nameservers) ? raw.nameservers : [])
+    .map((ns) => String(ns?.ldhName || '').replace(/\.+$/, ''))
+    .filter(Boolean)
+    .slice(0, 4);
+
+  const statuses = Array.isArray(raw?.status) ? raw.status.map((s) => String(s).toLowerCase()) : [];
+
+  return {
+    domain: String(raw?.ldhName || fallbackDomain).replace(/\.+$/, ''),
+    registrar,
+    created: getEventDate('registration'),
+    expires: getEventDate('expiration'),
+    updated: getEventDate('last changed'),
+    nameservers,
+    statuses
+  };
+}
+
+function formatLifecycleSummary(createdStr, expiresStr, updatedStr, tld) {
+  const parts = [];
+  const hasCreated = createdStr && createdStr !== 'N/A';
+  const hasExpires = expiresStr && /^\d{4}-\d{2}-\d{2}$/.test(expiresStr);
+  const hasUpdated = updatedStr && updatedStr !== 'N/A';
+
+  if (hasCreated) parts.push(`Created ${createdStr}`);
+
+  let daysLeft = null;
+  if (hasExpires) {
+    const expMs = Date.parse(`${expiresStr}T00:00:00Z`);
+    if (Number.isFinite(expMs)) {
+      daysLeft = Math.round((expMs - Date.now()) / 86400000);
+    }
+    if (daysLeft !== null && daysLeft >= 0) {
+      parts.push(`Expires ${expiresStr} (${daysLeft.toLocaleString()}d left)`);
+    } else if (daysLeft !== null && daysLeft < 0) {
+      parts.push(`Expired ${expiresStr} (${Math.abs(daysLeft).toLocaleString()}d ago)`);
+    } else {
+      parts.push(`Expires ${expiresStr}`);
+    }
+  } else if (hasUpdated) {
+    const policyNote = tld === 'au' ? 'auDA omits create/expiry' : 'registry omits expiry';
+    parts.push(`Updated ${updatedStr} (${policyNote})`);
+  } else if (hasCreated) {
+    parts.push('No public expiry date published by registry');
+  }
+
+  return {
+    text: parts.join(' \u00B7 ') || 'Dates omitted by registry policy',
+    daysLeft
+  };
+}
+
+function classifyIpv4Scope(octets) {
+  const [a, b] = octets;
+  if (a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)) {
+    return { badge: 'meta', label: 'RFC 1918', desc: 'Private LAN address space (not routed on public BGP)' };
+  }
+  if (a === 127) {
+    return { badge: 'info', label: 'LOOPBACK', desc: 'Localhost loopback range (RFC 1122 127.0.0.0/8)' };
+  }
+  if (a === 169 && b === 254) {
+    return { badge: 'info', label: 'LINK-LOCAL', desc: 'APIPA link-local range (RFC 3927 169.254.0.0/16)' };
+  }
+  if (a === 100 && b >= 64 && b <= 127) {
+    return { badge: 'meta', label: 'CGNAT', desc: 'Carrier-Grade NAT shared space (RFC 6598 100.64.0.0/10)' };
+  }
+  if (a >= 224 && a <= 239) {
+    return { badge: 'info', label: 'MULTICAST', desc: 'IPv4 multicast group space (RFC 5771 224.0.0.0/4)' };
+  }
+  if (a === 0 || a >= 240) {
+    return { badge: 'warn', label: 'RESERVED', desc: 'IANA reserved / special-purpose IPv4 block' };
+  }
+  return { badge: 'pass', label: 'PUBLIC', desc: 'Globally routable public IPv4 space' };
+}
+
+function classifyNonPublicIpInput(ip) {
+  const v4 = ip.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (v4) {
+    const octs = v4.slice(1, 5).map(Number);
+    if (octs.some((o) => o > 255)) {
+      return { invalid: true, message: 'IPv4 octets must each be between 0 and 255.' };
+    }
+    const scope = classifyIpv4Scope(octs);
+    if (scope.label !== 'PUBLIC') {
+      return { reserved: true, ip, version: 'IPv4', ...scope };
+    }
+    return null;
+  }
+  const lower = ip.toLowerCase();
+  if (lower === '::1') {
+    return { reserved: true, ip: '::1', version: 'IPv6', badge: 'info', label: 'LOOPBACK', desc: 'IPv6 localhost loopback address (RFC 4291)' };
+  }
+  if (/^fe80:/i.test(lower)) {
+    return { reserved: true, ip, version: 'IPv6', badge: 'info', label: 'LINK-LOCAL', desc: 'IPv6 link-local unicast address (fe80::/10)' };
+  }
+  if (/^f[cd][0-9a-f]{2}:/i.test(lower)) {
+    return { reserved: true, ip, version: 'IPv6', badge: 'meta', label: 'ULA', desc: 'IPv6 Unique Local Address private range (fc00::/7)' };
+  }
+  return null;
+}
 
 export function initNetTools() {
   const card = document.getElementById('net-tools-card');
@@ -57,6 +286,7 @@ export function initNetTools() {
   const resetBtn = document.getElementById('nt-reset-btn');
   const copyBtn = document.getElementById('nt-copy-btn');
   const dnsTypesWrap = document.getElementById('nt-dns-types');
+  const quickPresetsWrap = document.getElementById('nt-quick-presets');
   const dnsTypePills = Array.from(card.querySelectorAll('.nt-type-pill[data-dns-type]'));
   const readout = document.getElementById('nt-readout');
   const statusEl = document.getElementById('nt-status');
@@ -65,12 +295,58 @@ export function initNetTools() {
   let activeDnsType = 'A';
   let lastPlainText = '';
   let copyTimer = null;
+  let runSeq = 0;
+  const tabSnapshots = new Map();
 
   const setStatus = (text) => {
     if (statusEl) statusEl.textContent = text;
   };
 
-  const renderLines = (rows, headerText = '') => {
+  const syncPresetSelection = (tool, currentVal) => {
+    if (!quickPresetsWrap || tool === 'dns') return;
+    const raw = String(currentVal || '').trim().toLowerCase();
+    const norm = tool === 'subnet'
+      ? raw
+      : tool === 'whois'
+        ? normalizeRegistrableDomain(raw).apex
+        : sanitizeHostname(raw);
+    Array.from(quickPresetsWrap.querySelectorAll('.nt-type-pill[data-preset-val]')).forEach((btn) => {
+      const pVal = String(btn.getAttribute('data-preset-val') || '').trim().toLowerCase();
+      const match = Boolean(norm) && pVal === norm;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
+  };
+
+  const renderQuickPresets = (tool) => {
+    if (!quickPresetsWrap) return;
+    const presets = TOOL_META[tool] && TOOL_META[tool].presets;
+    if (!Array.isArray(presets) || presets.length === 0) {
+      quickPresetsWrap.hidden = true;
+      quickPresetsWrap.innerHTML = '';
+      return;
+    }
+    quickPresetsWrap.hidden = false;
+    quickPresetsWrap.innerHTML = presets
+      .map(
+        (p) =>
+          `<button type="button" class="nt-type-pill" data-preset-val="${escapeHtml(p.val)}" aria-pressed="false">${escapeHtml(p.label)}</button>`
+      )
+      .join('');
+
+    Array.from(quickPresetsWrap.querySelectorAll('.nt-type-pill[data-preset-val]')).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-preset-val') || '';
+        input.value = val;
+        syncPresetSelection(activeTool, val);
+        executeTool(activeTool, val);
+      });
+    });
+
+    syncPresetSelection(tool, input.value);
+  };
+
+  const renderLines = (rows, headerText = '', cacheForTool = null, statusText = null) => {
     const htmlParts = [];
     const plainParts = [];
 
@@ -101,94 +377,108 @@ export function initNetTools() {
       }
     });
 
-    readout.innerHTML = htmlParts.join('');
+    const finalHtml = htmlParts.join('');
+    const finalPlain = plainParts.join('\n');
+
+    if (statusText !== null) setStatus(statusText);
+
+    if (cacheForTool && TOOL_META[cacheForTool]) {
+      tabSnapshots.set(cacheForTool, {
+        inputVal: input.value.trim() || TOOL_META[cacheForTool].defaultVal,
+        dnsType: activeDnsType,
+        statusText: statusEl ? statusEl.textContent : TOOL_META[cacheForTool].status,
+        html: finalHtml,
+        plainText: finalPlain
+      });
+    }
+
+    readout.innerHTML = finalHtml;
     readout.scrollTop = 0;
-    lastPlainText = plainParts.join('\n');
+    lastPlainText = finalPlain;
   };
 
   const renderReadyState = (tool) => {
     const meta = TOOL_META[tool];
-    setStatus(meta.status);
     renderLines(
       [
         { key: 'MODE', val: meta.mode },
         { key: 'TARGET', val: input.value.trim() || meta.defaultVal },
-        'Press RUN to execute.'
+        'Press RUN or pick a preset above to execute.'
       ],
-      `> ${tool.toUpperCase()} // READY`
+      `> ${tool.toUpperCase()} // READY`,
+      null,
+      meta.status
     );
   };
 
-  const setActiveTool = (tool) => {
-    if (!TOOL_META[tool]) return;
-    activeTool = tool;
-    const meta = TOOL_META[tool];
-
-    card.setAttribute('data-active-tool', tool);
-    card.classList.remove('theme-blue', 'theme-amber', 'theme-green', 'theme-red');
-    card.classList.add(meta.theme);
-
-    tabs.forEach((tab) => {
-      const match = tab.getAttribute('data-nt-tab') === tool;
-      tab.classList.toggle('is-active', match);
-      tab.setAttribute('aria-selected', String(match));
-    });
-
-    if (readout) readout.setAttribute('aria-labelledby', `nt-tab-${tool}`);
-    if (dnsTypesWrap) dnsTypesWrap.hidden = tool !== 'dns';
-    input.placeholder = meta.placeholder;
-    input.value = meta.defaultVal;
-    renderReadyState(tool);
-  };
-
   /* ---- 1. Cloudflare DoH DNS Lookup ---- */
-  const runDnsLookup = async (rawDomain) => {
-    const domain = rawDomain.replace(/^https?:\/\//i, '').replace(/\/.*$/, '').trim();
-    if (!domain) return renderLines(['Enter a valid domain name.'], '> DNS // INPUT REQUIRED');
+  const runDnsLookup = async (rawDomain, seq = ++runSeq) => {
+    const domain = sanitizeHostname(rawDomain);
+    if (!domain || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain)) {
+      return renderLines(['Enter a valid domain or hostname (e.g. cloudflare.com).'], '> DNS // INPUT REQUIRED');
+    }
 
-    setStatus(`DoH ${activeDnsType} \u00B7 QUERYING...`);
+    const queriedType = activeDnsType;
+    setStatus(`DoH ${queriedType} \u00B7 QUERYING...`);
     const t0 = performance.now();
     try {
-      const url = `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${encodeURIComponent(activeDnsType)}`;
+      const url = `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${encodeURIComponent(queriedType)}`;
       const res = await fetchWithTimeout(url, { headers: { Accept: 'application/dns-json' } }, 7000);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const ms = Math.max(1, Math.round(performance.now() - t0));
+      if (seq !== runSeq || activeTool !== 'dns') return;
 
+      const rcode = Number(data.Status ?? 0);
+      const rcodeLabel = DNS_RCODE_LABELS[rcode] || `RCODE ${rcode}`;
+      const dnssecLabel = data.AD ? 'DNSSEC Validated (AD=1)' : 'Unsigned (AD=0)';
       const answers = Array.isArray(data.Answer) ? data.Answer : [];
+
       if (answers.length === 0) {
-        setStatus(`DoH ${activeDnsType} \u00B7 ${ms} ms`);
         return renderLines(
-          [{ key: 'STATUS', val: `No ${activeDnsType} records found (RCODE ${data.Status ?? 0})` }],
-          `> DNS ${activeDnsType} // ${domain}`
+          [
+            {
+              key: 'STATUS',
+              val: rcode === 0 ? `No ${queriedType} records present (${rcodeLabel})` : rcodeLabel,
+              badge: rcode === 0 ? 'info' : 'warn',
+              badgeText: rcode === 0 ? 'NO DATA' : `RCODE ${rcode}`
+            },
+            { key: 'DNSSEC', val: dnssecLabel },
+            { key: 'RESOLVER', val: `Cloudflare 1.1.1.1 DoH (${ms} ms)` }
+          ],
+          `> DNS ${queriedType} // ${domain}`,
+          'dns',
+          `DoH ${queriedType} \u00B7 ${ms} ms`
         );
       }
 
       const rows = answers.map((ans) => ({
-        key: `${DNS_TYPE_NAMES[ans.type] || activeDnsType} ${ans.TTL}s`,
+        key: `${DNS_TYPE_NAMES[ans.type] || queriedType} ${ans.TTL}s`,
         val: String(ans.data || '').replace(/^"|"$/g, '')
       }));
-      setStatus(`DoH ${activeDnsType} \u00B7 ${ms} ms`);
-      renderLines(rows, `> DNS ${activeDnsType} // ${domain}`);
+      rows.push({
+        key: 'RESOLVER',
+        val: `Cloudflare 1.1.1.1 DoH \u00B7 ${dnssecLabel} (${ms} ms)`
+      });
+      renderLines(rows, `> DNS ${queriedType} // ${domain}`, 'dns', `DoH ${queriedType} \u00B7 ${ms} ms`);
     } catch (err) {
-      setStatus('DoH \u00B7 ERROR');
-      renderLines([{ key: 'ERROR', val: err.message || 'DNS query failed' }], `> DNS // FAILED`);
+      if (seq !== runSeq || activeTool !== 'dns') return;
+      renderLines([{ key: 'ERROR', val: err.message || 'DNS query failed' }], '> DNS // FAILED', null, 'DoH \u00B7 ERROR');
     }
   };
 
   /* ---- 2. Client-Side IPv4 CIDR Subnet Calculator ---- */
   const runSubnetCalc = (rawCidr) => {
-    const match = rawCidr.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+    const trimmed = rawCidr.trim();
+    const match = trimmed.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
     if (!match) {
-      setStatus('CIDR \u00B7 INVALID');
-      return renderLines(['Use IPv4/CIDR format, e.g. 192.168.10.2/24'], '> SUBNET // FORMAT ERROR');
+      return renderLines(['Use IPv4/CIDR format, e.g. 192.168.10.2/24'], '> SUBNET // FORMAT ERROR', null, 'CIDR \u00B7 INVALID');
     }
 
     const octets = match.slice(1, 5).map(Number);
     const prefix = Number(match[5]);
     if (octets.some((o) => o > 255) || prefix < 0 || prefix > 32) {
-      setStatus('CIDR \u00B7 OUT OF RANGE');
-      return renderLines(['Octets must be 0-255 and prefix /0 to /32.'], '> SUBNET // RANGE ERROR');
+      return renderLines(['Octets must be 0-255 and prefix /0 to /32.'], '> SUBNET // RANGE ERROR', null, 'CIDR \u00B7 OUT OF RANGE');
     }
 
     const ipInt = ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0;
@@ -202,79 +492,198 @@ export function initNetTools() {
     const usableHosts = prefix >= 31 ? (prefix === 32 ? 1 : 2) : Math.max(0, totalHosts - 2);
     const firstUsable = prefix >= 31 ? toIp(netInt) : toIp((netInt + 1) >>> 0);
     const lastUsable = prefix >= 31 ? toIp(bcastInt) : toIp((bcastInt - 1) >>> 0);
+    const scope = classifyIpv4Scope([(netInt >>> 24) & 255, (netInt >>> 16) & 255, (netInt >>> 8) & 255, netInt & 255]);
+    const bcastDisplay = prefix === 32
+      ? 'None (/32 host route)'
+      : prefix === 31
+        ? 'None (RFC 3021 point-to-point)'
+        : toIp(bcastInt);
+    const rangeDisplay = prefix === 32 ? `${firstUsable} (single host)` : `${firstUsable} - ${lastUsable}`;
 
-    setStatus(`CIDR /${prefix} \u00B7 LOCAL`);
+    syncPresetSelection('subnet', trimmed);
     renderLines(
       [
-        { key: 'NETWORK', val: `${toIp(netInt)}/${prefix}` },
+        { key: 'NETWORK', val: `${toIp(netInt)}/${prefix}`, badge: scope.badge, badgeText: scope.label },
         { key: 'MASK', val: toIp(maskInt) },
         { key: 'WILDCARD', val: toIp(wildInt) },
-        { key: 'RANGE', val: `${firstUsable} - ${lastUsable}` },
-        { key: 'BCAST', val: toIp(bcastInt) },
+        { key: 'RANGE', val: rangeDisplay },
+        { key: 'BCAST', val: bcastDisplay },
         { key: 'HOSTS', val: `${usableHosts.toLocaleString()} usable (${totalHosts.toLocaleString()} total)` }
       ],
-      `> SUBNET // ${rawCidr.trim()}`
+      `> SUBNET // ${trimmed}`,
+      'subnet',
+      `CIDR /${prefix} \u00B7 LOCAL`
     );
   };
 
-  /* ---- 3. WHOIS Lookup (via Cloudflare Worker /api/rdap) ---- */
-  const runWhoisLookup = async (rawDomain) => {
-    const domain = rawDomain.replace(/^https?:\/\//i, '').replace(/\/.*$/, '').trim();
-    if (!domain) return renderLines(['Enter a domain name.'], '> WHOIS // INPUT REQUIRED');
+  /* ---- 3. WHOIS Lookup (Worker IANA RDAP + Direct CORS Registry RDAP for .au/.io/.ai/.co/.us/.xyz) ---- */
+  const renderParsedWhois = (parsed, apexDomain, originalHost, wasSubdomain, authorityText, ms) => {
+    const resolvedDomain = String(parsed.domain || apexDomain).toUpperCase();
+    const tld = apexDomain.split('.').pop() || 'tld';
+    const lifecycle = formatLifecycleSummary(parsed.created, parsed.expires, parsed.updated, tld);
+    const nsList = Array.isArray(parsed.nameservers)
+      ? parsed.nameservers.map((n) => String(n).replace(/\.+$/, '')).filter(Boolean)
+      : [];
+
+    const isExpired = lifecycle.daysLeft !== null && lifecycle.daysLeft < 0;
+    const isExpiringSoon = lifecycle.daysLeft !== null && lifecycle.daysLeft >= 0 && lifecycle.daysLeft <= 30;
+    const badge = isExpired || isExpiringSoon ? 'warn' : 'pass';
+    const badgeText = isExpired ? 'EXPIRED' : isExpiringSoon ? 'RENEW SOON' : 'ACTIVE';
+
+    const rows = [
+      { key: 'DOMAIN', val: resolvedDomain, badge, badgeText },
+      { key: 'REGISTRAR', val: parsed.registrar || 'Unavailable' },
+      { key: 'LIFECYCLE', val: lifecycle.text },
+      { key: 'AUTHORITY', val: authorityText }
+    ];
+
+    if (nsList.length > 2) {
+      rows.push({ key: 'NS (1-2)', val: nsList.slice(0, 2).join(', ') });
+      rows.push({ key: `NS (3-${nsList.length})`, val: nsList.slice(2).join(', ') });
+    } else {
+      rows.push({ key: 'NS', val: nsList.length ? nsList.join(', ') : 'None listed' });
+    }
+
+    const headerLabel = wasSubdomain
+      ? `> WHOIS // ${apexDomain} (apex of ${originalHost})`
+      : `> WHOIS // ${apexDomain}`;
+
+    renderLines(rows, headerLabel, 'whois', `RDAP \u00B7 ${ms} ms`);
+  };
+
+  const queryDirectRegistryRdap = async (apexDomain, tld) => {
+    const entry = DIRECT_RDAP_MAP[tld];
+    if (!entry) return null;
+    const res = await fetchWithTimeout(`${entry.base}/domain/${encodeURIComponent(apexDomain)}`, {
+      headers: { Accept: 'application/rdap+json, application/json' }
+    }, 8000);
+    if (res.status === 404) {
+      return { notFound: true };
+    }
+    if (!res.ok) {
+      throw new Error(`Registry HTTP ${res.status}`);
+    }
+    const raw = await res.json();
+    return {
+      parsed: parseRawRdapJson(raw, apexDomain),
+      authority: entry.authority
+    };
+  };
+
+  const runWhoisLookup = async (rawDomain, seq = ++runSeq) => {
+    const { apex, original, wasSubdomain } = normalizeRegistrableDomain(rawDomain);
+    if (!apex || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(apex) || /^\d+\.\d+\.\d+\.\d+$/.test(apex)) {
+      return renderLines(
+        ['Enter a valid domain name (e.g. cloudflare.com, github.io, abc.net.au).'],
+        '> WHOIS // INPUT REQUIRED'
+      );
+    }
+
+    const tld = apex.split('.').pop() || '';
+    syncPresetSelection('whois', apex);
+
+    if (NON_RDAP_TLD_NOTES[tld]) {
+      return renderLines(
+        [
+          { key: 'REGISTRY', val: `.${tld.toUpperCase()} Top-Level Domain`, badge: 'info', badgeText: 'PORT-43 ONLY' },
+          { key: 'POLICY', val: NON_RDAP_TLD_NOTES[tld] },
+          { key: 'TIP', val: `Use the DNS or HTTP tabs above to inspect ${original}'s live records and headers.` }
+        ],
+        `> WHOIS // ${apex}`,
+        null,
+        `RDAP \u00B7 .${tld.toUpperCase()} NO PUBLIC RDAP`
+      );
+    }
 
     setStatus('RDAP \u00B7 QUERYING...');
     const t0 = performance.now();
+
     try {
-      const res = await fetchWithTimeout(`${RDAP_WORKER_URL}?type=domain&q=${encodeURIComponent(domain)}`, {}, 8000);
+      // 1. Direct browser CORS RDAP for registries not in IANA dns.json (.io, .me, .co, .us)
+      //    or registries that block/rate-limit cloud datacenter IPs (.au, .ai, .xyz)
+      if (DIRECT_RDAP_MAP[tld]) {
+        const direct = await queryDirectRegistryRdap(apex, tld);
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        if (seq !== runSeq || activeTool !== 'whois') return;
+
+        if (direct && direct.notFound) {
+          return renderLines(
+            [{ key: 'STATUS', val: `${apex} is not registered (no RDAP record found).`, badge: 'info', badgeText: 'AVAILABLE / NONE' }],
+            `> WHOIS // ${apex}`,
+            null,
+            'RDAP \u00B7 UNREGISTERED'
+          );
+        }
+        if (direct && direct.parsed) {
+          return renderParsedWhois(direct.parsed, apex, original, wasSubdomain, direct.authority, ms);
+        }
+      }
+
+      // 2. Cloudflare Worker IANA-bootstrapped RDAP gateway (.com, .org, .net, .uk, .ca, .dev, .app, .gov, etc.)
+      const res = await fetchWithTimeout(`${RDAP_WORKER_URL}?type=domain&q=${encodeURIComponent(apex)}`, {}, 8000);
       const data = await res.json().catch(() => ({}));
       const ms = Math.max(1, Math.round(performance.now() - t0));
+      if (seq !== runSeq || activeTool !== 'whois') return;
 
       if (!res.ok) {
         const statusLabels = {
           NOT_FOUND: 'UNREGISTERED',
-          UNSUPPORTED_TLD: 'TLD UNSUPPORTED',
+          UNSUPPORTED_TLD: 'NO PUBLIC RDAP',
           EDGE_RESTRICTED: 'EDGE RESTRICTED',
           RATE_LIMITED: 'RATE LIMITED'
         };
         const label = statusLabels[data.code] || `HTTP ${res.status}`;
-        setStatus(`RDAP \u00B7 ${label}`);
         const errRows = [
-          { key: 'STATUS', val: data.error || `Lookup failed (HTTP ${res.status})` }
+          {
+            key: 'STATUS',
+            val: data.error || `Lookup failed (HTTP ${res.status})`,
+            badge: data.code === 'NOT_FOUND' ? 'info' : 'warn',
+            badgeText: label
+          }
         ];
         if (data.directUrl) {
           errRows.push({
             key: 'DIRECT',
-            val: 'Open record at rdap.cctld.au \u2197',
+            val: 'Open authoritative RDAP JSON \u2197',
             href: data.directUrl
           });
         }
-        return renderLines(errRows, `> WHOIS // ${domain}`);
+        return renderLines(errRows, `> WHOIS // ${apex}`, null, `RDAP \u00B7 ${label}`);
       }
 
-      const rows = [
-        { key: 'DOMAIN', val: data.domain || domain },
-        { key: 'REGISTRAR', val: data.registrar || 'Unavailable' },
-        { key: 'CREATED', val: data.created || 'N/A' },
-        { key: 'EXPIRES', val: data.expires || 'N/A' },
-        { key: 'NS', val: Array.isArray(data.nameservers) && data.nameservers.length ? data.nameservers.join(', ') : 'N/A' }
-      ];
-      setStatus(`RDAP \u00B7 ${ms} ms`);
-      renderLines(rows, `> WHOIS // ${domain}`);
+      const authority = `.${tld.toUpperCase()} Registry \u00B7 IANA RDAP Bootstrap (HTTPS)`;
+      renderParsedWhois(
+        {
+          domain: data.domain || apex,
+          registrar: data.registrar,
+          created: data.created,
+          expires: data.expires,
+          updated: data.updated || 'N/A',
+          nameservers: data.nameservers
+        },
+        apex,
+        original,
+        wasSubdomain,
+        authority,
+        ms
+      );
     } catch (err) {
-      setStatus('RDAP \u00B7 ERROR');
-      renderLines([{ key: 'ERROR', val: err.message || 'RDAP lookup failed' }], '> WHOIS // FAILED');
+      if (seq !== runSeq || activeTool !== 'whois') return;
+      renderLines([{ key: 'ERROR', val: err.message || 'RDAP lookup failed' }], '> WHOIS // FAILED', null, 'RDAP \u00B7 ERROR');
     }
   };
 
   /* ---- 3b. HTTP Timing & Security Header Probe (via Cloudflare Worker /api/headers) ---- */
-  const runHttpProbe = async (rawTarget) => {
+  const runHttpProbe = async (rawTarget, seq = ++runSeq) => {
     const target = rawTarget.trim();
     if (!target) return renderLines(['Enter a public domain or HTTPS URL.'], '> HTTP // INPUT REQUIRED');
 
+    syncPresetSelection('http', target);
     setStatus('HTTP \u00B7 PROBING EDGE...');
     try {
       const res = await fetchWithTimeout(`${HEADERS_WORKER_URL}?q=${encodeURIComponent(target)}`, {}, 9000);
       const data = await res.json().catch(() => ({}));
+      if (seq !== runSeq || activeTool !== 'http') return;
 
       if (!res.ok || !data.ok) {
         const statusMap = {
@@ -283,10 +692,12 @@ export function initNetTools() {
           TOO_MANY_REDIRECTS: 'REDIRECT LOOP',
           PROBE_TIMEOUT: 'TIMEOUT'
         };
-        setStatus(`HTTP \u00B7 ${statusMap[data.code] || `HTTP ${res.status}`}`);
+        const errStatus = `HTTP \u00B7 ${statusMap[data.code] || `HTTP ${res.status}`}`;
         return renderLines(
           [{ key: 'STATUS', val: data.error || `Probe failed (HTTP ${res.status})`, badge: 'warn', badgeText: 'ERR' }],
-          `> HTTP PROBE // ${target}`
+          `> HTTP PROBE // ${target}`,
+          null,
+          errStatus
         );
       }
 
@@ -311,13 +722,13 @@ export function initNetTools() {
       const rows = [
         {
           key: 'STATUS',
-          val: `${data.https ? 'HTTPS' : 'HTTP'} \u00B7 ${data.server || 'Server'}`,
+          val: `${data.https ? 'HTTPS' : 'HTTP'} \u00B7 ${data.server || 'Origin Server'}`,
           badge: httpOk && data.https ? 'pass' : 'warn',
           badgeText: String(data.status)
         },
         {
           key: 'TIMING',
-          val: `${data.ttfbMs} ms TTFB \u00B7 ${data.totalMs} ms total (CF ${data.colo || 'EDGE'})`
+          val: `${data.ttfbMs} ms Edge TTFB \u00B7 ${data.totalMs} ms total (via CF ${data.colo || 'EDGE'})`
         },
         ...(hopCount > 0 ? [{ key: 'HOPS', val: hopText }] : []),
         {
@@ -333,31 +744,59 @@ export function initNetTools() {
         mapCheck('FRAME', c.frameProtection)
       ];
 
-      setStatus(`HTTP ${data.status} \u00B7 ${data.ttfbMs} ms TTFB`);
-      renderLines(rows, `> HTTP PROBE // ${data.finalUrl || target}`);
+      renderLines(rows, `> HTTP PROBE // ${data.finalUrl || target}`, 'http', `HTTP ${data.status} \u00B7 ${data.ttfbMs} ms TTFB`);
     } catch (err) {
-      setStatus('HTTP \u00B7 OFFLINE');
-      renderLines([{ key: 'ERROR', val: err.message || 'HTTP probe failed', badge: 'warn', badgeText: 'ERR' }], '> HTTP // FAILED');
+      if (seq !== runSeq || activeTool !== 'http') return;
+      renderLines([{ key: 'ERROR', val: err.message || 'HTTP probe failed', badge: 'warn', badgeText: 'ERR' }], '> HTTP // FAILED', null, 'HTTP \u00B7 OFFLINE');
     }
   };
 
-  /* ---- 4. IP Lookup (ipwho.is with automatic ipapi.co fallback) ---- */
-  const runIpLookup = async (rawIp) => {
-    const ip = rawIp.trim();
-    if (!ip) return renderLines(['Enter an IPv4 or IPv6 address.'], '> IP // INPUT REQUIRED');
+  /* ---- 4. IP Lookup (Local Bogon/RFC1918 Classifier + ipwho.is / ipapi.co Failover) ---- */
+  const runIpLookup = async (rawIp, seq = ++runSeq) => {
+    const cleaned = rawIp.trim().replace(/\/\d{1,3}$/, '');
+    if (!cleaned) return renderLines(['Enter an IPv4 or IPv6 address.'], '> IP // INPUT REQUIRED');
 
+    if (/[a-z]/i.test(cleaned) && !cleaned.includes(':')) {
+      return renderLines(
+        ['Enter an IPv4 or IPv6 address (use DNS or WHOIS for domain names).'],
+        '> IP // FORMAT HINT',
+        null,
+        'IP \u00B7 DOMAIN DETECTED'
+      );
+    }
+
+    const special = classifyNonPublicIpInput(cleaned);
+    if (special && special.invalid) {
+      return renderLines([special.message], '> IP // RANGE ERROR', null, 'IP \u00B7 INVALID');
+    }
+    if (special && special.reserved) {
+      syncPresetSelection('ip', cleaned);
+      return renderLines(
+        [
+          { key: 'IP', val: special.ip, badge: special.badge, badgeText: special.label },
+          { key: 'SCOPE', val: special.desc },
+          { key: 'ROUTING', val: 'Not advertised on public Internet BGP tables' },
+          { key: 'VERSION', val: special.version }
+        ],
+        `> IP // ${cleaned}`,
+        'ip',
+        `IP \u00B7 ${special.label}`
+      );
+    }
+
+    syncPresetSelection('ip', cleaned);
     setStatus('IP \u00B7 QUERYING...');
     const t0 = performance.now();
     let result = null;
 
     // Primary: ipwho.is
     try {
-      const res = await fetchWithTimeout(`https://ipwho.is/${encodeURIComponent(ip)}`, {}, 7000);
+      const res = await fetchWithTimeout(`https://ipwho.is/${encodeURIComponent(cleaned)}`, {}, 7000);
       if (res.ok) {
         const d = await res.json();
         if (d && d.success !== false) {
           result = {
-            ip: d.ip || ip,
+            ip: d.ip || cleaned,
             isp: (d.connection && (d.connection.isp || d.connection.org)) || 'Unknown',
             asn: d.connection && d.connection.asn ? `AS${d.connection.asn}` : 'N/A',
             loc: [d.city, d.region_code || d.region, d.country_code].filter(Boolean).join(', ') || 'Unknown',
@@ -370,15 +809,15 @@ export function initNetTools() {
     // Fallback: ipapi.co (triggers on HTTP 429 or network error)
     if (!result) {
       try {
-        const res2 = await fetchWithTimeout(`https://ipapi.co/${encodeURIComponent(ip)}/json/`, {}, 7000);
+        const res2 = await fetchWithTimeout(`https://ipapi.co/${encodeURIComponent(cleaned)}/json/`, {}, 7000);
         if (res2.ok) {
           const d2 = await res2.json();
           if (d2 && !d2.error) {
             result = {
-              ip: d2.ip || ip,
+              ip: d2.ip || cleaned,
               isp: d2.org || 'Unknown',
               asn: d2.asn || 'N/A',
-              loc: [d2.city, d2.region_code || d2.region, d2.country_code].filter(Boolean).join(', ') || 'Unknown',
+              loc: [d2.city, d2.region_code || d.region, d2.country_code].filter(Boolean).join(', ') || 'Unknown',
               type: d2.version || 'IPv4'
             };
           }
@@ -386,22 +825,87 @@ export function initNetTools() {
       } catch (e2) {}
     }
 
+    if (seq !== runSeq || activeTool !== 'ip') return;
     const ms = Math.max(1, Math.round(performance.now() - t0));
     if (result) {
-      setStatus(`IP \u00B7 ${ms} ms`);
       renderLines(
         [
-          { key: 'IP', val: result.ip },
+          { key: 'IP', val: result.ip, badge: 'pass', badgeText: result.type },
           { key: 'ISP / ORG', val: result.isp },
-          { key: 'ASN', val: result.asn },
+          { key: 'BGP ASN', val: result.asn },
           { key: 'LOCATION', val: result.loc },
-          { key: 'TYPE', val: result.type }
+          { key: 'SOURCE', val: `GeoIP + BGP ASN Directory (${ms} ms)` }
         ],
-        `> IP // ${ip}`
+        `> IP // ${cleaned}`,
+        'ip',
+        `IP \u00B7 ${ms} ms`
       );
     } else {
-      setStatus('IP \u00B7 RATE LIMITED');
-      renderLines([{ key: 'ERROR', val: 'Upstream IP APIs rate-limited. Try again shortly.' }], '> IP // FAILED');
+      renderLines([{ key: 'ERROR', val: 'Invalid IP or upstream GeoIP APIs rate-limited.' }], '> IP // FAILED', null, 'IP \u00B7 UNAVAILABLE');
+    }
+  };
+
+  const executeTool = async (tool, rawQuery) => {
+    const query = String(rawQuery || '').trim();
+    const seq = ++runSeq;
+    if (runBtn) runBtn.disabled = true;
+    try {
+      if (tool === 'dns') await runDnsLookup(query, seq);
+      else if (tool === 'whois') await runWhoisLookup(query, seq);
+      else if (tool === 'http') await runHttpProbe(query, seq);
+      else if (tool === 'subnet') runSubnetCalc(query);
+      else if (tool === 'ip') await runIpLookup(query, seq);
+    } finally {
+      if (runBtn && seq === runSeq) runBtn.disabled = false;
+    }
+  };
+
+  const setActiveTool = (tool, autoRunIfEmpty = true) => {
+    if (!TOOL_META[tool]) return;
+    activeTool = tool;
+    runSeq++;
+    if (runBtn) runBtn.disabled = false;
+    const meta = TOOL_META[tool];
+
+    card.setAttribute('data-active-tool', tool);
+    card.classList.remove('theme-blue', 'theme-amber', 'theme-green', 'theme-red');
+    card.classList.add(meta.theme);
+
+    tabs.forEach((tab) => {
+      const match = tab.getAttribute('data-nt-tab') === tool;
+      tab.classList.toggle('is-active', match);
+      tab.setAttribute('aria-selected', String(match));
+    });
+
+    if (readout) readout.setAttribute('aria-labelledby', `nt-tab-${tool}`);
+    if (dnsTypesWrap) dnsTypesWrap.hidden = tool !== 'dns';
+    input.placeholder = meta.placeholder;
+
+    const cached = tabSnapshots.get(tool);
+    if (cached) {
+      input.value = cached.inputVal;
+      if (tool === 'dns' && cached.dnsType) {
+        activeDnsType = cached.dnsType;
+        dnsTypePills.forEach((p) => {
+          const match = p.getAttribute('data-dns-type') === activeDnsType;
+          p.classList.toggle('is-active', match);
+          p.setAttribute('aria-pressed', String(match));
+        });
+      }
+      renderQuickPresets(tool);
+      setStatus(cached.statusText);
+      readout.innerHTML = cached.html;
+      readout.scrollTop = 0;
+      lastPlainText = cached.plainText;
+      return;
+    }
+
+    input.value = meta.defaultVal;
+    renderQuickPresets(tool);
+    if (autoRunIfEmpty) {
+      executeTool(tool, meta.defaultVal);
+    } else {
+      renderReadyState(tool);
     }
   };
 
@@ -430,28 +934,31 @@ export function initNetTools() {
         p.setAttribute('aria-pressed', String(match));
       });
       if (activeTool === 'dns' && input.value.trim()) {
-        runDnsLookup(input.value);
+        executeTool('dns', input.value);
       }
     });
+  });
+
+  input.addEventListener('input', () => {
+    if (activeTool !== 'dns') {
+      syncPresetSelection(activeTool, input.value);
+    }
   });
 
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (runBtn) runBtn.disabled = true;
-      const query = input.value.trim();
-      if (activeTool === 'dns') await runDnsLookup(query);
-      else if (activeTool === 'whois') await runWhoisLookup(query);
-      else if (activeTool === 'http') await runHttpProbe(query);
-      else if (activeTool === 'subnet') runSubnetCalc(query);
-      else if (activeTool === 'ip') await runIpLookup(query);
-      if (runBtn) runBtn.disabled = false;
+      await executeTool(activeTool, input.value);
     });
   }
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
+      runSeq++;
+      if (runBtn) runBtn.disabled = false;
+      tabSnapshots.delete(activeTool);
       input.value = TOOL_META[activeTool].defaultVal;
+      syncPresetSelection(activeTool, input.value);
       renderReadyState(activeTool);
     });
   }
@@ -472,5 +979,20 @@ export function initNetTools() {
     });
   }
 
-  setActiveTool('dns');
+  window.addEventListener('tt:nettools-load', async (e) => {
+    const detail = (e && e.detail) || {};
+    const tool = detail.tool || 'subnet';
+    const query = String(detail.query || '').trim();
+    if (!TOOL_META[tool]) return;
+    setActiveTool(tool, false);
+    if (query) {
+      input.value = query;
+      syncPresetSelection(tool, query);
+      await executeTool(tool, query);
+    }
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  setActiveTool('dns', true);
 }

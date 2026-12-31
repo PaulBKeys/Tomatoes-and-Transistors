@@ -34,24 +34,32 @@ export const SITE_CONFIG = {
 
   netlabNodes: {
     ws1: {
-      head: 'WORKSTATION 01 \u00B7 VLAN 20 \u00B7 192.168.20.10/24',
-      detail: 'Primary CAT6 workstation (Port 1) — Wireshark, VS Code, SSH & lab admin.',
-      traces: ['lan']
+      head: 'WORKSTATIONS \u00B7 VLAN 20 \u00B7 192.168.20.10/24',
+      detail: 'Planned CAT6 access ports (WS-01 & WS-02) — ALLOW -> WAN, isolated from VLAN 30.',
+      traces: ['lan'],
+      cidr: '192.168.20.10/24',
+      actionLabel: 'LOAD IN SUBNET \u2191'
     },
     ws2: {
-      head: 'WORKSTATION 02 \u00B7 VLAN 20 \u00B7 192.168.20.11/24',
-      detail: 'Secondary CAT6 endpoint (Port 2) — isolated from Lab VLAN 30 for daily uptime.',
-      traces: ['lan']
+      head: 'LAB SANDBOX \u00B7 VLAN 30 \u00B7 192.168.30.50/24',
+      detail: 'Planned isolated packet-capture & ACL VLAN — DENY -> VLAN 10/20, WAN-only egress.',
+      traces: ['lan'],
+      cidr: '192.168.30.50/24',
+      actionLabel: 'LOAD IN SUBNET \u2191'
     },
     switch: {
-      head: 'MANAGED SWITCH \u00B7 VLAN 10/20/30 \u00B7 192.168.10.2/24',
-      detail: '802.1Q trunking, port mirroring & VLAN 30 sandbox isolation out to 1 Gbps fiber WAN.',
-      traces: ['lan', 'uplink']
+      head: 'MANAGED SWITCH \u00B7 VLAN 10 \u00B7 192.168.10.2/24',
+      detail: 'Planned 802.1Q trunking, port mirroring & tagged VLAN 10/20/30 segmentation.',
+      traces: ['lan', 'uplink'],
+      cidr: '192.168.10.2/24',
+      actionLabel: 'LOAD IN SUBNET \u2191'
     },
     router: {
       head: 'EDGE ROUTER \u00B7 1 GBPS FIBER WAN',
-      detail: 'Inter-VLAN routing gateway, DHCP/DNS resolver & 802.1Q fiber uplink.',
-      traces: ['uplink']
+      detail: 'Inter-VLAN routing gateway, DHCP/DNS resolver & 802.1Q fiber WAN uplink.',
+      traces: ['uplink'],
+      pingAction: true,
+      actionLabel: 'PING CF EDGE \u21BB'
     }
   },
 
@@ -126,23 +134,23 @@ export const SITE_CONFIG = {
     {
       tag: 'DUAL VIEW // LIVE DASHBOARD & ES6 CODE',
       title: 'Tomatoes & Transistors: Dual-View Live Development',
-      desc: 'Side-by-side architecture pairing the V61.2 telemetry dashboard with modular native ES6 utilities—dialing in responsive breakpoints, recruiter CTA hierarchy, DOMParser sanitization, and HTTPS-enforced URL safety.',
-      pills: ['HTML5 / CSS Grid', '8 Native ES Modules', 'DOMParser & CSP', '81% Smaller Media', 'Zero Dependencies'],
-      notes: 'Workflow: Iterated live with zero build steps, Content Security Policy across all pages, 81% video compression + poster frames, and 0px horizontal overflow across desktop, tablet, and mobile.',
+      desc: 'Side-by-side architecture pairing the telemetry & diagnostics dashboard with modular native ES6 utilities—dialing in strict CSP (zero unsafe-inline scripts), recruiter CTA hierarchy, DOMParser sanitization, and HTTPS-enforced URL safety.',
+      pills: ['HTML5 / CSS Grid', 'Native ES6 Modules', 'Strict Script CSP', '81% Smaller Media', 'Zero Dependencies'],
+      notes: 'Workflow: Iterated live with zero build steps, strict Content Security Policy across all pages, 81% video compression + poster frames, and 0px horizontal overflow across desktop, tablet, and mobile.',
       img: 'images/projects/Site_VS_Dual.png?v=5'
     },
     {
       tag: 'SOURCE CODE // MODULAR ES6',
       title: 'Tomatoes & Transistors: Architecture & Debugging',
-      desc: 'Architected in modular vanilla JavaScript (config, utils, ui, media, archives, telemetry, patch), coordinating live REST APIs, interactive Net Lab topology, HUD modals, and media syncing with zero dependencies.',
-      pills: ['Vanilla JS (ES Modules)', 'GitHub REST API', 'Cloudflare Edge', 'DOM State & A11y'],
+      desc: 'Architected in modular vanilla JavaScript (config, utils, ui, media, nettools, archives, telemetry, patch), coordinating live REST APIs, a 5-tool Net Tools bench, HUD modals, and media syncing with zero dependencies.',
+      pills: ['Vanilla JS (ES Modules)', '5-Tab Net Tools', 'Cloudflare Edge', 'DOM State & A11y'],
       notes: 'Architecture: Strict URL sanitization, modal keyboard focus traps, AbortController fetch timeouts, and localStorage fallbacks so every card stays responsive even when third-party feeds stall.',
       img: 'images/projects/VS_Dual.png?v=4'
     },
     {
       tag: 'GITHUB // REPOSITORY & LIVE TELEMETRY',
       title: 'Tomatoes & Transistors: Deployment, DNS & GitHub API',
-      desc: 'Public repository tracking 117 commits across HTML, CSS, and 8 native ES6 modules—powering GitHub Pages custom CNAME hosting alongside the live GitHub REST API commit & language telemetry card.',
+      desc: 'Public repository tracking continuous commits across HTML, CSS, and modular ES6 JavaScript—powering GitHub Pages custom CNAME hosting alongside the live GitHub REST API commit & language telemetry card.',
       pills: ['Git & GitHub Pages', 'Custom CNAME / HTTPS', 'GitHub REST API', 'Google Search Console', 'CF Web Analytics'],
       notes: 'Deployment: Hosted off the main branch via GitHub Pages with custom DNS routing, verified Google Search indexing, cookie-free Cloudflare Web Analytics, custom 404 route, and 30-min cached API stats.',
       img: 'images/projects/Github_thumb.png?v=2'
