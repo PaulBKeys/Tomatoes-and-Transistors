@@ -1,11 +1,61 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // HOME NET LAB, GITHUB & WAN NETWORK TELEMETRY
    ========================================================================== */
-import { SITE_CONFIG } from './config.js?v=62.10';
-import { escapeHtml, safeUrl, bindCardKeyboard, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.10';
+import { SITE_CONFIG } from './config.js?v=62.11';
+import { escapeHtml, safeUrl, bindCardKeyboard, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.11';
 
 export function initTelemetry(ui) {
   const { openModal, bindModalCloseEvents } = ui;
+
+  /* ------------------------------------------------------------------------
+     Top-Right Hero 2-Tab Switcher (CAPABILITIES / NET LAB)
+     ------------------------------------------------------------------------ */
+  const heroCard = document.getElementById('capabilities-card');
+  const heroTabs = heroCard ? Array.from(heroCard.querySelectorAll('[data-hero-tab]')) : [];
+  const heroPanelCap = document.getElementById('hero-panel-capabilities');
+  const heroPanelNetlab = document.getElementById('hero-panel-netlab');
+  const heroTabMeta = document.getElementById('hero-tab-meta');
+  const heroNetlabBadge = document.getElementById('hero-netlab-badge');
+
+  const setHeroTab = (tabKey) => {
+    if (!heroCard || (tabKey !== 'capabilities' && tabKey !== 'netlab')) return;
+    const isNetlab = tabKey === 'netlab';
+    heroCard.setAttribute('data-active-hero-tab', tabKey);
+    heroCard.classList.toggle('theme-blue', isNetlab);
+    heroCard.classList.toggle('theme-green', !isNetlab);
+
+    heroTabs.forEach((tab) => {
+      const active = tab.getAttribute('data-hero-tab') === tabKey;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    if (heroPanelCap) heroPanelCap.hidden = isNetlab;
+    if (heroPanelNetlab) heroPanelNetlab.hidden = !isNetlab;
+    if (heroTabMeta) heroTabMeta.hidden = isNetlab;
+    if (heroNetlabBadge) heroNetlabBadge.hidden = !isNetlab;
+  };
+
+  heroTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      setHeroTab(tab.getAttribute('data-hero-tab'));
+    });
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        let nextIdx = idx;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % heroTabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + heroTabs.length) % heroTabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = heroTabs.length - 1;
+        const nextTab = heroTabs[nextIdx];
+        if (nextTab) {
+          setHeroTab(nextTab.getAttribute('data-hero-tab'));
+          nextTab.focus();
+        }
+      }
+    });
+  });
 
   /* ------------------------------------------------------------------------
      Interactive Home Net Lab Topology Inspector
@@ -301,8 +351,29 @@ export function initTelemetry(ui) {
   /* ------------------------------------------------------------------------
      11. Net / IP Telemetry (WAN Lookup + Edge Ping + Protocol + Hardware)
      ------------------------------------------------------------------------ */
-  const netTelemetryCard = document.getElementById('net-telemetry-card');
+  const netTelemetryCard = document.getElementById('nt-visitor-panel') || document.getElementById('net-telemetry-card');
   const netStatusBadge = document.getElementById('net-status-badge');
+  const vitalsPopBadge = document.getElementById('vitals-pop-badge');
+  const vitalsPingVal = document.getElementById('vitals-ping-val');
+  const vitalsPopVal = document.getElementById('vitals-pop-val');
+  const openVisitorTabBtn = document.getElementById('open-visitor-tab-btn');
+
+  const syncVitalsEdge = (pingText, popLabel, badgeText = '', isOnline = true) => {
+    if (vitalsPingVal && pingText !== null) vitalsPingVal.textContent = pingText;
+    if (vitalsPopVal && popLabel !== null) vitalsPopVal.textContent = popLabel;
+    if (vitalsPopBadge && badgeText) {
+      vitalsPopBadge.textContent = badgeText;
+      vitalsPopBadge.classList.toggle('is-live', isOnline);
+    }
+  };
+
+  if (openVisitorTabBtn) {
+    openVisitorTabBtn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('tt:nettools-load', {
+        detail: { tool: 'visitor' }
+      }));
+    });
+  }
   const netIpValue = document.getElementById('net-ip-value');
   const netLookupBtn = document.getElementById('net-lookup-btn');
   const netSpeedBtn = document.getElementById('net-speed-btn');
@@ -447,6 +518,7 @@ export function initTelemetry(ui) {
     if (!navigator.onLine) {
       netPingVal.textContent = 'OFFLINE';
       if (netSparklineReadout) netSparklineReadout.textContent = 'OFFLINE';
+      syncVitalsEdge('OFFLINE', 'NO LINK', 'OFFLINE', false);
       return null;
     }
     const baseUrl = SITE_CONFIG.network.speedEndpoint;
@@ -454,6 +526,7 @@ export function initTelemetry(ui) {
 
     const recordPing = (warmMs, ms, label) => {
       netPingVal.textContent = `${ms} ms • ${label}`;
+      syncVitalsEdge(`${ms} ms`, label, `${label} \u00B7 LIVE`, true);
       if (pingHistory.length === 0) {
         renderPingSparkline(Math.min(warmMs, Math.round(ms * 1.45)));
       }
@@ -497,6 +570,7 @@ export function initTelemetry(ui) {
         }
         netPingVal.textContent = 'TIMEOUT';
         if (netSparklineReadout) netSparklineReadout.textContent = 'TIMEOUT';
+        syncVitalsEdge('TIMEOUT', 'CF EDGE', 'TIMEOUT', false);
         return null;
       }
     }
@@ -692,7 +766,9 @@ export function initTelemetry(ui) {
       }
       const pingMs = Math.max(1, Math.round(Math.min(...pings)));
       pings.forEach(p => renderPingSparkline(Math.max(1, Math.round(p))));
-      if (netPingVal) netPingVal.textContent = `${pingMs} ms • ${lastEdgeColo ? `CF ${lastEdgeColo}` : 'CF EDGE'}`;
+      const edgeLabel = lastEdgeColo ? `CF ${lastEdgeColo}` : 'CF EDGE';
+      if (netPingVal) netPingVal.textContent = `${pingMs} ms • ${edgeLabel}`;
+      syncVitalsEdge(`${pingMs} ms`, edgeLabel, `${edgeLabel} \u00B7 LIVE`, true);
 
       netLinkVal.textContent = `Testing DL • ${pingMs}ms`;
       setUplinkMeter(62, `MEASURING DL • ${pingMs}ms`, 'is-testing');
@@ -824,7 +900,11 @@ export function initTelemetry(ui) {
     const fcpEl = document.getElementById('perf-fcp-val');
     const lcpEl = document.getElementById('perf-lcp-val');
     const clsEl = document.getElementById('perf-cls-val');
-    if (!ttfbEl && !loadEl && !fcpEl && !lcpEl && !clsEl) return;
+    const vitalsTtfbEl = document.getElementById('vitals-ttfb-val');
+    const vitalsFcpEl = document.getElementById('vitals-fcp-val');
+    const vitalsLcpEl = document.getElementById('vitals-lcp-val');
+    const vitalsClsEl = document.getElementById('vitals-cls-val');
+    if (!ttfbEl && !loadEl && !fcpEl && !lcpEl && !clsEl && !vitalsTtfbEl) return;
 
     const safeDelta = (end, start) => {
       if (typeof end !== 'number' || typeof start !== 'number' || !Number.isFinite(end) || !Number.isFinite(start)) {
@@ -834,12 +914,14 @@ export function initTelemetry(ui) {
       return diff < 0 ? 0 : diff;
     };
 
-    const setMetric = (el, text, tier = '', title = '') => {
-      if (!el) return;
-      el.textContent = text;
-      el.classList.remove('is-good', 'is-mid', 'is-low');
-      if (tier) el.classList.add(tier);
-      if (title && el.parentElement) el.parentElement.title = title;
+    const setMetric = (el, text, tier = '', title = '', mirrorEl = null) => {
+      [el, mirrorEl].forEach((node) => {
+        if (!node) return;
+        node.textContent = text;
+        node.classList.remove('is-good', 'is-mid', 'is-low');
+        if (tier) node.classList.add(tier);
+        if (title && node.parentElement) node.parentElement.title = title;
+      });
     };
 
     const tierByThresholds = (val, goodMax, midMax) => {
@@ -851,14 +933,14 @@ export function initTelemetry(ui) {
 
     const readNavTiming = () => {
       if (typeof performance === 'undefined' || typeof performance.getEntriesByType !== 'function') {
-        setMetric(ttfbEl, 'N/A');
+        setMetric(ttfbEl, 'N/A', '', '', vitalsTtfbEl);
         setMetric(loadEl, 'N/A');
         setMetric(connEl, 'N/A');
         return;
       }
       const nav = performance.getEntriesByType('navigation')[0];
       if (!nav) {
-        setMetric(ttfbEl, 'N/A');
+        setMetric(ttfbEl, 'N/A', '', '', vitalsTtfbEl);
         setMetric(loadEl, 'N/A');
         setMetric(connEl, 'N/A');
         return;
@@ -884,9 +966,9 @@ export function initTelemetry(ui) {
 
       const ttfb = safeDelta(nav.responseStart, nav.requestStart);
       if (ttfb !== null) {
-        setMetric(ttfbEl, `${ttfb}ms`, tierByThresholds(ttfb, 800, 1800));
+        setMetric(ttfbEl, `${ttfb}ms`, tierByThresholds(ttfb, 800, 1800), '', vitalsTtfbEl);
       } else {
-        setMetric(ttfbEl, 'N/A');
+        setMetric(ttfbEl, 'N/A', '', '', vitalsTtfbEl);
       }
 
       const loadEnd = nav.loadEventEnd > 0 ? nav.loadEventEnd : nav.domContentLoadedEventEnd;
@@ -919,7 +1001,7 @@ export function initTelemetry(ui) {
             if (entry.name === 'first-contentful-paint' && Number.isFinite(entry.startTime)) {
               fcpCaptured = true;
               const fcpMs = Math.max(0, Math.round(entry.startTime));
-              setMetric(fcpEl, `${fcpMs}ms`, tierByThresholds(fcpMs, 1800, 3000));
+              setMetric(fcpEl, `${fcpMs}ms`, tierByThresholds(fcpMs, 1800, 3000), '', vitalsFcpEl);
             }
           }
         });
@@ -933,25 +1015,25 @@ export function initTelemetry(ui) {
           if (last && Number.isFinite(last.startTime)) {
             lcpCaptured = true;
             const lcpMs = Math.max(0, Math.round(last.startTime));
-            setMetric(lcpEl, `${lcpMs}ms`, tierByThresholds(lcpMs, 2500, 4000));
+            setMetric(lcpEl, `${lcpMs}ms`, tierByThresholds(lcpMs, 2500, 4000), '', vitalsLcpEl);
           }
         });
         lcpObs.observe({ type: 'largest-contentful-paint', buffered: true });
       } catch (e) {}
 
       try {
-        setMetric(clsEl, '0.000', 'is-good');
+        setMetric(clsEl, '0.000', 'is-good', '', vitalsClsEl);
         const clsObs = new PerformanceObserver((list) => {
           for (const entry of list.getEntries()) {
             if (!entry.hadRecentInput && typeof entry.value === 'number' && Number.isFinite(entry.value)) {
               clsScore += entry.value;
             }
           }
-          setMetric(clsEl, clsScore.toFixed(3), tierByThresholds(clsScore, 0.1, 0.25));
+          setMetric(clsEl, clsScore.toFixed(3), tierByThresholds(clsScore, 0.1, 0.25), '', vitalsClsEl);
         });
         clsObs.observe({ type: 'layout-shift', buffered: true });
       } catch (e) {
-        setMetric(clsEl, 'N/A');
+        setMetric(clsEl, 'N/A', '', '', vitalsClsEl);
       }
     }
 
@@ -961,13 +1043,13 @@ export function initTelemetry(ui) {
         const fcpEntry = performance.getEntriesByName('first-contentful-paint')[0];
         if (fcpEntry && Number.isFinite(fcpEntry.startTime)) {
           const fcpMs = Math.max(0, Math.round(fcpEntry.startTime));
-          setMetric(fcpEl, `${fcpMs}ms`, tierByThresholds(fcpMs, 1800, 3000));
+          setMetric(fcpEl, `${fcpMs}ms`, tierByThresholds(fcpMs, 1800, 3000), '', vitalsFcpEl);
         } else {
-          setMetric(fcpEl, 'N/A');
+          setMetric(fcpEl, 'N/A', '', '', vitalsFcpEl);
         }
       }
       if (!lcpCaptured) {
-        setMetric(lcpEl, 'N/A');
+        setMetric(lcpEl, 'N/A', '', '', vitalsLcpEl);
       }
     }, 1500);
   };

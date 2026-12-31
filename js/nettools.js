@@ -1,7 +1,7 @@
 /* ==========================================================================
-   TOMATOES & TRANSISTORS // BROWSER NET TOOLS (DNS, WHOIS, HTTP, SUBNET, IP)
+   TOMATOES & TRANSISTORS // BROWSER NET TOOLS (DNS, WHOIS, HTTP, SUBNET, IP, VISITOR)
    ========================================================================== */
-import { escapeHtml, safeUrl, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.10';
+import { escapeHtml, safeUrl, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.11';
 
 const RDAP_WORKER_URL = 'https://patch-agent.ashtreyhead.workers.dev/api/rdap';
 const HEADERS_WORKER_URL = 'https://patch-agent.ashtreyhead.workers.dev/api/headers';
@@ -68,6 +68,14 @@ const TOOL_META = {
       { label: '9.9.9.9', val: '9.9.9.9' },
       { label: '208.67.222.222', val: '208.67.222.222' }
     ]
+  },
+  visitor: {
+    placeholder: '',
+    defaultVal: '',
+    status: 'WAN \u00B7 LIVE',
+    mode: 'Visitor WAN, Edge Latency & Page Vitals',
+    theme: 'theme-red',
+    isVisitorPanel: true
   }
 };
 
@@ -290,6 +298,9 @@ export function initNetTools() {
   const dnsTypePills = Array.from(card.querySelectorAll('.nt-type-pill[data-dns-type]'));
   const readout = document.getElementById('nt-readout');
   const statusEl = document.getElementById('nt-status');
+  const toolFooter = document.getElementById('nt-tool-footer');
+  const visitorPanel = document.getElementById('nt-visitor-panel');
+  const netStatusBadge = document.getElementById('net-status-badge');
 
   let activeTool = 'dns';
   let activeDnsType = 'A';
@@ -832,7 +843,7 @@ export function initNetTools() {
               ip: d2.ip || cleaned,
               isp: d2.org || 'Unknown',
               asn: d2.asn || 'N/A',
-              loc: [d2.city, d2.region_code || d.region, d2.country_code].filter(Boolean).join(', ') || 'Unknown',
+              loc: [d2.city, d2.region_code || d2.region, d2.country_code].filter(Boolean).join(', ') || 'Unknown',
               type: d2.version || 'IPv4'
             };
           }
@@ -892,6 +903,20 @@ export function initNetTools() {
       tab.setAttribute('aria-selected', String(match));
     });
 
+    const isVisitor = Boolean(meta.isVisitorPanel);
+    if (form) form.hidden = isVisitor;
+    if (resetBtn) resetBtn.hidden = isVisitor;
+    if (readout) readout.hidden = isVisitor;
+    if (toolFooter) toolFooter.hidden = isVisitor;
+    if (visitorPanel) visitorPanel.hidden = !isVisitor;
+    if (netStatusBadge) netStatusBadge.hidden = !isVisitor;
+
+    if (isVisitor) {
+      if (dnsTypesWrap) dnsTypesWrap.hidden = true;
+      if (quickPresetsWrap) quickPresetsWrap.hidden = true;
+      return;
+    }
+
     if (readout) readout.setAttribute('aria-labelledby', `nt-tab-${tool}`);
     if (dnsTypesWrap) dnsTypesWrap.hidden = tool !== 'dns';
     input.placeholder = meta.placeholder;
@@ -928,10 +953,14 @@ export function initNetTools() {
   tabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => setActiveTool(tab.getAttribute('data-nt-tab')));
     tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
         e.preventDefault();
-        const delta = e.key === 'ArrowRight' ? 1 : -1;
-        const nextTab = tabs[(idx + delta + tabs.length) % tabs.length];
+        let nextIdx = idx;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        const nextTab = tabs[nextIdx];
         if (nextTab) {
           setActiveTool(nextTab.getAttribute('data-nt-tab'));
           nextTab.focus();
@@ -1000,7 +1029,7 @@ export function initNetTools() {
     const query = String(detail.query || '').trim();
     if (!TOOL_META[tool]) return;
     setActiveTool(tool, false);
-    if (query) {
+    if (query && !TOOL_META[tool].isVisitorPanel) {
       input.value = query;
       syncPresetSelection(tool, query);
       await executeTool(tool, query);

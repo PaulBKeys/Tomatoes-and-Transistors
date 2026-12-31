@@ -1,8 +1,8 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // FEATURED PROJECT, AMBIENT VIDEO & AUDIO DECK
    ========================================================================== */
-import { SITE_CONFIG } from './config.js?v=62.10';
-import { escapeHtml, bindCardKeyboard, fetchWithTimeout, prefersReducedMotion } from './utils.js?v=62.10';
+import { SITE_CONFIG } from './config.js?v=62.11';
+import { escapeHtml, bindCardKeyboard, fetchWithTimeout, prefersReducedMotion } from './utils.js?v=62.11';
 
 export function initMedia(ui) {
   const { activeModals, openModal, closeModal, bindModalCloseEvents, registerModalHooks, attachTouchSwipe, isSwipeGuarded } = ui;

@@ -1,8 +1,8 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // PATCH GROW BENCH (LOCAL ROM + EDGE AI)
    ========================================================================== */
-import { SITE_CONFIG } from './config.js?v=62.10';
-import { escapeHtml, safeUrl, htmlToPlainText, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.10';
+import { SITE_CONFIG } from './config.js?v=62.11';
+import { escapeHtml, safeUrl, htmlToPlainText, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.11';
 
 export function initPatch(ui) {
   const { openModal, bindModalCloseEvents } = ui;
@@ -111,11 +111,11 @@ export function initPatch(ui) {
       const q = rawQuestion.toLowerCase();
 
       if (/net\s*lab|home\s*(?:net(?:working)?\s*)?lab|managed\s*switch|vlan|topology/.test(q)) {
-        return '<p><strong>HOME NET LAB (IN PROGRESS):</strong> Paul is building a physical Gigabit managed-switch lab alongside DSCC Networking coursework (Section 02), planning CAT6 access and 802.1Q trunking across VLAN 10 (Management <code>192.168.10.0/24</code>), VLAN 20 (Workstations <code>192.168.20.0/24</code>), and VLAN 30 (Isolated Sandbox <code>192.168.30.0/24</code>) out to a 1 Gbps fiber WAN router.</p><p>Select any node on the <strong>Home Net Lab</strong> card to load its CIDR block straight into <strong>Net Tools &rarr; SUBNET</strong> or ping the Cloudflare Edge.</p><div class="gb-sources-row"><span class="gb-sources-label">LAB:</span><button type="button" class="gb-source-link open-netlab-modal" aria-haspopup="dialog">VLAN Topology &amp; Specs &#8599;</button></div>';
+        return '<p><strong>HOME NET LAB (IN PROGRESS):</strong> Paul is building a physical Gigabit managed-switch lab alongside DSCC Networking coursework (Hero <strong>NET LAB</strong> tab), planning CAT6 access and 802.1Q trunking across VLAN 10 (Management <code>192.168.10.0/24</code>), VLAN 20 (Workstations <code>192.168.20.0/24</code>), and VLAN 30 (Isolated Sandbox <code>192.168.30.0/24</code>) out to a 1 Gbps fiber WAN router.</p><p>Select any node on the <strong>NET LAB</strong> tab to load its CIDR block straight into <strong>Net Tools &rarr; SUBNET</strong> or ping the Cloudflare Edge.</p><div class="gb-sources-row"><span class="gb-sources-label">LAB:</span><button type="button" class="gb-source-link open-netlab-modal" aria-haspopup="dialog">VLAN Topology &amp; Specs &#8599;</button></div>';
       }
 
       if (/net\s*tools|\bdoh\b|\brdap\b|\bwhois\b|dns\s*lookup|security\s*headers|\bhsts\b|\bttfb\b|http\s*probe|cloudflare\s*pages|hosting|architecture/.test(q)) {
-        return '<p><strong>CLOUDFLARE PAGES &amp; NET TOOLS:</strong> This site runs on Cloudflare Pages (auto-deployed from GitHub) with Full (strict) TLS, a www-to-apex 301 redirect, and 5/5 HTTP security headers (<code>HSTS</code>, <code>CSP</code>, <code>Referrer-Policy</code>, <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Permissions-Policy</code>). The 5-tab <strong>Net Tools</strong> bench in Section 01 opens on <strong>WHOIS</strong> by default (multi-TLD RDAP) and also runs Cloudflare DoH DNS, an SSRF-hardened HTTP header inspector, an IPv4 CIDR calculator, and IP/ASN lookups via a 5-route Cloudflare Worker.</p>';
+        return '<p><strong>CLOUDFLARE PAGES &amp; NET TOOLS:</strong> This site runs on Cloudflare Pages (auto-deployed from GitHub) with Full (strict) TLS, a www-to-apex 301 redirect, and 5/5 HTTP security headers (<code>HSTS</code>, <code>CSP</code>, <code>Referrer-Policy</code>, <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Permissions-Policy</code>). The 6-tab <strong>Net Tools</strong> bench in Section 01 opens on <strong>WHOIS</strong> by default (multi-TLD RDAP) and also runs Cloudflare DoH DNS, an SSRF-hardened HTTP header inspector, an IPv4 CIDR calculator, IP/ASN lookups, and live <strong>VISITOR</strong> WAN/Vitals telemetry via a 5-route Cloudflare Worker.</p>';
       }
 
       if (/\bpaul\b|\bhire\b|\bresume\b|\bcv\b|\bbackground\b|\bqualifications\b|\bwho built\b/.test(q)) {
