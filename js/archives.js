@@ -1,8 +1,8 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // ART ARCHIVES, CMA OPEN ACCESS & RSS FEEDS
    ========================================================================== */
-import { SITE_CONFIG } from './config.js?v=62.11';
-import { escapeHtml, safeUrl, htmlToPlainText, fetchWithTimeout } from './utils.js?v=62.11';
+import { SITE_CONFIG } from './config.js?v=62.12';
+import { escapeHtml, safeUrl, htmlToPlainText, fetchWithTimeout } from './utils.js?v=62.12';
 
 export function initArchives(ui) {
   const { activeModals, openModal, closeModal, bindModalCloseEvents, registerModalHooks, attachTouchSwipe, isSwipeGuarded } = ui;

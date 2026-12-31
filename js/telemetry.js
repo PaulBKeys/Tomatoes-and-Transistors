@@ -1,8 +1,8 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // HOME NET LAB, GITHUB & WAN NETWORK TELEMETRY
    ========================================================================== */
-import { SITE_CONFIG } from './config.js?v=62.11';
-import { escapeHtml, safeUrl, bindCardKeyboard, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.11';
+import { SITE_CONFIG } from './config.js?v=62.12';
+import { escapeHtml, safeUrl, bindCardKeyboard, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.12';
 
 export function initTelemetry(ui) {
   const { openModal, bindModalCloseEvents } = ui;
@@ -356,6 +356,7 @@ export function initTelemetry(ui) {
   const vitalsPopBadge = document.getElementById('vitals-pop-badge');
   const vitalsPingVal = document.getElementById('vitals-ping-val');
   const vitalsPopVal = document.getElementById('vitals-pop-val');
+  const openHttpTabBtn = document.getElementById('open-http-tab-btn');
   const openVisitorTabBtn = document.getElementById('open-visitor-tab-btn');
 
   const syncVitalsEdge = (pingText, popLabel, badgeText = '', isOnline = true) => {
@@ -366,6 +367,14 @@ export function initTelemetry(ui) {
       vitalsPopBadge.classList.toggle('is-live', isOnline);
     }
   };
+
+  if (openHttpTabBtn) {
+    openHttpTabBtn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('tt:nettools-load', {
+        detail: { tool: 'http', autoRun: true, focusInput: true }
+      }));
+    });
+  }
 
   if (openVisitorTabBtn) {
     openVisitorTabBtn.addEventListener('click', () => {

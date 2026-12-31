@@ -1,7 +1,7 @@
 /* ==========================================================================
    TOMATOES & TRANSISTORS // BROWSER NET TOOLS (DNS, WHOIS, HTTP, SUBNET, IP, VISITOR)
    ========================================================================== */
-import { escapeHtml, safeUrl, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.11';
+import { escapeHtml, safeUrl, copyTextToClipboard, fetchWithTimeout } from './utils.js?v=62.12';
 
 const RDAP_WORKER_URL = 'https://patch-agent.ashtreyhead.workers.dev/api/rdap';
 const HEADERS_WORKER_URL = 'https://patch-agent.ashtreyhead.workers.dev/api/headers';
@@ -32,7 +32,7 @@ const TOOL_META = {
     placeholder: 'tomatoesandtransistors.com',
     defaultVal: 'tomatoesandtransistors.com',
     status: 'HTTP \u00B7 READY',
-    mode: 'Edge TTFB Timing & Security Headers',
+    mode: 'Edge-to-Origin Timing & Security Headers (CF Worker)',
     theme: 'theme-green',
     presets: [
       { label: 'THIS SITE', val: 'tomatoesandtransistors.com' },
@@ -357,13 +357,20 @@ export function initNetTools() {
     syncPresetSelection(tool, input.value);
   };
 
-  const renderLines = (rows, headerText = '', cacheForTool = null, statusText = null) => {
+  const renderLines = (rows, headerText = '', cacheForTool = null, statusText = null, summaryBlock = null) => {
     const htmlParts = [];
     const plainParts = [];
 
     if (headerText) {
       htmlParts.push(`<div class="nt-line nt-line--muted">${escapeHtml(headerText)}</div>`);
       plainParts.push(headerText);
+    }
+
+    if (summaryBlock && summaryBlock.html) {
+      htmlParts.push(summaryBlock.html);
+      if (Array.isArray(summaryBlock.plainLines) && summaryBlock.plainLines.length) {
+        plainParts.push(...summaryBlock.plainLines);
+      }
     }
 
     rows.forEach((row) => {
@@ -697,7 +704,15 @@ export function initNetTools() {
     }
   };
 
-  /* ---- 3b. HTTP Timing & Security Header Probe (via Cloudflare Worker /api/headers) ---- */
+  /* ---- 3b. HTTP Edge-to-Origin Timing & Security Header Probe (via Cloudflare Worker /api/headers) ---- */
+  const formatProbeSize = (bytes, truncated = false) => {
+    if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes < 0) return '\u2014';
+    const suffix = truncated ? '+' : '';
+    if (bytes < 1024) return `${bytes} B${suffix}`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes < 10240 ? 1 : 0)} KB${suffix}`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB${suffix}`;
+  };
+
   const runHttpProbe = async (rawTarget, seq = ++runSeq) => {
     const target = rawTarget.trim();
     if (!target) return renderLines(['Enter a public domain or HTTPS URL.'], '> HTTP // INPUT REQUIRED');
@@ -705,7 +720,7 @@ export function initNetTools() {
     syncPresetSelection('http', target);
     setStatus('HTTP \u00B7 PROBING EDGE...');
     try {
-      const res = await fetchWithTimeout(`${HEADERS_WORKER_URL}?q=${encodeURIComponent(target)}`, {}, 9000);
+      const res = await fetchWithTimeout(`${HEADERS_WORKER_URL}?q=${encodeURIComponent(target)}`, {}, 10000);
       const data = await res.json().catch(() => ({}));
       if (seq !== runSeq || activeTool !== 'http') return;
 
@@ -739,24 +754,82 @@ export function initNetTools() {
         return { key, val, ...(fullVal && fullVal.length > val.length ? { fullVal } : {}), badge, badgeText };
       };
 
-      const httpOk = data.status >= 200 && data.status < 400;
+      const statusNum = Number(data.status) || 0;
+      const statusTextClean = String(data.statusText || '').trim();
+      const statusDisplay = statusTextClean ? `${statusNum} ${statusTextClean}` : String(statusNum);
+      const statusTier = statusNum >= 200 && statusNum < 300 ? 'is-good' : statusNum >= 300 && statusNum < 500 ? 'is-mid' : 'is-low';
+
+      const ttfbMs = typeof data.ttfbMs === 'number' && Number.isFinite(data.ttfbMs) ? Math.max(0, Math.round(data.ttfbMs)) : null;
+      const totalMs = typeof data.totalMs === 'number' && Number.isFinite(data.totalMs) ? Math.max(ttfbMs || 0, Math.round(data.totalMs)) : null;
+      const ttfbTier = ttfbMs === null ? '' : ttfbMs <= 400 ? 'is-good' : ttfbMs <= 1000 ? 'is-mid' : 'is-low';
+      const totalTier = totalMs === null ? '' : totalMs <= 1000 ? 'is-good' : totalMs <= 2500 ? 'is-mid' : 'is-low';
+
+      const sizeDisplay = formatProbeSize(data.sizeBytes, Boolean(data.sizeTruncated));
+      const edgePop = String(data.edgePop || data.colo || 'EDGE').toUpperCase();
+      const edgePopDisplay = edgePop.startsWith('CF ') ? edgePop : `CF ${edgePop}`;
+
+      const summaryHtml = `
+        <div class="nt-http-timing-card" aria-label="Edge-to-Origin timing measured from Cloudflare Worker">
+          <div class="nt-http-timing-head">
+            <span class="nt-http-timing-title">EDGE-TO-ORIGIN TIMING</span>
+            <span class="nt-http-timing-note">CF WORKER &middot; NOT BROWSER CWV</span>
+          </div>
+          <div class="nt-http-timing-grid">
+            <div class="nt-http-metric" title="HTTP response status${data.redirected ? ' (after redirects)' : ''}">
+              <span class="nt-http-metric-k">STATUS</span>
+              <span class="nt-http-metric-v ${statusTier}">${escapeHtml(statusDisplay)}</span>
+            </div>
+            <div class="nt-http-metric" title="Time to First Byte from Cloudflare Edge to Origin">
+              <span class="nt-http-metric-k">TTFB</span>
+              <span class="nt-http-metric-v ${ttfbTier}">${ttfbMs !== null ? `${ttfbMs}ms` : '\u2014'}</span>
+            </div>
+            <div class="nt-http-metric" title="Total fetch + bounded body read time (up to 2 MB)">
+              <span class="nt-http-metric-k">TOTAL LOAD</span>
+              <span class="nt-http-metric-v ${totalTier}">${totalMs !== null ? `${totalMs}ms` : '\u2014'}</span>
+            </div>
+            <div class="nt-http-metric" title="${data.sizeTruncated ? 'Body read capped at 2 MB' : 'Response payload size read by Worker'}">
+              <span class="nt-http-metric-k">SIZE</span>
+              <span class="nt-http-metric-v">${escapeHtml(sizeDisplay)}</span>
+            </div>
+            <div class="nt-http-metric" title="Cloudflare Edge POP executing this probe">
+              <span class="nt-http-metric-k">EDGE POP</span>
+              <span class="nt-http-metric-v nt-http-metric-v--pop">${escapeHtml(edgePopDisplay)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const summaryPlain = [
+        `EDGE-TO-ORIGIN TIMING (CF Worker, not browser CWV): STATUS ${statusDisplay} | TTFB ${ttfbMs !== null ? `${ttfbMs}ms` : 'N/A'} | TOTAL LOAD ${totalMs !== null ? `${totalMs}ms` : 'N/A'} | SIZE ${sizeDisplay} | EDGE POP ${edgePopDisplay}`
+      ];
+
       const hopCount = Array.isArray(data.hops) ? data.hops.length : 0;
       const hopText = hopCount > 0
-        ? `${data.hops.map((h) => `${h.status} (${h.ms}ms)`).join(' \u2192 ')} \u2192 ${data.status}`
+        ? `${data.hops.map((h) => `${h.status} (${h.ms}ms)`).join(' \u2192 ')} \u2192 ${statusNum}`
         : 'Direct (0 redirects)';
 
+      const hdr = data.headers || {};
+      const serverVal = cleanHeaderText(hdr.server || data.server || 'Hidden / Unlisted');
+      const contentTypeVal = cleanHeaderText(hdr.contentType || data.contentType || 'Unknown');
+      const cfCacheVal = cleanHeaderText(hdr.cfCacheStatus || data.cacheStatus || '');
+      const cacheCtrlVal = cleanHeaderText(hdr.cacheControl || '');
+      const poweredByVal = cleanHeaderText(hdr.xPoweredBy || '');
+
+      const cacheParts = [];
+      if (cfCacheVal && cfCacheVal !== 'Not set' && cfCacheVal !== 'N/A') cacheParts.push(`CF: ${cfCacheVal}`);
+      if (cacheCtrlVal && cacheCtrlVal !== 'Not set' && cacheCtrlVal !== 'N/A') cacheParts.push(cacheCtrlVal);
+
       const rows = [
+        ...(hopCount > 0 || data.redirected ? [{ key: 'REDIRECT', val: hopText, badge: 'info', badgeText: `${hopCount} HOP${hopCount === 1 ? '' : 'S'}` }] : []),
         {
-          key: 'STATUS',
-          val: `${data.https ? 'HTTPS' : 'HTTP'} \u00B7 ${data.server || 'Origin Server'}`,
-          badge: httpOk && data.https ? 'pass' : 'warn',
-          badgeText: String(data.status)
+          key: 'SERVER',
+          val: `${data.https ? 'HTTPS' : 'HTTP'} \u00B7 ${serverVal}`,
+          badge: data.https ? 'pass' : 'warn',
+          badgeText: data.https ? 'TLS' : 'HTTP'
         },
-        {
-          key: 'TIMING',
-          val: `${data.ttfbMs} ms Edge TTFB \u00B7 ${data.totalMs} ms total (via CF ${data.colo || 'EDGE'})`
-        },
-        ...(hopCount > 0 ? [{ key: 'HOPS', val: hopText }] : []),
+        { key: 'CONTENT', val: contentTypeVal },
+        ...(cacheParts.length ? [{ key: 'CACHE', val: cacheParts.join(' \u00B7 ') }] : []),
+        ...(poweredByVal && poweredByVal !== 'N/A' ? [{ key: 'POWERED', val: poweredByVal }] : []),
         {
           key: 'SCORE',
           val: `${data.score?.passed ?? 0}/${data.score?.total ?? 5} core security controls`,
@@ -770,7 +843,17 @@ export function initNetTools() {
         mapCheck('FRAME', c.frameProtection)
       ];
 
-      renderLines(rows, `> HTTP PROBE // ${data.finalUrl || target}`, 'http', `HTTP ${data.status} \u00B7 ${data.ttfbMs} ms TTFB`);
+      const footerStatus = totalMs !== null
+        ? `HTTP ${statusNum} \u00B7 ${ttfbMs}ms TTFB \u00B7 ${totalMs}ms LOAD`
+        : `HTTP ${statusNum} \u00B7 ${ttfbMs}ms TTFB`;
+
+      renderLines(
+        rows,
+        `> HTTP PROBE // ${data.finalUrl || target}`,
+        'http',
+        footerStatus,
+        { html: summaryHtml, plainLines: summaryPlain }
+      );
     } catch (err) {
       if (seq !== runSeq || activeTool !== 'http') return;
       renderLines([{ key: 'ERROR', val: err.message || 'HTTP probe failed', badge: 'warn', badgeText: 'ERR' }], '> HTTP // FAILED', null, 'HTTP \u00B7 OFFLINE');
@@ -1027,8 +1110,10 @@ export function initNetTools() {
     const detail = (e && e.detail) || {};
     const tool = detail.tool || 'subnet';
     const query = String(detail.query || '').trim();
+    const autoRun = Boolean(detail.autoRun);
+    const focusInput = Boolean(detail.focusInput);
     if (!TOOL_META[tool]) return;
-    setActiveTool(tool, false);
+    setActiveTool(tool, autoRun && !query);
     if (query && !TOOL_META[tool].isVisitorPanel) {
       input.value = query;
       syncPresetSelection(tool, query);
@@ -1036,6 +1121,11 @@ export function initNetTools() {
     }
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    if (focusInput && input && !TOOL_META[tool].isVisitorPanel) {
+      try {
+        input.focus({ preventScroll: true });
+      } catch (err) {}
+    }
   });
 
   readout.addEventListener('click', (e) => {
