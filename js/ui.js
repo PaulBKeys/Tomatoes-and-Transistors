@@ -210,6 +210,10 @@ export function initUI() {
 
   document.querySelectorAll('.dock-nav-link').forEach(navEl => {
     navEl.addEventListener('click', (e) => {
+      if (navEl.getAttribute('target') === '_blank') {
+        closeNavMenu();
+        return;
+      }
       if (navEl.getAttribute('data-target') === 'home') {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
